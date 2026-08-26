@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@theme {
+  --color-marca-50: #ecfdf5;
+  --color-marca-100: #d1fae5;
+  --color-marca-200: #a7f3d0;
+  --color-marca-300: #6ee7b7;
+  --color-marca-400: #34d399;
+  --color-marca-500: #10b981;
+  --color-marca-600: #059669;
+  --color-marca-700: #047857;
+  --color-marca-800: #065f46;
+  --color-marca-900: #064e3b;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+  --fondo: #f8fafc;
+  --superficie: #ffffff;
+  --superficie-2: #f1f5f9;
+  --texto: #0f172a;
+  --texto-suave: #64748b;
+  --borde: #e2e8f0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0b1120;
+    --superficie: #111a2e;
+    --superficie-2: #16213a;
+    --texto: #e2e8f0;
+    --texto-suave: #94a3b8;
+    --borde: #1e2b45;
+  }
+}
+
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-borde: var(--borde);
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .tarjeta {
+    @apply rounded-2xl border border-borde bg-superficie shadow-sm;
+  }
+
+  .campo {
+    @apply w-full rounded-xl border border-borde bg-superficie px-4 py-2.5 text-texto
+      outline-none transition placeholder:text-texto-suave/70
+      focus:border-marca-500 focus:ring-4 focus:ring-marca-500/15;
+  }
+
+  .campo-error {
+    @apply border-rose-400 focus:border-rose-500 focus:ring-rose-500/15;
+  }
+
+  .etiqueta {
+    @apply mb-1.5 block text-sm font-medium text-texto;
+  }
+
+  .ayuda {
+    @apply mt-1.5 text-xs text-texto-suave;
+  }
+
+  .error {
+    @apply mt-1.5 flex items-center gap-1 text-xs font-medium text-rose-500;
+  }
+
+  /* Tailwind v4 no permite `@apply` sobre clases propias, así que la base de
+     los botones se declara para todas las variantes a la vez. */
+  .boton,
+  .boton-primario,
+  .boton-secundario,
+  .boton-fantasma {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-2.5
+      text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .boton-primario {
+    @apply bg-marca-600 text-white hover:bg-marca-700 active:bg-marca-800;
+  }
+
+  .boton-secundario {
+    @apply border border-borde bg-superficie text-texto hover:bg-superficie-2;
+  }
+
+  .boton-fantasma {
+    @apply text-texto-suave hover:bg-superficie-2 hover:text-texto;
+  }
+
+  .insignia {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+}
+
+/* Oculta las flechas de los inputs numéricos: el precio se escribe, no se pulsa. */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
