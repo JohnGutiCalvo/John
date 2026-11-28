@@ -19,10 +19,10 @@
   --font-sans: var(--fuente-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Propuesta 1 · Rosa empolvado y champán (por defecto) */
+/* Propuesta 1 · Rosa empolvado y champán (por defecto, con el rosa del logo) */
 :root,
 [data-paleta="rosa"] {
-  --primario: #a3707a;
+  --primario: #b76871;
   --primario-oscuro: #5c3a43;
   --primario-suave: #f3e4e3;
   --acento: #b8976a;

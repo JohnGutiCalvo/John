@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { IconoServicio } from "@/components/IconoServicio";
-import { IconoDiente } from "@/components/Logo";
+import { EmblemaMC } from "@/components/Logo";
 import { Boton, Contenedor, Etiqueta, HuecoFoto, TituloSeccion } from "@/components/ui";
 import { clinica } from "@/lib/clinica";
 import { servicios } from "@/lib/servicios";
@@ -94,7 +94,7 @@ export default function Inicio() {
             <div className="absolute -inset-4 rounded-t-full border border-acento/50" aria-hidden="true" />
             <HuecoFoto arco texto="Foto de la doctora" className="aspect-[3/4] w-full" />
             <div className="absolute -bottom-8 -left-4 flex items-center gap-4 border border-borde bg-superficie px-6 py-5 shadow-[0_30px_60px_-30px_rgba(60,30,40,.4)] sm:-left-12">
-              <IconoDiente className="h-11 w-11" />
+              <EmblemaMC className="h-12 w-12" />
               <div>
                 <p className="font-serif text-xl text-texto">Primera visita</p>
                 <p className="text-xs text-texto-suave">Diagnóstico y plan personalizado</p>
@@ -186,8 +186,12 @@ export default function Inicio() {
       </section>
 
       {/* Cómo trabajamos */}
-      <section className="bg-primario-oscuro py-28 text-white">
-        <Contenedor>
+      <section className="relative overflow-hidden bg-primario-oscuro py-28 text-white">
+        <EmblemaMC
+          className="pointer-events-none absolute -right-16 -top-10 h-[26rem] w-[26rem] opacity-[0.07]"
+          color="#fff"
+        />
+        <Contenedor className="relative">
           <p className="flex items-center gap-3 text-[0.7rem] uppercase tracking-[0.32em] text-acento">
             <span className="h-px w-8 bg-acento" />
             Cómo trabajamos

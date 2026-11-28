@@ -5,8 +5,8 @@ export const paletas = [
     id: "rosa",
     nombre: "Rosa empolvado y champán",
     descripcion:
-      "Rosa antiguo con dorado champán sobre fondo marfil, y un vino profundo para contrastes. Sofisticado, femenino y atemporal.",
-    colores: ["#a3707a", "#5c3a43", "#b8976a", "#f6ebe8", "#fcf8f6"],
+      "El rosa exacto del logo con dorado champán sobre fondo marfil, y un vino profundo para contrastes. Sofisticado, femenino y atemporal.",
+    colores: ["#b76871", "#5c3a43", "#b8976a", "#f6ebe8", "#fcf8f6"],
   },
   {
     id: "nude",
