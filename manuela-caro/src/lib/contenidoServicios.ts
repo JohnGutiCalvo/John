@@ -28,7 +28,7 @@ export const contenidoServicios: Record<string, Contenido> = {
     ],
     proceso: [
       { titulo: "Estudio", texto: "Fotografías, radiografías y registros digitales para planificar el tratamiento." },
-      { titulo: "Colocación", texto: "Cementamos los brackets en una cita sin dolor ni anestesia." },
+      { titulo: "Colocación", texto: "Cementamos los brackets en una sesión sin dolor ni anestesia." },
       { titulo: "Revisiones", texto: "Cada 4–8 semanas ajustamos el aparato y vemos la evolución." },
       { titulo: "Retención", texto: "Al terminar, colocamos retenedores para mantener el resultado." },
     ],
@@ -50,7 +50,7 @@ export const contenidoServicios: Record<string, Contenido> = {
     intro:
       "La ortodoncia invisible alinea tus dientes con una serie de férulas transparentes hechas a medida. Son prácticamente imperceptibles, se retiran para comer y permiten seguir tu vida con total normalidad.",
     consiste: [
-      "A partir de un escaneado digital de tu boca, diseñamos en 3D todo el movimiento de tus dientes de principio a fin. Así puedes ver una simulación del resultado antes de empezar.",
+      "A partir de un escaneado digital de tu boca, diseñamos en 3D todo el movimiento de tus dientes de principio a fin. Así podés ver una simulación del resultado antes de empezar.",
       "Con ese plan se fabrican varios juegos de alineadores. Cada uno realiza un pequeño movimiento y se cambia cada una o dos semanas, hasta llegar a la posición final.",
     ],
     indicado: [
@@ -66,8 +66,8 @@ export const contenidoServicios: Record<string, Contenido> = {
       { titulo: "Seguimiento", texto: "Revisiones periódicas para comprobar que todo avanza según lo previsto." },
     ],
     ventajas: [
-      "Prácticamente invisibles: nadie notará que llevas ortodoncia.",
-      "Removibles: comes lo que quieras y te cepillas con normalidad.",
+      "Prácticamente invisibles: nadie notará que llevás ortodoncia.",
+      "Removibles: comés lo que quieras y te cepillás con normalidad.",
       "Más cómodos, sin roces de brackets ni alambres.",
       "Ves el resultado final antes de empezar.",
     ],
@@ -140,7 +140,7 @@ export const contenidoServicios: Record<string, Contenido> = {
     duracion: "El retenedor se usa de forma prolongada; la férula, mientras persista el bruxismo.",
     faqs: [
       { p: "¿Cuánto tiempo hay que llevar el retenedor?", r: "La retención es a largo plazo. Al principio se usa más horas y después, normalmente, solo por la noche." },
-      { p: "¿Qué pasa si dejo de usarlo?", r: "Los dientes pueden moverse de nuevo. Si lo has dejado, ven a revisión antes de que el cambio vaya a más." },
+      { p: "¿Qué pasa si dejo de usarlo?", r: "Los dientes pueden moverse de nuevo. Si lo dejaste, vení a control antes de que el cambio vaya a más." },
       { p: "¿La férula cura el bruxismo?", r: "No lo elimina, pero protege los dientes y reduce mucho las molestias." },
     ],
   },
@@ -174,7 +174,7 @@ export const contenidoServicios: Record<string, Contenido> = {
     faqs: [
       { p: "¿Cada cuánto debo hacer una revisión?", r: "Lo habitual es una vez al año, aunque en algunos casos recomendamos cada seis meses." },
       { p: "¿Las radiografías son seguras?", r: "Sí. Las radiografías digitales usan dosis de radiación muy bajas y solo las hacemos cuando aportan información." },
-      { p: "¿Tengo que hacerme el tratamiento ese mismo día?", r: "No. Te llevas el plan y el presupuesto para decidir con calma." },
+      { p: "¿Tengo que hacerme el tratamiento ese mismo día?", r: "No. Te llevás el plan y el presupuesto para decidir con calma." },
     ],
   },
 
@@ -240,7 +240,7 @@ export const contenidoServicios: Record<string, Contenido> = {
     faqs: [
       { p: "¿Duele?", r: "No. Usamos anestesia local y el tratamiento es cómodo." },
       { p: "¿Puedo comer después?", r: "Sí, en cuanto se pase el efecto de la anestesia, para evitar morderte sin darte cuenta." },
-      { p: "¿Cuánto dura un empaste?", r: "Muchos años si mantienes una buena higiene y acudes a tus revisiones." },
+      { p: "¿Cuánto dura un empaste?", r: "Muchos años si mantenés una buena higiene y venís a tus controles." },
     ],
   },
 
@@ -348,7 +348,7 @@ export const contenidoServicios: Record<string, Contenido> = {
       "Las carillas son láminas finas que se adhieren a la cara visible de los dientes para mejorar su forma, color y tamaño. Transforman la sonrisa de manera natural.",
     consiste: [
       "Pueden ser de composite, que se modelan directamente sobre el diente en la consulta, o de porcelana, fabricadas en laboratorio y muy resistentes y estables en color.",
-      "Antes de empezar diseñamos la nueva sonrisa y, en muchos casos, puedes probarla en boca para ver cómo quedará.",
+      "Antes de empezar diseñamos la nueva sonrisa y, en muchos casos, podés probarla en boca para ver cómo quedará.",
     ],
     indicado: [
       "Dientes con manchas que no mejoran con blanqueamiento.",
@@ -489,8 +489,8 @@ export const contenidoServicios: Record<string, Contenido> = {
       "Rotura de un aparato de ortodoncia o una prótesis.",
     ],
     proceso: [
-      { titulo: "Contacto", texto: "Llámanos o escríbenos por WhatsApp." },
-      { titulo: "Atención", texto: "Te damos cita lo antes posible." },
+      { titulo: "Contacto", texto: "Llamanos o escribinos por WhatsApp." },
+      { titulo: "Atención", texto: "Te damos turno lo antes posible." },
       { titulo: "Alivio", texto: "Tratamos el dolor y la causa inmediata." },
       { titulo: "Plan", texto: "Te explicamos el tratamiento definitivo." },
     ],
@@ -502,8 +502,8 @@ export const contenidoServicios: Record<string, Contenido> = {
     ],
     duracion: "Atención en el menor tiempo posible.",
     faqs: [
-      { p: "¿Qué hago si se me cae un diente por un golpe?", r: "Cógelo por la corona, sin tocar la raíz, guárdalo en leche o en saliva y ven inmediatamente." },
-      { p: "¿Puedo tomar algo para el dolor?", r: "Puedes tomar el analgésico que uses habitualmente. Evita aplicar calor en la zona." },
+      { p: "¿Qué hago si se me cae un diente por un golpe?", r: "Agarralo por la corona, sin tocar la raíz, guardalo en leche o en saliva y vení inmediatamente." },
+      { p: "¿Puedo tomar algo para el dolor?", r: "Podés tomar el analgésico que uses habitualmente. Evitá aplicar calor en la zona." },
       { p: "¿Atendéis fuera de horario?", r: "Pendiente de definir por la clínica." },
     ],
   },

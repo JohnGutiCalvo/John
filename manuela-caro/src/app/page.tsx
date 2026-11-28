@@ -72,7 +72,7 @@ export default function Inicio() {
               tratamientos pensados para ti.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <Boton href="/contacto#cita">Pedir primera cita</Boton>
+              <Boton href="/contacto#cita">Pedir primer turno</Boton>
               <Boton href="/servicios" variante="secundario">
                 Ver tratamientos
               </Boton>
@@ -179,7 +179,7 @@ export default function Inicio() {
               ))}
             </ul>
             <div className="mt-8">
-              <Boton href="/quienes-somos">Conoce a la doctora</Boton>
+              <Boton href="/quienes-somos">Conocé a la doctora</Boton>
             </div>
           </div>
         </Contenedor>
@@ -239,11 +239,11 @@ export default function Inicio() {
             <div>
               <h2 className="text-4xl font-light text-texto sm:text-5xl">¿Hablamos de <span className="italic text-primario">tu sonrisa</span>?</h2>
               <p className="mt-3 max-w-lg text-texto-suave">
-                Pide tu primera cita y te haremos una valoración completa sin compromiso.
+                Pedí tu primer turno y te haremos una valoración completa sin compromiso.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Boton href="/contacto#cita">Pedir cita</Boton>
+              <Boton href="/contacto#cita">Pedir turno</Boton>
               <a
                 href={`tel:${clinica.telefono.replace(/\s/g, "")}`}
                 className="inline-flex items-center rounded-none border border-primario px-6 py-3 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-primario-oscuro"

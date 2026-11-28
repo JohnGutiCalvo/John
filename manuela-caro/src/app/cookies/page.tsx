@@ -16,12 +16,12 @@ export default function Cookies() {
           h: "Cookies que usa esta web",
           p: [
             "Actualmente esta web no utiliza cookies de análisis ni de publicidad. Solo guarda en tu navegador una preferencia técnica sin datos personales.",
-            "Si en el futuro se añaden herramientas de analítica (por ejemplo, Google Analytics) o un mapa incrustado, se actualizará esta política y se mostrará un aviso para pedir tu consentimiento.",
+            "Si en el futuro se añaden herramientas de analítica (por ejemplo, Google Analytics) o un mapa incrustado, se actualizará esta política y se informará para pedir tu consentimiento.",
           ],
         },
         {
           h: "Cómo desactivarlas",
-          p: ["Puedes eliminar o bloquear las cookies desde la configuración de tu navegador."],
+          p: ["Podés eliminar o bloquear las cookies desde la configuración de tu navegador."],
         },
       ]}
     />

@@ -13,7 +13,7 @@ export function PieDePagina() {
           <p className="mt-4 text-sm leading-relaxed text-texto-suave">
             Clínica dental especializada en ortodoncia y odontología general.
             {" "}
-            {clinica.colegiado}.
+            {clinica.matricula}.
           </p>
         </div>
 

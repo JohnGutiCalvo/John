@@ -13,7 +13,7 @@ export function FormularioCita() {
     e.preventDefault();
     const d = new FormData(e.currentTarget);
     const texto = [
-      `Hola, me gustaría pedir cita.`,
+      `Hola, me gustaría pedir un turno.`,
       `Nombre: ${d.get("nombre")}`,
       `Teléfono: ${d.get("telefono")}`,
       d.get("servicio") ? `Tratamiento: ${d.get("servicio")}` : "",
@@ -48,7 +48,7 @@ export function FormularioCita() {
       </label>
       <label className="block text-sm font-medium text-texto sm:col-span-2">
         Mensaje (opcional)
-        <textarea name="mensaje" rows={4} className={campo} placeholder="Cuéntanos qué necesitas o tu disponibilidad" />
+        <textarea name="mensaje" rows={4} className={campo} placeholder="Contanos qué necesitás o tu disponibilidad" />
       </label>
       <label className="flex items-start gap-3 text-sm text-texto-suave sm:col-span-2">
         <input
@@ -65,7 +65,7 @@ export function FormularioCita() {
           type="submit"
           className="w-full rounded-none bg-primario-oscuro px-6 py-3.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-white transition-colors hover:bg-primario sm:w-auto"
         >
-          Solicitar cita por WhatsApp
+          Solicitar turno por WhatsApp
         </button>
       </div>
     </form>

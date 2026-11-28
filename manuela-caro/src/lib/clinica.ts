@@ -4,14 +4,15 @@ export const clinica = {
   nombre: "Manuela A. Caro",
   titulo: "Odontología y Ortodoncia",
   doctora: "Dra. Manuela A. Caro",
-  telefono: "+34 600 000 000", // PENDIENTE
-  whatsapp: "34600000000", // PENDIENTE (solo dígitos, con prefijo)
-  email: "info@manuelacaro.es", // PENDIENTE
-  direccion: "Calle Ejemplo, 12 · 28000 Madrid", // PENDIENTE
-  colegiado: "Nº de colegiada 00000", // PENDIENTE
+  dominio: "dramanuelacaro.com.ar", // PENDIENTE de registrar
+  telefono: "+54 9 11 0000-0000", // PENDIENTE
+  whatsapp: "5491100000000", // PENDIENTE (solo dígitos: 54 9 + código de área + número)
+  email: "turnos@dramanuelacaro.com.ar", // PENDIENTE
+  direccion: "Calle Ejemplo 1234 · Ciudad, Provincia", // PENDIENTE
+  matricula: "M.N. 00000 · M.P. 00000", // PENDIENTE
   horario: [
-    { dias: "Lunes a jueves", horas: "9:30 – 14:00 · 16:00 – 20:00" },
-    { dias: "Viernes", horas: "9:30 – 15:00" },
+    { dias: "Lunes a jueves", horas: "9:00 – 13:00 · 15:00 – 20:00" },
+    { dias: "Viernes", horas: "9:00 – 15:00" },
     { dias: "Sábados y domingos", horas: "Cerrado" },
   ], // PENDIENTE
 };

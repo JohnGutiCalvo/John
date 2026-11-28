@@ -21,7 +21,7 @@ export default function Servicios() {
           <TituloSeccion
             etiqueta="Servicios"
             titulo="Nuestros tratamientos"
-            texto="Cuidamos tu boca de forma integral. Elige un tratamiento para conocer en qué consiste, cuánto dura y qué resultados puedes esperar."
+            texto="Cuidamos tu boca de forma integral. Elegí un tratamiento para conocer en qué consiste, cuánto dura y qué resultados podés esperar."
           />
           <nav className="mt-8 flex flex-wrap gap-2" aria-label="Categorías">
             {categorias.map((c) => (
@@ -76,12 +76,12 @@ export default function Servicios() {
         })}
 
         <div className="rounded-sm bg-primario-suave p-10 text-center">
-          <h2 className="text-3xl font-normal text-texto">¿No sabes qué tratamiento necesitas?</h2>
+          <h2 className="text-3xl font-normal text-texto">¿No sabés qué tratamiento necesitás?</h2>
           <p className="mx-auto mt-3 max-w-lg text-texto-suave">
             En la primera visita valoramos tu caso y te recomendamos la mejor opción.
           </p>
           <div className="mt-6">
-            <Boton href="/contacto#cita">Pedir valoración</Boton>
+            <Boton href="/contacto#cita">Pedir turno de valoración</Boton>
           </div>
         </div>
       </Contenedor>

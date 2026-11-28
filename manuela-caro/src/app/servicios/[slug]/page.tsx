@@ -49,7 +49,7 @@ export default async function Servicio({ params }: { params: Promise<{ slug: str
             <h1 className="mt-6 text-5xl font-light leading-[1.05] text-texto sm:text-6xl">{s.nombre}</h1>
             <p className="mt-5 max-w-md text-[1.05rem] leading-[1.8] text-texto-suave">{c?.intro ?? s.resumen}</p>
             <div className="mt-8">
-              <Boton href="/contacto#cita">Pedir cita para este tratamiento</Boton>
+              <Boton href="/contacto#cita">Pedir turno para este tratamiento</Boton>
             </div>
           </div>
           <HuecoFoto arco texto="Imagen del tratamiento" className="mx-auto aspect-[4/5] w-full max-w-sm" />
@@ -142,7 +142,7 @@ export default async function Servicio({ params }: { params: Promise<{ slug: str
               href="/contacto#cita"
               className="mt-5 inline-block rounded-none bg-white px-5 py-2.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-primario-oscuro"
             >
-              Reservar cita
+              Reservar turno
             </Link>
           </div>
           {relacionados.length > 0 && (

@@ -1,51 +1,73 @@
-# Cómo publicar la web en tu dominio
+# Cómo publicar la web en tu dominio (Argentina)
 
-## 1. Registrar el dominio
-- Elige un nombre que sí exista como dominio. «manuela.odontologia» no es válido
-  (no existe la terminación .odontologia). Ideas: `manuelacaro.es`,
-  `dramanuelacaro.es`, `manuelacaroodontologia.es`, `dramanuelacaro.com`.
-- Cómpralo en un registrador: DonDominio, Arsys, IONOS, Cloudflare, Namecheap…
-  Un .es o un .com cuesta unos 10–15 € al año.
+## 1. Elegir el dominio
+Recomendación: **dramanuelacaro.com.ar** como dominio principal.
+- Mantiene «Manuela Caro» entero, que es la marca, y «Dra.» comunica que es doctora.
+- Es corto (14 letras + .com.ar), fácil de dictar por teléfono y de recordar.
 
-## 2. Alojar la web (hosting) — recomendado: Netlify
-La web es un proyecto Next.js que está en GitHub (repositorio `JohnGutiCalvo/John`,
-carpeta `manuela-caro`). Netlify la publica gratis y se actualiza sola con cada cambio.
+Además, registrar **manuelacaro.com.ar** (si está libre) y redirigirlo al principal:
+protege el nombre y cualquiera que lo escriba sin «dra» llega igual a la web.
 
-1. Crea una cuenta en netlify.com e inicia sesión con GitHub.
+Descartados: odontologiamanuelacaro.com.ar (demasiado largo) y abreviaturas
+tipo dramcaro.com.ar (pierden la fuerza del nombre).
+
+## 2. Registrar el dominio en NIC Argentina (nic.ar)
+Todo el trámite se hace online, en la plataforma **Trámites a Distancia (TAD)**.
+
+Necesitás:
+- CUIT/CUIL y **Clave Fiscal de ARCA (ex AFIP) nivel 2 o superior**
+  (nivel 3 si lo registra una empresa). Lo ideal es que el titular sea la propia doctora.
+
+Pasos:
+1. Entrá en **nic.ar** y buscá el dominio para ver si está disponible.
+2. Ingresá con CUIT/CUIL y Clave Fiscal (te lleva a TAD). La primera vez hay que
+   validar los datos personales en TAD.
+3. Iniciá el trámite de **registro de dominio**.
+4. Cuando se apruebe, en TAD → «Mis trámites» → «Tareas pendientes» aparece el **pago**.
+5. Arancel orientativo: unos **8.500 ARS por año** cada dominio (confirmalo en
+   nic.ar → «Dominios y aranceles», cambia con el tiempo). Se renueva cada año:
+   activá los avisos para que no venza.
+
+## 3. Subir la web (hosting): Netlify (gratis)
+La web está en GitHub (repositorio `JohnGutiCalvo/John`, carpeta `manuela-caro`).
+
+1. Creá una cuenta en **netlify.com** entrando con GitHub.
 2. «Add new site» → «Import an existing project» → GitHub → repositorio `John`.
 3. Configuración:
-   - Branch to deploy: la rama donde esté la web (`main` cuando la fusionemos).
+   - Branch to deploy: la rama de la web (`main` cuando la fusionemos).
    - Base directory: `manuela-caro`
    - Build command: `npm run build`
-   - (Netlify detecta Next.js automáticamente.)
-4. «Deploy». En 2–3 minutos tendrás una dirección provisional tipo
-   `manuela-caro.netlify.app` para revisarla.
+4. «Deploy». En 2–3 minutos queda en una dirección provisional
+   (tipo `manuela-caro.netlify.app`) para revisarla antes de conectar el dominio.
 
-Alternativa: Vercel (los creadores de Next.js). Ojo: su plan gratuito es solo
-para uso personal/no comercial; para una clínica corresponde el plan Pro (~20 $/mes).
+## 4. Conectar el dominio con la web (delegación en NIC Argentina)
+NIC Argentina **no permite cargar registros DNS** (A, CNAME…): solo deja «delegar»
+el dominio a unos servidores DNS. Por eso usamos los de Netlify:
 
-## 3. Conectar el dominio
-1. En Netlify: «Domain management» → «Add a domain» → escribe tu dominio.
-2. Netlify te muestra qué registros DNS poner. En el panel de tu registrador:
-   - Un registro **A** para el dominio raíz (`@`) apuntando a la IP que indique Netlify.
-   - Un registro **CNAME** para `www` apuntando a `tu-sitio.netlify.app`.
-   (O bien cambia los «nameservers» del dominio a los de Netlify, lo que indique.)
-3. Espera la propagación (de minutos a unas horas). Netlify activa el **HTTPS**
-   (candado) automáticamente y gratis.
+1. En Netlify: «Domain management» → «Add a domain» → `dramanuelacaro.com.ar`
+   → elegí **«Set up Netlify DNS»**. Netlify te da **4 servidores de nombre**
+   (tipo `dns1.p0X.nsone.net`).
+2. En **nic.ar** → «Mis dominios» → el dominio → **«Delegar»** → cargá esos
+   4 servidores y confirmá.
+3. Esperá la propagación (normalmente unas horas, como máximo 24–48 h).
+4. Netlify activa el **HTTPS** (candado) solo y gratis.
+5. Repetí con `manuelacaro.com.ar` y configuralo como redirección al principal.
 
-## 4. Correo con el dominio (opcional)
-Para tener `info@tudominio.es`: Google Workspace, Zoho Mail o el correo del propio
-registrador. Se configura con registros MX en el mismo panel DNS.
+## 5. Correo con el dominio (opcional)
+Para tener `turnos@dramanuelacaro.com.ar`: Google Workspace o Zoho Mail. Los
+registros MX que te den se cargan en Netlify → DNS (no en NIC, porque el dominio
+ya está delegado a Netlify).
 
-## 5. Antes de publicar (checklist)
-- [ ] Datos reales en `src/lib/clinica.ts` (teléfono, WhatsApp, email, dirección, horario, nº colegiada).
-- [ ] Completar y revisar aviso legal, privacidad y cookies (datos entre corchetes).
-- [ ] Nº de registro sanitario del centro (obligatorio en publicidad sanitaria en España).
-- [ ] Revisión de los textos de los tratamientos por la doctora.
+## 6. Antes de publicar (checklist)
+- [ ] Datos reales en `src/lib/clinica.ts`: teléfono, WhatsApp, email, dirección,
+      horario y **matrícula (M.N./M.P.)**.
+- [ ] Completar aviso legal y privacidad (CUIT, habilitación del consultorio…).
+- [ ] Revisión de los textos de tratamientos por la doctora.
 - [ ] Opiniones reales (o quitar las de ejemplo).
 - [ ] Fotos de la clínica y mapa de Google.
 - [ ] Elegir paleta definitiva y quitar el botón «Probar colores» y la página /propuestas.
 
-## 6. Después de publicar
-- Crear/actualizar la ficha de **Google Business Profile** con el enlace a la web.
-- Dar de alta la web en **Google Search Console** para que Google la indexe.
+## 7. Después de publicar
+- Ficha de **Google Business Profile** (Google Maps) con el enlace a la web.
+- Alta en **Google Search Console** para que Google la indexe.
+- Poner el enlace en la bio de Instagram.

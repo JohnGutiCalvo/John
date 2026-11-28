@@ -39,7 +39,7 @@ export function Encabezado() {
             href="/contacto#cita"
             className="ml-5 rounded-none bg-primario-oscuro px-5 py-2.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-white transition-colors hover:bg-primario"
           >
-            Pedir cita
+            Pedir turno
           </Link>
         </nav>
 
@@ -75,7 +75,7 @@ export function Encabezado() {
             onClick={() => setAbierto(false)}
             className="mt-3 block rounded-none bg-primario-oscuro px-5 py-3 text-center text-[0.7rem] font-medium uppercase tracking-[0.2em] text-white"
           >
-            Pedir cita
+            Pedir turno
           </Link>
         </nav>
       )}

@@ -15,7 +15,7 @@ export default function Propuestas() {
       <TituloSeccion
         etiqueta="Uso interno · Maqueta"
         titulo="Colores y logo"
-        texto="Pulsa «Aplicar» en cualquier paleta y navega por la web para verla entera con esos colores. También puedes cambiarla con el botón «Probar colores» de abajo a la izquierda."
+        texto="Pulsá «Aplicar» en cualquier paleta y navega por la web para verla entera con esos colores. También podés cambiarla con el botón «Probar colores» de abajo a la izquierda."
       />
 
       <TarjetasPaleta />

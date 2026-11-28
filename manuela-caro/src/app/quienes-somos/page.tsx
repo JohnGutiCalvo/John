@@ -57,7 +57,7 @@ export default function QuienesSomos() {
               </p>
             </div>
             <p className="mt-6 text-sm text-texto-suave">
-              {clinica.doctora} · {clinica.colegiado}
+              {clinica.doctora} · {clinica.matricula}
             </p>
           </div>
           <div className="relative mx-auto w-full max-w-sm px-4 sm:px-0">
@@ -121,7 +121,7 @@ export default function QuienesSomos() {
             <HuecoFoto texto="Equipo" className="aspect-square" />
           </div>
           <div className="mt-12 text-center">
-            <Boton href="/contacto#cita">Ven a conocernos</Boton>
+            <Boton href="/contacto#cita">Vení a conocernos</Boton>
           </div>
         </Contenedor>
       </section>

@@ -12,7 +12,7 @@ export function PaginaLegal({
       <Etiqueta>Información legal</Etiqueta>
       <h1 className="mt-5 text-5xl font-light text-texto">{titulo}</h1>
       <p className="mt-4 rounded-sm border border-dashed border-acento/60 bg-acento/5 p-4 text-sm text-texto-suave">
-        Texto modelo: debe revisarlo un profesional y completar los datos marcados entre corchetes antes de publicar.
+        Texto modelo: conviene que lo revise un abogado o contador y completar los datos entre corchetes antes de publicar.
       </p>
       <div className="mt-10 space-y-10">
         {secciones.map((s) => (

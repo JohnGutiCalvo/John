@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: "Manuela A. Caro · Odontología y Ortodoncia",
     description: "Cuidamos tu sonrisa con cercanía y precisión.",
     type: "website",
-    locale: "es_ES",
+    locale: "es_AR",
   },
 };
 

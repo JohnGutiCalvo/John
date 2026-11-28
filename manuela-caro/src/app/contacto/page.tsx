@@ -5,14 +5,14 @@ import { clinica } from "@/lib/clinica";
 
 export const metadata: Metadata = {
   title: "Contacto",
-  description: "Pide tu cita con la Dra. Manuela A. Caro. Teléfono, WhatsApp, dirección y horario.",
+  description: "Pedí tu turno con la Dra. Manuela A. Caro. Teléfono, WhatsApp, dirección y horario.",
 };
 
 export default function Contacto() {
   const tel = clinica.telefono.replace(/\s/g, "");
   const canales = [
-    { titulo: "Llámanos", valor: clinica.telefono, href: `tel:${tel}` },
-    { titulo: "WhatsApp", valor: "Escríbenos", href: `https://wa.me/${clinica.whatsapp}` },
+    { titulo: "Llamanos", valor: clinica.telefono, href: `tel:${tel}` },
+    { titulo: "WhatsApp", valor: "Escribinos", href: `https://wa.me/${clinica.whatsapp}` },
     { titulo: "Email", valor: clinica.email, href: `mailto:${clinica.email}` },
   ];
 
@@ -23,7 +23,7 @@ export default function Contacto() {
           <TituloSeccion
             etiqueta="Contacto"
             titulo="Estamos aquí para ayudarte"
-            texto="Pide cita, resuelve tus dudas o ven a visitarnos. Te respondemos lo antes posible."
+            texto="Pedí un turno, resuelve tus dudas o ven a visitarnos. Te respondemos lo antes posible."
           />
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {canales.map((c) => (
@@ -42,9 +42,9 @@ export default function Contacto() {
 
       <Contenedor className="grid gap-12 py-16 lg:grid-cols-[1.3fr_1fr]">
         <section id="cita" className="scroll-mt-28">
-          <h2 className="text-4xl font-normal text-texto">Pide tu cita</h2>
+          <h2 className="text-4xl font-normal text-texto">Pedí tu turno</h2>
           <p className="mt-2 mb-8 text-texto-suave">
-            Rellena el formulario y te contactaremos para confirmar día y hora.
+            Completá el formulario y te contactaremos para confirmar día y hora.
           </p>
           <FormularioCita />
         </section>
