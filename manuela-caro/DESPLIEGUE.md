@@ -28,37 +28,65 @@ Pasos:
    nic.ar → «Dominios y aranceles», cambia con el tiempo). Se renueva cada año:
    activá los avisos para que no venza.
 
-## 3. Subir la web (hosting): Netlify (gratis)
-La web está en GitHub (repositorio `JohnGutiCalvo/John`, carpeta `manuela-caro`).
+## 3. La web YA está en GitHub (no hay que subir nada)
+Todo el diseño está guardado en GitHub:
+- Repositorio: **JohnGutiCalvo/John**
+- Rama: **claude/amazing-clarke-k8gtz7**
+- Carpeta: **manuela-caro**
 
-1. Creá una cuenta en **netlify.com** entrando con GitHub.
-2. «Add new site» → «Import an existing project» → GitHub → repositorio `John`.
-3. Configuración:
-   - Branch to deploy: la rama de la web (`main` cuando la fusionemos).
-   - Base directory: `manuela-caro`
-   - Build command: `npm run build`
-4. «Deploy». En 2–3 minutos queda en una dirección provisional
-   (tipo `manuela-caro.netlify.app`) para revisarla antes de conectar el dominio.
+Cada cambio que hacemos se guarda ahí automáticamente.
 
-## 4. Conectar el dominio con la web (delegación en NIC Argentina)
-NIC Argentina **no permite cargar registros DNS** (A, CNAME…): solo deja «delegar»
-el dominio a unos servidores DNS. Por eso usamos los de Netlify:
+## 4. Publicarla con Netlify (gratis) — unos 10 minutos
+1. Entrá en **app.netlify.com** → «Sign up» → **«Sign up with GitHub»**
+   (usá la misma cuenta de GitHub donde está el repositorio).
+2. Botón **«Add new project»** (o «Add new site») → **«Import an existing project»** → **GitHub**.
+3. Si pide permisos, autorizá a Netlify a ver el repositorio **John**
+   (en la ventana de GitHub elegí «Only select repositories» → John → «Install»).
+4. Elegí el repositorio **John** y completá EXACTAMENTE así:
 
-1. En Netlify: «Domain management» → «Add a domain» → `dramanuelacaro.com.ar`
-   → elegí **«Set up Netlify DNS»**. Netlify te da **4 servidores de nombre**
-   (tipo `dns1.p0X.nsone.net`).
-2. En **nic.ar** → «Mis dominios» → el dominio → **«Delegar»** → cargá esos
-   4 servidores y confirmá.
-3. Esperá la propagación (normalmente unas horas, como máximo 24–48 h).
-4. Netlify activa el **HTTPS** (candado) solo y gratis.
-5. Repetí con `manuelacaro.com.ar` y configuralo como redirección al principal.
+   | Campo | Valor |
+   |---|---|
+   | Branch to deploy | `claude/amazing-clarke-k8gtz7` |
+   | Base directory | `manuela-caro` |
+   | Build command | `npm run build` |
+   | Publish directory | dejar lo que ponga Netlify (`manuela-caro/.next`) |
 
-## 5. Correo con el dominio (opcional)
+5. **«Deploy»**. Esperá 2–3 minutos. Te da una dirección provisional del tipo
+   `algo-al-azar.netlify.app`: abrila y comprobá que se ve la web.
+   (En «Project configuration» → «Change project name» podés llamarla `dramanuelacaro`.)
+
+## 5. Vincular tu dominio de NIC Argentina
+NIC Argentina no deja cargar registros DNS: solo **delegar** el dominio a
+servidores de otro proveedor. Usamos los de Netlify.
+
+**En Netlify:**
+1. Dentro del proyecto → **«Domain management»** → **«Add a domain»**.
+2. Escribí tu dominio (ej. `dramanuelacaro.com.ar`) → «Verify» → «Add domain».
+3. Cuando ofrezca opciones, elegí **«Set up Netlify DNS»** y seguí hasta el final.
+4. Al terminar te muestra **4 servidores de nombre** («Name servers»), parecidos a:
+   `dns1.p01.nsone.net`, `dns2.p01.nsone.net`, `dns3.p01.nsone.net`, `dns4.p01.nsone.net`
+   Copialos tal cual (los tuyos pueden tener otros números).
+
+**En NIC Argentina:**
+5. Entrá en **nic.ar** con tu CUIT/CUIL y Clave Fiscal → **«Mis dominios»**.
+6. Al lado de tu dominio, botón **«Delegar»**.
+7. Cargá los 4 servidores de Netlify (uno por casillero, sin «http» ni puntos al final)
+   y confirmá. Si aparecían otros servidores cargados, reemplazalos.
+
+**Esperar:**
+8. Normalmente en pocas horas (máximo 24–48 h) el dominio empieza a mostrar la web.
+9. Netlify activa solo el **HTTPS** (candado). Si tras unas horas no aparece, en
+   «Domain management» → «HTTPS» → «Verify DNS configuration».
+
+Si tenés un segundo dominio (ej. `manuelacaro.com.ar`), repetí los pasos 1–7 con él:
+Netlify lo redirige automáticamente al principal.
+
+## 6. Correo con el dominio (opcional)
 Para tener `turnos@dramanuelacaro.com.ar`: Google Workspace o Zoho Mail. Los
 registros MX que te den se cargan en Netlify → DNS (no en NIC, porque el dominio
 ya está delegado a Netlify).
 
-## 6. Antes de publicar (checklist)
+## 7. Antes de publicar (checklist)
 - [ ] Datos reales en `src/lib/clinica.ts`: teléfono, WhatsApp, email, dirección,
       horario y **matrícula (M.N./M.P.)**.
 - [ ] Completar aviso legal y privacidad (CUIT, habilitación del consultorio…).
@@ -67,7 +95,7 @@ ya está delegado a Netlify).
 - [ ] Fotos de la clínica y mapa de Google.
 - [ ] Elegir paleta definitiva y quitar el botón «Probar colores» y la página /propuestas.
 
-## 7. Después de publicar
+## 8. Después de publicar
 - Ficha de **Google Business Profile** (Google Maps) con el enlace a la web.
 - Alta en **Google Search Console** para que Google la indexe.
 - Poner el enlace en la bio de Instagram.

@@ -30,7 +30,7 @@ export function FormularioCita() {
   return (
     <form onSubmit={enviar} className="grid gap-5 sm:grid-cols-2">
       <label className="block text-sm font-medium text-texto">
-        Nombre y apellidos
+        Nombre y apellido
         <input name="nombre" required className={campo} autoComplete="name" />
       </label>
       <label className="block text-sm font-medium text-texto">

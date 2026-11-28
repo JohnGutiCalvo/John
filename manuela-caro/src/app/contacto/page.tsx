@@ -23,7 +23,7 @@ export default function Contacto() {
           <TituloSeccion
             etiqueta="Contacto"
             titulo="Estamos aquí para ayudarte"
-            texto="Pedí un turno, resuelve tus dudas o ven a visitarnos. Te respondemos lo antes posible."
+            texto="Pedí un turno, resolvé tus dudas o vení a visitarnos. Te respondemos lo antes posible."
           />
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {canales.map((c) => (
