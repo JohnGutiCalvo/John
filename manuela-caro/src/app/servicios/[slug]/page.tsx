@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { IconoServicio } from "@/components/IconoServicio";
-import { Boton, Contenedor, Etiqueta, HuecoFoto, Pendiente } from "@/components/ui";
+import { Boton, Contenedor, Etiqueta, HuecoFoto } from "@/components/ui";
+import { contenidoServicios } from "@/lib/contenidoServicios";
 import { servicioPorSlug, servicios } from "@/lib/servicios";
 
 export function generateStaticParams() {
@@ -19,8 +20,7 @@ export async function generateMetadata({
   return s ? { title: s.nombre, description: s.resumen } : {};
 }
 
-// Plantilla de cada servicio. Cuando la doctora nos pase la explicación de
-// cada tratamiento, rellenaremos estas secciones.
+// Página de cada tratamiento. El contenido vive en src/lib/contenidoServicios.ts.
 export default async function Servicio({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const s = servicioPorSlug(slug);
@@ -30,12 +30,7 @@ export default async function Servicio({ params }: { params: Promise<{ slug: str
     .filter((o) => o.categoria === s.categoria && o.slug !== s.slug)
     .slice(0, 3);
 
-  const bloques = [
-    { titulo: "¿En qué consiste?", texto: "Explicación del tratamiento." },
-    { titulo: "¿Para quién está indicado?", texto: "Casos y pacientes en los que se recomienda." },
-    { titulo: "¿Cómo es el proceso?", texto: "Fases, número de visitas y duración aproximada." },
-    { titulo: "Ventajas", texto: "Beneficios y resultados que se pueden esperar." },
-  ];
+  const c = contenidoServicios[s.slug];
 
   return (
     <>
@@ -52,7 +47,7 @@ export default async function Servicio({ params }: { params: Promise<{ slug: str
               <IconoServicio icono={s.icono} className="h-7 w-7" />
             </span>
             <h1 className="mt-6 text-5xl font-light leading-[1.05] text-texto sm:text-6xl">{s.nombre}</h1>
-            <p className="mt-4 max-w-md text-lg leading-relaxed text-texto-suave">{s.resumen}</p>
+            <p className="mt-5 max-w-md text-[1.05rem] leading-[1.8] text-texto-suave">{c?.intro ?? s.resumen}</p>
             <div className="mt-8">
               <Boton href="/contacto#cita">Pedir cita para este tratamiento</Boton>
             </div>
@@ -61,32 +56,78 @@ export default async function Servicio({ params }: { params: Promise<{ slug: str
         </Contenedor>
       </section>
 
-      <Contenedor className="grid gap-12 py-16 lg:grid-cols-[1fr_320px]">
-        <div className="space-y-10">
-          <p className="rounded-sm border border-dashed border-acento/60 bg-acento/5 p-4 text-sm text-texto-suave">
-            <Pendiente>Pendiente</Pendiente> Aquí irá la explicación detallada que nos pase la
-            doctora para este tratamiento.
-          </p>
-          {bloques.map((b) => (
-            <section key={b.titulo}>
-              <h2 className="text-3xl font-normal text-texto">{b.titulo}</h2>
-              <p className="mt-3 leading-relaxed text-texto-suave">{b.texto}</p>
-            </section>
-          ))}
-          <section>
-            <h2 className="text-3xl font-normal text-texto">Preguntas frecuentes</h2>
-            <div className="mt-4 divide-y divide-borde rounded-sm border border-borde bg-superficie">
-              {["¿Duele?", "¿Cuánto dura el tratamiento?", "¿Cuánto cuesta?"].map((q) => (
-                <details key={q} className="group p-5">
-                  <summary className="cursor-pointer list-none font-medium text-texto">
-                    {q}
-                    <span className="float-right text-primario group-open:rotate-45 transition-transform">+</span>
-                  </summary>
-                  <p className="mt-3 text-sm text-texto-suave">Respuesta pendiente.</p>
-                </details>
-              ))}
-            </div>
-          </section>
+      <Contenedor className="grid gap-16 py-20 lg:grid-cols-[1fr_320px]">
+        <div className="space-y-16">
+          {c ? (
+            <>
+              <section>
+                <h2 className="text-4xl font-light text-texto">¿En qué consiste?</h2>
+                <div className="mt-4 space-y-4 leading-[1.85] text-texto-suave">
+                  {c.consiste.map((t) => (
+                    <p key={t}>{t}</p>
+                  ))}
+                </div>
+              </section>
+
+              <section>
+                <h2 className="text-4xl font-light text-texto">¿Para quién está indicado?</h2>
+                <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                  {c.indicado.map((t) => (
+                    <li key={t} className="flex gap-3 border-t border-borde pt-3 text-texto-suave">
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-acento" />
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section>
+                <h2 className="text-4xl font-light text-texto">¿Cómo es el proceso?</h2>
+                <ol className="mt-6 grid gap-6 sm:grid-cols-2">
+                  {c.proceso.map((p, i) => (
+                    <li key={p.titulo} className="border-t border-acento/60 pt-4">
+                      <span className="font-serif text-3xl font-light italic text-acento">0{i + 1}</span>
+                      <h3 className="mt-1 text-2xl text-texto">{p.titulo}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-texto-suave">{p.texto}</p>
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-6 text-sm text-texto-suave">
+                  <span className="text-[0.65rem] uppercase tracking-[0.25em] text-primario">Duración orientativa · </span>
+                  {c.duracion}
+                </p>
+              </section>
+
+              <section className="bg-fondo-alt p-8 sm:p-10">
+                <h2 className="text-4xl font-light text-texto">Ventajas</h2>
+                <ul className="mt-5 space-y-3">
+                  {c.ventajas.map((t) => (
+                    <li key={t} className="flex gap-3 text-texto-suave">
+                      <span className="text-acento">✦</span>
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section>
+                <h2 className="text-4xl font-light text-texto">Preguntas frecuentes</h2>
+                <div className="mt-5 divide-y divide-borde border-y border-borde">
+                  {c.faqs.map((f) => (
+                    <details key={f.p} className="group py-5">
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl text-texto">
+                        {f.p}
+                        <span className="text-2xl font-light text-primario transition-transform group-open:rotate-45">+</span>
+                      </summary>
+                      <p className="mt-3 leading-relaxed text-texto-suave">{f.r}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            </>
+          ) : (
+            <p className="text-texto-suave">Contenido en preparación.</p>
+          )}
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">

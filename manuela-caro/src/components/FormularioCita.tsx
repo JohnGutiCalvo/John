@@ -58,7 +58,7 @@ export function FormularioCita() {
           onChange={(e) => setAceptado(e.target.checked)}
           className="mt-1 h-4 w-4 accent-[var(--primario)]"
         />
-        He leído y acepto la política de privacidad.
+        <span>He leído y acepto la <a href="/privacidad" className="underline hover:text-texto">política de privacidad</a>.</span>
       </label>
       <div className="sm:col-span-2">
         <button

@@ -73,9 +73,9 @@ export function PieDePagina() {
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-texto-suave sm:flex-row sm:justify-between sm:px-6">
           <p>© {new Date().getFullYear()} {clinica.doctora}. Todos los derechos reservados.</p>
           <p className="flex gap-4">
-            <span>Aviso legal</span>
-            <span>Privacidad</span>
-            <span>Cookies</span>
+            <Link href="/aviso-legal" className="hover:text-texto">Aviso legal</Link>
+            <Link href="/privacidad" className="hover:text-texto">Privacidad</Link>
+            <Link href="/cookies" className="hover:text-texto">Cookies</Link>
           </p>
         </div>
       </div>

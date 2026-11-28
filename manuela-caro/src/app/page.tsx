@@ -79,9 +79,9 @@ export default function Inicio() {
             </div>
             <dl className="mt-14 grid max-w-md grid-cols-3 divide-x divide-borde border-t border-borde pt-8">
               {[
-                ["+10", "años de experiencia"],
-                ["+2.000", "sonrisas tratadas"],
                 ["15", "tratamientos"],
+                ["1:1", "atención personal"],
+                ["3D", "diagnóstico digital"],
               ].map(([n, t]) => (
                 <div key={t} className="px-4 first:pl-0">
                   <dt className="font-serif text-4xl font-light text-primario-oscuro">{n}</dt>
