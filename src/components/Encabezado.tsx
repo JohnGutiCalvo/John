@@ -13,7 +13,7 @@ export function Encabezado() {
   return (
     <header className="sticky top-0 z-40 border-b border-borde bg-superficie/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4 sm:px-6">
-        <Link href="/" aria-label="Ir al inicio de DólarTienda">
+        <Link href="/" aria-label="Ir al inicio de DólarShop">
           <Logo />
         </Link>
 

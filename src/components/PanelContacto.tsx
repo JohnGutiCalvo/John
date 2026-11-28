@@ -7,7 +7,7 @@ import { whatsappLink } from "@/lib/format";
 export function PanelContacto({ anuncio }: { anuncio: AnuncioPublico }) {
   const [visible, setVisible] = useState(false);
 
-  const mensaje = `Hola, vi tu anuncio "${anuncio.titulo}" en DólarTienda y me interesa.`;
+  const mensaje = `Hola, vi tu anuncio "${anuncio.titulo}" en DólarShop y me interesa.`;
 
   return (
     <div className="space-y-3">

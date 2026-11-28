@@ -6,14 +6,14 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "DólarTienda · Clasificados en dólares",
-    template: "%s · DólarTienda",
+    default: "DólarShop · Clasificados en dólares",
+    template: "%s · DólarShop",
   },
   description:
     "Compra y vende en dólares cerca de ti. Publica tu anuncio gratis en minutos y negocia directo por WhatsApp.",
-  applicationName: "DólarTienda",
+  applicationName: "DólarShop",
   openGraph: {
-    title: "DólarTienda · Clasificados en dólares",
+    title: "DólarShop · Clasificados en dólares",
     description: "Publica tu anuncio gratis y véndelo en dólares.",
     type: "website",
     locale: "es_VE",

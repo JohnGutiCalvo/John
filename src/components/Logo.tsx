@@ -8,7 +8,7 @@ export function Logo({ className = "" }: { className?: string }) {
         $
       </span>
       <span className="text-xl font-extrabold tracking-tight text-texto">
-        Dólar<span className="text-marca-600">Tienda</span>
+        Dólar<span className="text-marca-600">Shop</span>
       </span>
     </span>
   );

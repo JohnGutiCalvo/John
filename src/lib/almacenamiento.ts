@@ -2,8 +2,8 @@
 
 import type { NuevoAnuncio } from "./types";
 
-const CLAVE_BORRADOR = "dolartienda:borrador";
-const CLAVE_MIS_ANUNCIOS = "dolartienda:mis-anuncios";
+const CLAVE_BORRADOR = "dolarshop:borrador";
+const CLAVE_MIS_ANUNCIOS = "dolarshop:mis-anuncios";
 
 export interface AnuncioPropio {
   id: string;
