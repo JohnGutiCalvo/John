@@ -1,9 +1,25 @@
 import type { Metadata } from "next";
+import { Cormorant_Garamond, Jost } from "next/font/google";
 import { Encabezado } from "@/components/Encabezado";
 import { PieDePagina } from "@/components/PieDePagina";
 import { SelectorPaleta } from "@/components/SelectorPaleta";
 import { scriptPaleta } from "@/lib/paletas";
 import "./globals.css";
+
+const serif = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  style: ["normal", "italic"],
+  variable: "--fuente-serif",
+  display: "swap",
+});
+
+const sans = Jost({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  variable: "--fuente-sans",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -22,7 +38,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" suppressHydrationWarning>
+    <html lang="es" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: scriptPaleta }} />
       </head>

@@ -48,34 +48,34 @@ export default async function Servicio({ params }: { params: Promise<{ slug: str
               </Link>{" "}
               / <span>{s.categoria}</span>
             </nav>
-            <span className="mt-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-superficie text-primario shadow-sm">
+            <span className="mt-6 flex h-14 w-14 items-center justify-center rounded-sm bg-superficie text-primario ">
               <IconoServicio icono={s.icono} className="h-7 w-7" />
             </span>
-            <h1 className="mt-5 text-5xl font-semibold leading-tight text-texto">{s.nombre}</h1>
+            <h1 className="mt-6 text-5xl font-light leading-[1.05] text-texto sm:text-6xl">{s.nombre}</h1>
             <p className="mt-4 max-w-md text-lg leading-relaxed text-texto-suave">{s.resumen}</p>
             <div className="mt-8">
               <Boton href="/contacto#cita">Pedir cita para este tratamiento</Boton>
             </div>
           </div>
-          <HuecoFoto texto="Imagen del tratamiento" className="aspect-[4/3] w-full" />
+          <HuecoFoto arco texto="Imagen del tratamiento" className="mx-auto aspect-[4/5] w-full max-w-sm" />
         </Contenedor>
       </section>
 
       <Contenedor className="grid gap-12 py-16 lg:grid-cols-[1fr_320px]">
         <div className="space-y-10">
-          <p className="rounded-xl border border-dashed border-acento/60 bg-acento/5 p-4 text-sm text-texto-suave">
+          <p className="rounded-sm border border-dashed border-acento/60 bg-acento/5 p-4 text-sm text-texto-suave">
             <Pendiente>Pendiente</Pendiente> Aquí irá la explicación detallada que nos pase la
             doctora para este tratamiento.
           </p>
           {bloques.map((b) => (
             <section key={b.titulo}>
-              <h2 className="text-3xl font-semibold text-texto">{b.titulo}</h2>
+              <h2 className="text-3xl font-normal text-texto">{b.titulo}</h2>
               <p className="mt-3 leading-relaxed text-texto-suave">{b.texto}</p>
             </section>
           ))}
           <section>
-            <h2 className="text-3xl font-semibold text-texto">Preguntas frecuentes</h2>
-            <div className="mt-4 divide-y divide-borde rounded-2xl border border-borde bg-superficie">
+            <h2 className="text-3xl font-normal text-texto">Preguntas frecuentes</h2>
+            <div className="mt-4 divide-y divide-borde rounded-sm border border-borde bg-superficie">
               {["¿Duele?", "¿Cuánto dura el tratamiento?", "¿Cuánto cuesta?"].map((q) => (
                 <details key={q} className="group p-5">
                   <summary className="cursor-pointer list-none font-medium text-texto">
@@ -90,7 +90,7 @@ export default async function Servicio({ params }: { params: Promise<{ slug: str
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
-          <div className="rounded-2xl bg-primario p-7 text-white">
+          <div className="bg-primario-oscuro p-8 text-white">
             <Etiqueta>
               <span className="text-white/80">Primera visita</span>
             </Etiqueta>
@@ -99,14 +99,14 @@ export default async function Servicio({ params }: { params: Promise<{ slug: str
             </p>
             <Link
               href="/contacto#cita"
-              className="mt-5 inline-block rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-primario-oscuro"
+              className="mt-5 inline-block rounded-none bg-white px-5 py-2.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-primario-oscuro"
             >
               Reservar cita
             </Link>
           </div>
           {relacionados.length > 0 && (
-            <div className="rounded-2xl border border-borde bg-superficie p-6">
-              <p className="text-xs font-semibold uppercase tracking-widest text-texto-suave">
+            <div className="rounded-sm border border-borde bg-superficie p-6">
+              <p className="text-xs font-medium uppercase tracking-widest text-texto-suave">
                 También en {s.categoria}
               </p>
               <ul className="mt-4 space-y-3">

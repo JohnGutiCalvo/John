@@ -30,9 +30,9 @@ export default function Contacto() {
               <a
                 key={c.titulo}
                 href={c.href}
-                className="rounded-2xl border border-borde bg-superficie p-6 transition-colors hover:border-primario"
+                className="rounded-sm border border-borde bg-superficie p-6 transition-colors hover:border-primario"
               >
-                <p className="text-xs font-semibold uppercase tracking-widest text-primario">{c.titulo}</p>
+                <p className="text-[0.62rem] uppercase tracking-[0.3em] text-acento">{c.titulo}</p>
                 <p className="mt-2 font-serif text-2xl text-texto">{c.valor}</p>
               </a>
             ))}
@@ -42,7 +42,7 @@ export default function Contacto() {
 
       <Contenedor className="grid gap-12 py-16 lg:grid-cols-[1.3fr_1fr]">
         <section id="cita" className="scroll-mt-28">
-          <h2 className="text-4xl font-semibold text-texto">Pide tu cita</h2>
+          <h2 className="text-4xl font-normal text-texto">Pide tu cita</h2>
           <p className="mt-2 mb-8 text-texto-suave">
             Rellena el formulario y te contactaremos para confirmar día y hora.
           </p>
@@ -50,17 +50,17 @@ export default function Contacto() {
         </section>
 
         <aside className="space-y-6">
-          <div className="rounded-2xl border border-borde bg-superficie p-7">
-            <h3 className="text-2xl font-semibold text-texto">Dónde estamos</h3>
+          <div className="rounded-sm border border-borde bg-superficie p-7">
+            <h3 className="text-2xl font-normal text-texto">Dónde estamos</h3>
             <p className="mt-2 text-texto-suave">{clinica.direccion}</p>
-            <div className="mt-5 flex aspect-[4/3] items-center justify-center rounded-xl bg-fondo-alt text-sm text-texto-suave">
+            <div className="mt-5 flex aspect-[4/3] items-center justify-center rounded-sm bg-fondo-alt text-sm text-texto-suave">
               <span className="flex items-center gap-2">
                 <Pendiente>Pendiente</Pendiente> Mapa de Google
               </span>
             </div>
           </div>
-          <div className="rounded-2xl border border-borde bg-superficie p-7">
-            <h3 className="text-2xl font-semibold text-texto">Horario</h3>
+          <div className="rounded-sm border border-borde bg-superficie p-7">
+            <h3 className="text-2xl font-normal text-texto">Horario</h3>
             <dl className="mt-4 divide-y divide-borde text-sm">
               {clinica.horario.map((h) => (
                 <div key={h.dias} className="flex justify-between gap-4 py-3">

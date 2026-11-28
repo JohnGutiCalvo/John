@@ -25,7 +25,7 @@ export function FormularioCita() {
   }
 
   const campo =
-    "mt-1.5 w-full rounded-xl border border-borde bg-superficie px-4 py-3 text-texto outline-none transition-colors focus:border-primario";
+    "mt-1.5 w-full rounded-sm border border-borde bg-superficie px-4 py-3 text-texto outline-none transition-colors focus:border-primario";
 
   return (
     <form onSubmit={enviar} className="grid gap-5 sm:grid-cols-2">
@@ -63,7 +63,7 @@ export function FormularioCita() {
       <div className="sm:col-span-2">
         <button
           type="submit"
-          className="w-full rounded-full bg-primario px-6 py-3.5 font-semibold text-white transition-colors hover:bg-primario-oscuro sm:w-auto"
+          className="w-full rounded-none bg-primario-oscuro px-6 py-3.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-white transition-colors hover:bg-primario sm:w-auto"
         >
           Solicitar cita por WhatsApp
         </button>

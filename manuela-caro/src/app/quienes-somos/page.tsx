@@ -40,7 +40,7 @@ export default function QuienesSomos() {
         <Contenedor className="grid items-center gap-12 md:grid-cols-[1.1fr_1fr]">
           <div>
             <Etiqueta>Quiénes somos</Etiqueta>
-            <h1 className="mt-4 text-5xl font-semibold leading-tight text-texto sm:text-6xl">
+            <h1 className="mt-6 text-[3.4rem] font-light leading-[1.05] text-texto sm:text-[4.6rem]">
               Hola, soy <span className="italic text-primario">Manuela</span>.
             </h1>
             <div className="mt-6 space-y-4 text-lg leading-relaxed text-texto-suave">
@@ -59,11 +59,14 @@ export default function QuienesSomos() {
               {clinica.doctora} · {clinica.colegiado}
             </p>
           </div>
-          <HuecoFoto texto="Retrato de la doctora" className="aspect-[4/5] w-full" />
+          <div className="relative mx-auto w-full max-w-sm">
+            <div className="absolute -inset-4 rounded-t-full border border-acento/50" aria-hidden="true" />
+            <HuecoFoto arco texto="Retrato de la doctora" className="aspect-[3/4] w-full" />
+          </div>
         </Contenedor>
       </section>
 
-      <section className="py-20">
+      <section className="py-28">
         <Contenedor>
           <TituloSeccion
             etiqueta="Nuestra filosofía"
@@ -72,9 +75,9 @@ export default function QuienesSomos() {
           />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {filosofia.map((f, i) => (
-              <div key={f.titulo} className="rounded-2xl border border-borde bg-superficie p-8">
-                <span className="font-serif text-5xl text-acento">0{i + 1}</span>
-                <h3 className="mt-4 text-2xl font-semibold text-texto">{f.titulo}</h3>
+              <div key={f.titulo} className="border-t border-acento/60 pt-8">
+                <span className="font-serif text-5xl font-light italic text-acento">0{i + 1}</span>
+                <h3 className="mt-4 text-2xl font-normal text-texto">{f.titulo}</h3>
                 <p className="mt-3 leading-relaxed text-texto-suave">{f.texto}</p>
               </div>
             ))}
@@ -82,7 +85,7 @@ export default function QuienesSomos() {
         </Contenedor>
       </section>
 
-      <section className="bg-fondo-alt py-20">
+      <section className="bg-fondo-alt py-28">
         <Contenedor className="grid gap-12 md:grid-cols-2">
           <div>
             <TituloSeccion
@@ -93,10 +96,10 @@ export default function QuienesSomos() {
           </div>
           <ol className="space-y-4">
             {formacion.map((f) => (
-              <li key={f.titulo} className="flex gap-5 rounded-2xl border border-borde bg-superficie p-5">
+              <li key={f.titulo} className="flex gap-5 rounded-sm border border-borde bg-superficie p-5">
                 <span className="w-12 shrink-0 font-serif text-2xl text-primario">{f.año}</span>
                 <span>
-                  <span className="block font-semibold text-texto">{f.titulo}</span>
+                  <span className="block font-medium text-texto">{f.titulo}</span>
                   <span className="text-sm text-texto-suave">{f.centro}</span>
                 </span>
               </li>
@@ -105,7 +108,7 @@ export default function QuienesSomos() {
         </Contenedor>
       </section>
 
-      <section className="py-20">
+      <section className="py-28">
         <Contenedor>
           <TituloSeccion
             etiqueta="La clínica"

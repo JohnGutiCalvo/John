@@ -57,45 +57,46 @@ export default function Inicio() {
       {/* Portada */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-x-0 top-0 -z-10 h-full bg-gradient-to-b from-fondo-alt to-fondo" />
-        <Contenedor className="grid items-center gap-12 py-16 md:grid-cols-2 md:py-24">
+        <Contenedor className="grid items-center gap-16 py-16 md:grid-cols-[1.1fr_1fr] md:py-28">
           <div>
             <Etiqueta>Odontología · Ortodoncia</Etiqueta>
-            <h1 className="mt-4 text-5xl font-semibold leading-[1.05] text-texto sm:text-6xl">
+            <h1 className="mt-6 text-[3.4rem] font-light leading-[1] text-texto sm:text-[5rem]">
               Tu sonrisa,
               <br />
-              <span className="italic text-primario">en buenas manos.</span>
+              <span className="italic text-primario">en buenas manos</span>
             </h1>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-texto-suave">
+            <p className="mt-8 max-w-md text-[1.05rem] leading-[1.8] text-texto-suave">
               Soy la {clinica.doctora}, odontóloga especializada en ortodoncia.
               Cuidamos la salud y la estética de tu boca con un trato cercano y
               tratamientos pensados para ti.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-10 flex flex-wrap gap-4">
               <Boton href="/contacto#cita">Pedir primera cita</Boton>
               <Boton href="/servicios" variante="secundario">
                 Ver tratamientos
               </Boton>
             </div>
-            <dl className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-borde pt-6">
+            <dl className="mt-14 grid max-w-md grid-cols-3 divide-x divide-borde border-t border-borde pt-8">
               {[
                 ["+10", "años de experiencia"],
                 ["+2.000", "sonrisas tratadas"],
                 ["15", "tratamientos"],
               ].map(([n, t]) => (
-                <div key={t}>
-                  <dt className="font-serif text-3xl font-semibold text-texto">{n}</dt>
-                  <dd className="mt-1 text-xs leading-snug text-texto-suave">{t}</dd>
+                <div key={t} className="px-4 first:pl-0">
+                  <dt className="font-serif text-4xl font-light text-primario-oscuro">{n}</dt>
+                  <dd className="mt-2 text-[0.65rem] uppercase leading-snug tracking-[0.18em] text-texto-suave">{t}</dd>
                 </div>
               ))}
             </dl>
           </div>
 
-          <div className="relative">
-            <HuecoFoto texto="Foto de la doctora" className="aspect-[4/5] w-full" />
-            <div className="absolute -bottom-6 -left-4 flex items-center gap-3 rounded-2xl border border-borde bg-superficie p-4 shadow-lg sm:-left-8">
-              <IconoDiente className="h-10 w-10" />
+          <div className="relative mx-auto w-full max-w-md">
+            <div className="absolute -inset-4 rounded-t-full border border-acento/50" aria-hidden="true" />
+            <HuecoFoto arco texto="Foto de la doctora" className="aspect-[3/4] w-full" />
+            <div className="absolute -bottom-8 -left-4 flex items-center gap-4 border border-borde bg-superficie px-6 py-5 shadow-[0_30px_60px_-30px_rgba(60,30,40,.4)] sm:-left-12">
+              <IconoDiente className="h-11 w-11" />
               <div>
-                <p className="text-sm font-semibold text-texto">Primera visita</p>
+                <p className="font-serif text-xl text-texto">Primera visita</p>
                 <p className="text-xs text-texto-suave">Diagnóstico y plan personalizado</p>
               </div>
             </div>
@@ -104,13 +105,12 @@ export default function Inicio() {
       </section>
 
       {/* Valores */}
-      <section className="py-16">
+      <section className="py-24">
         <Contenedor>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {valores.map((v) => (
-              <div key={v.titulo} className="rounded-2xl border border-borde bg-superficie p-6">
-                <div className="h-1 w-10 rounded-full bg-acento" />
-                <h3 className="mt-4 text-xl font-semibold text-texto">{v.titulo}</h3>
+              <div key={v.titulo} className="border-t border-acento/60 pt-6">
+                <h3 className="text-2xl font-normal text-texto">{v.titulo}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-texto-suave">{v.texto}</p>
               </div>
             ))}
@@ -119,7 +119,7 @@ export default function Inicio() {
       </section>
 
       {/* Servicios destacados */}
-      <section className="bg-fondo-alt py-20">
+      <section className="bg-fondo-alt py-28">
         <Contenedor>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <TituloSeccion
@@ -136,17 +136,18 @@ export default function Inicio() {
               <Link
                 key={s.slug}
                 href={`/servicios/${s.slug}`}
-                className="group rounded-2xl border border-borde bg-superficie p-7 transition-all hover:-translate-y-1 hover:border-primario hover:shadow-lg"
+                className="group border border-borde bg-superficie p-9 transition-all duration-500 hover:-translate-y-1 hover:border-primario hover:shadow-[0_20px_40px_-24px_rgba(60,30,40,.35)]"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primario-suave text-primario">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primario-suave text-primario">
                   <IconoServicio icono={s.icono} />
                 </span>
-                <p className="mt-5 text-xs font-medium uppercase tracking-widest text-texto-suave">
+                <p className="mt-6 text-[0.62rem] uppercase tracking-[0.3em] text-acento">
                   {s.categoria}
                 </p>
-                <h3 className="mt-1 text-2xl font-semibold text-texto">{s.nombre}</h3>
+                <h3 className="mt-2 text-[1.9rem] font-normal leading-tight text-texto">{s.nombre}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-texto-suave">{s.resumen}</p>
-                <span className="mt-4 inline-block text-sm font-semibold text-primario group-hover:underline">
+                <span className="mt-6 inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.25em] text-primario-oscuro">
+                  <span className="h-px w-6 bg-acento transition-all group-hover:w-10" />
                   Saber más
                 </span>
               </Link>
@@ -156,9 +157,9 @@ export default function Inicio() {
       </section>
 
       {/* Sobre la doctora */}
-      <section className="py-20">
-        <Contenedor className="grid items-center gap-12 md:grid-cols-2">
-          <HuecoFoto texto="Foto de la clínica" className="aspect-[4/3] w-full" />
+      <section className="py-28">
+        <Contenedor className="grid items-center gap-16 md:grid-cols-2">
+          <HuecoFoto arco texto="Foto de la clínica" className="mx-auto aspect-[4/5] w-full max-w-sm" />
           <div>
             <TituloSeccion
               etiqueta="Quiénes somos"
@@ -185,19 +186,20 @@ export default function Inicio() {
       </section>
 
       {/* Cómo trabajamos */}
-      <section className="bg-primario-oscuro py-20 text-white">
+      <section className="bg-primario-oscuro py-28 text-white">
         <Contenedor>
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-acento">
+          <p className="flex items-center gap-3 text-[0.7rem] uppercase tracking-[0.32em] text-acento">
+            <span className="h-px w-8 bg-acento" />
             Cómo trabajamos
           </p>
-          <h2 className="mt-3 max-w-xl text-4xl font-semibold sm:text-5xl">
+          <h2 className="mt-4 max-w-xl text-4xl font-light sm:text-[3.4rem]">
             Paso a paso, contigo
           </h2>
           <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {pasos.map((p) => (
-              <li key={p.n} className="border-t border-white/20 pt-6">
-                <span className="font-serif text-4xl text-acento">{p.n}</span>
-                <h3 className="mt-3 text-2xl font-semibold">{p.titulo}</h3>
+              <li key={p.n} className="border-t border-acento/40 pt-8">
+                <span className="font-serif text-5xl font-light italic text-acento">{p.n}</span>
+                <h3 className="mt-3 text-2xl font-normal">{p.titulo}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-white/75">{p.texto}</p>
               </li>
             ))}
@@ -206,17 +208,17 @@ export default function Inicio() {
       </section>
 
       {/* Testimonios */}
-      <section className="py-20">
+      <section className="py-28">
         <Contenedor>
           <TituloSeccion etiqueta="Opiniones" titulo="Lo que dicen nuestros pacientes" centrado />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {testimonios.map((t) => (
-              <figure key={t.autor} className="rounded-2xl border border-borde bg-superficie p-7">
-                <div className="text-acento" aria-label="5 estrellas">★★★★★</div>
-                <blockquote className="mt-4 font-serif text-xl leading-snug text-texto">
+              <figure key={t.autor} className="border border-borde bg-superficie p-10 text-center">
+                <div className="text-sm tracking-[0.3em] text-acento" aria-label="5 estrellas">★★★★★</div>
+                <blockquote className="mt-6 font-serif text-2xl font-light italic leading-snug text-texto">
                   “{t.texto}”
                 </blockquote>
-                <figcaption className="mt-4 text-sm text-texto-suave">— {t.autor}</figcaption>
+                <figcaption className="mt-6 text-[0.65rem] uppercase tracking-[0.3em] text-texto-suave">{t.autor}</figcaption>
               </figure>
             ))}
           </div>
@@ -229,9 +231,9 @@ export default function Inicio() {
       {/* Llamada a la acción */}
       <section>
         <Contenedor>
-          <div className="flex flex-col items-start justify-between gap-8 rounded-3xl bg-primario-suave p-10 md:flex-row md:items-center md:p-14">
+          <div className="relative flex flex-col items-start justify-between gap-8 border border-acento/50 bg-primario-suave p-10 outline outline-1 outline-offset-[-12px] outline-acento/30 md:flex-row md:items-center md:p-16">
             <div>
-              <h2 className="text-4xl font-semibold text-texto">¿Hablamos de tu sonrisa?</h2>
+              <h2 className="text-4xl font-light text-texto sm:text-5xl">¿Hablamos de <span className="italic text-primario">tu sonrisa</span>?</h2>
               <p className="mt-3 max-w-lg text-texto-suave">
                 Pide tu primera cita y te haremos una valoración completa sin compromiso.
               </p>
@@ -240,7 +242,7 @@ export default function Inicio() {
               <Boton href="/contacto#cita">Pedir cita</Boton>
               <a
                 href={`tel:${clinica.telefono.replace(/\s/g, "")}`}
-                className="inline-flex items-center rounded-full border border-primario px-6 py-3 text-sm font-semibold text-primario-oscuro"
+                className="inline-flex items-center rounded-none border border-primario px-6 py-3 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-primario-oscuro"
               >
                 {clinica.telefono}
               </a>

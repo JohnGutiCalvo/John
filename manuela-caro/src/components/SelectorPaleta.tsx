@@ -12,10 +12,10 @@ export function aplicarPaleta(id: IdPaleta) {
 }
 
 export function usePaleta(): IdPaleta {
-  const [actual, setActual] = useState<IdPaleta>("salvia");
+  const [actual, setActual] = useState<IdPaleta>("rosa");
   useEffect(() => {
     const leer = () =>
-      setActual((document.documentElement.dataset.paleta as IdPaleta) || "salvia");
+      setActual((document.documentElement.dataset.paleta as IdPaleta) || "rosa");
     leer();
     window.addEventListener("mc-paleta", leer);
     return () => window.removeEventListener("mc-paleta", leer);
@@ -31,8 +31,8 @@ export function SelectorPaleta() {
   return (
     <div className="fixed bottom-4 left-4 z-50">
       {abierto && (
-        <div className="mb-3 w-64 rounded-2xl border border-borde bg-superficie p-4 shadow-xl">
-          <p className="text-xs font-semibold uppercase tracking-widest text-texto-suave">
+        <div className="mb-3 w-64 rounded-sm border border-borde bg-superficie p-4 shadow-xl">
+          <p className="text-xs font-medium uppercase tracking-widest text-texto-suave">
             Propuestas de color
           </p>
           <ul className="mt-3 space-y-1">
@@ -41,8 +41,8 @@ export function SelectorPaleta() {
                 <button
                   type="button"
                   onClick={() => aplicarPaleta(p.id)}
-                  className={`flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left text-sm transition-colors ${
-                    actual === p.id ? "bg-primario-suave font-semibold" : "hover:bg-fondo-alt"
+                  className={`flex w-full items-center gap-3 rounded-sm px-2 py-2 text-left text-sm transition-colors ${
+                    actual === p.id ? "bg-primario-suave font-medium" : "hover:bg-fondo-alt"
                   }`}
                 >
                   <span className="flex -space-x-1">
@@ -59,7 +59,7 @@ export function SelectorPaleta() {
               </li>
             ))}
           </ul>
-          <a href="/propuestas" className="mt-3 block text-center text-xs font-semibold text-primario hover:underline">
+          <a href="/propuestas" className="mt-3 block text-center text-xs font-medium text-primario hover:underline">
             Ver propuestas de color y logo →
           </a>
         </div>

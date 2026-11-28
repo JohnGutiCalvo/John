@@ -6,11 +6,11 @@ import { aplicarPaleta, usePaleta } from "./SelectorPaleta";
 export function TarjetasPaleta() {
   const actual = usePaleta();
   return (
-    <div className="mt-12 grid gap-6 md:grid-cols-2">
+    <div className="mt-12 grid gap-6 md:grid-cols-3">
       {paletas.map((p, i) => (
         <article
           key={p.id}
-          className={`overflow-hidden rounded-2xl border bg-superficie ${
+          className={`overflow-hidden rounded-sm border bg-superficie ${
             actual === p.id ? "border-primario ring-2 ring-primario/30" : "border-borde"
           }`}
         >
@@ -24,18 +24,18 @@ export function TarjetasPaleta() {
             ))}
           </div>
           <div className="p-6">
-            <p className="text-xs font-semibold uppercase tracking-widest text-texto-suave">
+            <p className="text-xs font-medium uppercase tracking-widest text-texto-suave">
               Propuesta {i + 1}
             </p>
-            <h3 className="mt-1 text-2xl font-semibold text-texto">{p.nombre}</h3>
+            <h3 className="mt-1 text-2xl font-normal text-texto">{p.nombre}</h3>
             <p className="mt-2 text-sm leading-relaxed text-texto-suave">{p.descripcion}</p>
             <button
               type="button"
               onClick={() => aplicarPaleta(p.id)}
-              className={`mt-5 rounded-full px-5 py-2.5 text-sm font-semibold ${
+              className={`mt-5 rounded-none px-5 py-2.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] ${
                 actual === p.id
                   ? "bg-primario-suave text-primario-oscuro"
-                  : "bg-primario text-white hover:bg-primario-oscuro"
+                  : "bg-primario-oscuro text-white hover:bg-primario"
               }`}
             >
               {actual === p.id ? "✓ Aplicada" : "Aplicar a la web"}

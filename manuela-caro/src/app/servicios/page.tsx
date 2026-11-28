@@ -28,7 +28,7 @@ export default function Servicios() {
               <a
                 key={c.nombre}
                 href={`#${ancla(c.nombre)}`}
-                className="rounded-full border border-borde bg-superficie px-4 py-2 text-sm font-medium text-texto hover:border-primario"
+                className="rounded-none border border-borde bg-superficie px-4 py-2 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-texto hover:border-primario"
               >
                 {c.nombre}
               </a>
@@ -43,7 +43,7 @@ export default function Servicios() {
           return (
             <section key={c.nombre} id={ancla(c.nombre)} className="scroll-mt-28">
               <div className="flex flex-col gap-2 border-b border-borde pb-5 sm:flex-row sm:items-end sm:justify-between">
-                <h2 className="text-3xl font-semibold text-texto sm:text-4xl">{c.nombre}</h2>
+                <h2 className="text-3xl font-normal text-texto sm:text-4xl">{c.nombre}</h2>
                 <p className="text-texto-suave">{c.descripcion}</p>
               </div>
               <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -51,20 +51,21 @@ export default function Servicios() {
                   <Link
                     key={s.slug}
                     href={`/servicios/${s.slug}`}
-                    className="group flex gap-4 rounded-2xl border border-borde bg-superficie p-6 transition-all hover:border-primario hover:shadow-md"
+                    className="group flex gap-4 rounded-sm border border-borde bg-superficie p-6 transition-all hover:border-primario hover:shadow-[0_20px_40px_-24px_rgba(60,30,40,.35)]"
                   >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primario-suave text-primario">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primario-suave text-primario">
                       <IconoServicio icono={s.icono} />
                     </span>
                     <span>
-                      <span className="block font-serif text-xl font-semibold text-texto">
+                      <span className="block font-serif text-2xl font-normal leading-tight text-texto">
                         {s.nombre}
                       </span>
                       <span className="mt-1 block text-sm leading-relaxed text-texto-suave">
                         {s.resumen}
                       </span>
-                      <span className="mt-3 block text-sm font-semibold text-primario group-hover:underline">
-                        Ver tratamiento →
+                      <span className="mt-4 flex items-center gap-2 text-[0.62rem] uppercase tracking-[0.25em] text-primario-oscuro">
+                        <span className="h-px w-5 bg-acento transition-all group-hover:w-9" />
+                        Ver tratamiento
                       </span>
                     </span>
                   </Link>
@@ -74,8 +75,8 @@ export default function Servicios() {
           );
         })}
 
-        <div className="rounded-3xl bg-primario-suave p-10 text-center">
-          <h2 className="text-3xl font-semibold text-texto">¿No sabes qué tratamiento necesitas?</h2>
+        <div className="rounded-sm bg-primario-suave p-10 text-center">
+          <h2 className="text-3xl font-normal text-texto">¿No sabes qué tratamiento necesitas?</h2>
           <p className="mx-auto mt-3 max-w-lg text-texto-suave">
             En la primera visita valoramos tu caso y te recomendamos la mejor opción.
           </p>

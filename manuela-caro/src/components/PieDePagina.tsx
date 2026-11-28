@@ -7,7 +7,7 @@ import { Logo } from "./Logo";
 export function PieDePagina() {
   return (
     <footer className="mt-24 border-t border-borde bg-fondo-alt">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div className="md:col-span-1">
           <Logo />
           <p className="mt-4 text-sm leading-relaxed text-texto-suave">
@@ -18,7 +18,7 @@ export function PieDePagina() {
         </div>
 
         <div>
-          <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-primario">
+          <h3 className="font-sans text-xs font-normal uppercase tracking-widest text-primario">
             Navegación
           </h3>
           <ul className="mt-4 space-y-2 text-sm">
@@ -33,7 +33,7 @@ export function PieDePagina() {
         </div>
 
         <div>
-          <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-primario">
+          <h3 className="font-sans text-xs font-normal uppercase tracking-widest text-primario">
             Servicios destacados
           </h3>
           <ul className="mt-4 space-y-2 text-sm">
@@ -51,7 +51,7 @@ export function PieDePagina() {
         </div>
 
         <div>
-          <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-primario">
+          <h3 className="font-sans text-xs font-normal uppercase tracking-widest text-primario">
             Contacto
           </h3>
           <ul className="mt-4 space-y-2 text-sm text-texto-suave">

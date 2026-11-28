@@ -2,32 +2,25 @@
 
 export const paletas = [
   {
-    id: "salvia",
-    nombre: "Salvia y arena",
-    descripcion:
-      "Verde salvia con tonos arena. Transmite calma, naturalidad y cercanía. Muy actual en clínicas boutique.",
-    colores: ["#5b7a6a", "#3f5a4c", "#c8a27a", "#f3efe7", "#fbf9f5"],
-  },
-  {
-    id: "azul",
-    nombre: "Azul clínico",
-    descripcion:
-      "Azul profundo con un toque aguamarina. Clásico del sector salud: confianza, limpieza y profesionalidad.",
-    colores: ["#1f5f8b", "#143f5e", "#3bb3a9", "#eef4f8", "#f8fbfd"],
-  },
-  {
     id: "rosa",
-    nombre: "Rosa empolvado",
+    nombre: "Rosa empolvado y champán",
     descripcion:
-      "Rosa suave con dorado. Elegante, cálido y femenino; ideal para una marca personal de doctora.",
-    colores: ["#a5676f", "#7a4850", "#b89a6a", "#f7efeb", "#fdf9f7"],
+      "Rosa antiguo con dorado champán sobre fondo marfil, y un vino profundo para contrastes. Sofisticado, femenino y atemporal.",
+    colores: ["#a3707a", "#5c3a43", "#b8976a", "#f6ebe8", "#fcf8f6"],
   },
   {
-    id: "turquesa",
-    nombre: "Turquesa y coral",
+    id: "nude",
+    nombre: "Nude y oro",
     descripcion:
-      "Turquesa fresco con acento coral. Alegre y cercano; conecta muy bien con familias y niños.",
-    colores: ["#148c8c", "#0d6363", "#ec8a6c", "#eef7f6", "#f9fcfc"],
+      "Rosa nude cálido, casi piel, con oro suave. La opción más luminosa y delicada, con aire de clínica estética de lujo.",
+    colores: ["#b5857c", "#6a4840", "#c3a27a", "#f5ebe4", "#fdfaf7"],
+  },
+  {
+    id: "malva",
+    nombre: "Malva y ciruela",
+    descripcion:
+      "Rosa malva con ciruela oscuro y toques dorados. Más profundo y con carácter, muy elegante en tonos oscuros.",
+    colores: ["#96687b", "#4b2f3d", "#b5956b", "#f3e8ec", "#fbf8f8"],
   },
 ] as const;
 
@@ -37,5 +30,5 @@ export type IdPaleta = (typeof paletas)[number]["id"];
 export const CLAVE = "mc-paleta";
 
 // Script que se ejecuta antes de pintar para recordar la paleta elegida.
-export const scriptPaleta = `try{var p=localStorage.getItem("${CLAVE}");if(p)document.documentElement.dataset.paleta=p}catch(e){}`;
+export const scriptPaleta = `try{var p=localStorage.getItem("${CLAVE}");if(${JSON.stringify(paletas.map((x) => x.id))}.indexOf(p)>-1)document.documentElement.dataset.paleta=p}catch(e){}`;
 

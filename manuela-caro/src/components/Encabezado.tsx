@@ -15,8 +15,8 @@ export function Encabezado() {
     href === "/" ? ruta === "/" : ruta.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-borde/70 bg-fondo/90 backdrop-blur">
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-borde/60 bg-fondo/85 backdrop-blur">
+      <div className="mx-auto flex h-24 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link href="/" aria-label="Inicio" onClick={() => setAbierto(false)}>
           <Logo />
         </Link>
@@ -26,10 +26,10 @@ export function Encabezado() {
             <Link
               key={e.href}
               href={e.href}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+              className={`relative px-4 py-2 text-[0.7rem] font-normal uppercase tracking-[0.22em] transition-colors after:absolute after:inset-x-4 after:-bottom-0.5 after:h-px after:origin-left after:bg-acento after:transition-transform ${
                 activo(e.href)
-                  ? "bg-primario-suave text-primario-oscuro"
-                  : "text-texto-suave hover:text-texto"
+                  ? "text-primario-oscuro after:scale-x-100"
+                  : "text-texto-suave after:scale-x-0 hover:text-texto hover:after:scale-x-100"
               }`}
             >
               {e.texto}
@@ -37,7 +37,7 @@ export function Encabezado() {
           ))}
           <Link
             href="/contacto#cita"
-            className="ml-3 rounded-full bg-primario px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primario-oscuro"
+            className="ml-5 rounded-none bg-primario-oscuro px-5 py-2.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-white transition-colors hover:bg-primario"
           >
             Pedir cita
           </Link>
@@ -63,7 +63,7 @@ export function Encabezado() {
               key={e.href}
               href={e.href}
               onClick={() => setAbierto(false)}
-              className={`block rounded-xl px-4 py-3 text-base font-medium ${
+              className={`block rounded-sm px-4 py-3 text-base font-medium ${
                 activo(e.href) ? "bg-primario-suave text-primario-oscuro" : "text-texto"
               }`}
             >
@@ -73,7 +73,7 @@ export function Encabezado() {
           <Link
             href="/contacto#cita"
             onClick={() => setAbierto(false)}
-            className="mt-3 block rounded-full bg-primario px-5 py-3 text-center font-semibold text-white"
+            className="mt-3 block rounded-none bg-primario-oscuro px-5 py-3 text-center text-[0.7rem] font-medium uppercase tracking-[0.2em] text-white"
           >
             Pedir cita
           </Link>
