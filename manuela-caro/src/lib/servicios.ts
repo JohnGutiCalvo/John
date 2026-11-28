@@ -78,7 +78,7 @@ export const servicios: Servicio[] = [
   },
   {
     slug: "ortodoncia-infantil",
-    nombre: "Ortodoncia infantil",
+    nombre: "Ortodoncia infantil y ortopedia funcional",
     categoria: "Ortodoncia",
     resumen:
       "Ortodoncia interceptiva para guiar el crecimiento de los maxilares y prevenir problemas futuros.",

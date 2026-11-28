@@ -29,12 +29,12 @@ function FotoArco({ className = "" }: { className?: string }) {
     <div className={`relative ${className}`}>
       <div className="absolute -inset-4 rounded-t-full border border-acento/50" aria-hidden="true" />
       <Image
-        src="/dra-manuela-caro-vertical.jpg"
+        src="/dra-manuela-caro-bata.jpg"
         alt="Dra. Manuela A. Caro"
-        width={440}
-        height={587}
+        width={940}
+        height={1254}
         sizes="(min-width: 768px) 384px, 85vw"
-        className="relative aspect-[3/4] w-full rounded-t-full object-cover"
+        className="relative aspect-[3/4] w-full rounded-t-full bg-white object-cover"
       />
     </div>
   );

@@ -72,9 +72,10 @@ export default function Inicio() {
               <span className="italic text-primario">en buenas manos</span>
             </h1>
             <p className="mt-8 max-w-md text-[1.05rem] leading-[1.8] text-texto-suave">
-              Soy la {clinica.doctora}, odontóloga especializada en ortodoncia.
-              Cuidamos la salud y la estética de tu boca con un trato cercano y
-              tratamientos pensados para ti.
+              Soy la {clinica.doctora}, especialista en Ortodoncia y Ortopedia de los
+              Maxilares por la Universidad de Buenos Aires y proveedora certificada de
+              Invisalign®. Cuido la salud y la estética de tu sonrisa con un trato cercano
+              y tratamientos pensados para vos.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <Boton href="/contacto#cita">Pedir primer turno</Boton>
@@ -84,9 +85,9 @@ export default function Inicio() {
             </div>
             <dl className="mt-14 grid max-w-md grid-cols-3 divide-x divide-borde border-t border-borde pt-8">
               {[
-                ["15", "tratamientos"],
-                ["1:1", "atención personal"],
-                ["3D", "diagnóstico digital"],
+                ["+8", "años de experiencia"],
+                ["7", "años docente en la UBA"],
+                ["UBA", "especialista en ortodoncia"],
               ].map(([n, t]) => (
                 <div key={t} className="px-4 first:pl-0">
                   <dt className="font-serif text-4xl font-light text-primario-oscuro">{n}</dt>
@@ -169,13 +170,14 @@ export default function Inicio() {
             <TituloSeccion
               etiqueta="Quiénes somos"
               titulo="Una clínica con nombre propio"
-              texto="Detrás de cada tratamiento está la doctora Manuela A. Caro, con una larga trayectoria profesional y académica en ortodoncia. Te atiende ella personalmente, desde la primera visita hasta el último control."
+              texto="Detrás de cada tratamiento está la doctora Manuela A. Caro, especialista en ortodoncia por la UBA, con más de ocho años de práctica clínica y siete años como docente universitaria. Te atiende ella personalmente, desde la primera visita hasta el último control."
             />
             <ul className="mt-6 space-y-3 text-texto-suave">
               {[
-                "Odontóloga especialista en Ortodoncia",
+                "Especialista en Ortodoncia y Ortopedia de los Maxilares (UBA)",
                 "Proveedora certificada de Invisalign®",
-                "Amplia experiencia clínica y docente",
+                "Docente de la Facultad de Odontología de la UBA (2018–2025)",
+                "Niños, adolescentes y adultos",
               ].map((t) => (
                 <li key={t} className="flex gap-3">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-acento" />
