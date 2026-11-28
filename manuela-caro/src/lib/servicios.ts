@@ -69,10 +69,10 @@ export const servicios: Servicio[] = [
   },
   {
     slug: "ortodoncia-invisible",
-    nombre: "Ortodoncia invisible",
+    nombre: "Ortodoncia invisible · Invisalign®",
     categoria: "Ortodoncia",
     resumen:
-      "Alineadores transparentes y removibles, prácticamente invisibles, que se adaptan a tu día a día.",
+      "Alineadores transparentes Invisalign®, prácticamente invisibles y removibles. Somos proveedores certificados.",
     icono: "alineador",
     destacado: true,
   },

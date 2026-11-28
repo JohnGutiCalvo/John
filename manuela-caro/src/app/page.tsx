@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { IconoServicio } from "@/components/IconoServicio";
 import { FotoDoctora } from "@/components/FotoDoctora";
+import { ImagenClinica, type VarianteImagen } from "@/components/ImagenClinica";
 import { EmblemaMC } from "@/components/Logo";
 import { Boton, Contenedor, Etiqueta, HuecoFoto, TituloSeccion } from "@/components/ui";
 import { clinica } from "@/lib/clinica";
@@ -49,6 +50,10 @@ const testimonios = [
     autor: "Ana G.",
   },
 ];
+
+// Opción elegida para la imagen de «Una clínica con nombre propio».
+// Alternativas: "doctora" | "combinada" | "logo" | "clinica" (ver /propuestas).
+const VARIANTE_IMAGEN_CLINICA: VarianteImagen = "doctora";
 
 export default function Inicio() {
   const destacados = servicios.filter((s) => s.destacado);
@@ -158,19 +163,19 @@ export default function Inicio() {
 
       {/* Sobre la doctora */}
       <section className="py-28">
-        <Contenedor className="grid items-center gap-16 md:grid-cols-2">
-          <HuecoFoto arco texto="Foto de la clínica" className="mx-auto aspect-[4/5] w-full max-w-sm" />
+        <Contenedor className="grid items-center gap-20 md:grid-cols-2">
+          <ImagenClinica variante={VARIANTE_IMAGEN_CLINICA} />
           <div>
             <TituloSeccion
               etiqueta="Quiénes somos"
               titulo="Una clínica con nombre propio"
-              texto="Detrás de cada tratamiento está la doctora Manuela A. Caro. Te atiende ella personalmente, desde la primera visita hasta la última revisión."
+              texto="Detrás de cada tratamiento está la doctora Manuela A. Caro, con una larga trayectoria profesional y académica en ortodoncia. Te atiende ella personalmente, desde la primera visita hasta el último control."
             />
             <ul className="mt-6 space-y-3 text-texto-suave">
               {[
-                "Licenciada en Odontología",
-                "Máster en Ortodoncia y Ortopedia Dentofacial",
-                "Formación continua en ortodoncia invisible",
+                "Odontóloga especialista en Ortodoncia",
+                "Proveedora certificada de Invisalign®",
+                "Amplia experiencia clínica y docente",
               ].map((t) => (
                 <li key={t} className="flex gap-3">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-acento" />

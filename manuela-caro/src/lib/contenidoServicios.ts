@@ -48,7 +48,7 @@ export const contenidoServicios: Record<string, Contenido> = {
 
   "ortodoncia-invisible": {
     intro:
-      "La ortodoncia invisible alinea tus dientes con una serie de férulas transparentes hechas a medida. Son prácticamente imperceptibles, se retiran para comer y permiten seguir tu vida con total normalidad.",
+      "La ortodoncia invisible alinea tus dientes con una serie de alineadores transparentes hechos a medida. La Dra. Manuela A. Caro es proveedora certificada de Invisalign®, uno de los sistemas de alineadores más reconocidos del mundo: prácticamente imperceptibles, se retiran para comer y te permiten seguir tu vida con total normalidad.",
     consiste: [
       "A partir de un escaneado digital de tu boca, diseñamos en 3D todo el movimiento de tus dientes de principio a fin. Así podés ver una simulación del resultado antes de empezar.",
       "Con ese plan se fabrican varios juegos de alineadores. Cada uno realiza un pequeño movimiento y se cambia cada una o dos semanas, hasta llegar a la posición final.",
