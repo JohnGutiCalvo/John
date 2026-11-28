@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/* Los colores de la marca se definen como variables para poder cambiar de
+   paleta en vivo (ver /propuestas). Tailwind los expone como bg-primario,
+   text-primario, etc. */
+@theme inline {
+  --color-primario: var(--primario);
+  --color-primario-oscuro: var(--primario-oscuro);
+  --color-primario-suave: var(--primario-suave);
+  --color-acento: var(--acento);
+  --color-fondo: var(--fondo);
+  --color-fondo-alt: var(--fondo-alt);
+  --color-superficie: var(--superficie);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-borde: var(--borde);
+
+  --font-serif: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype",
+    Palatino, Georgia, serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Propuesta 1 · Salvia y arena (por defecto) */
+:root,
+[data-paleta="salvia"] {
+  --primario: #5b7a6a;
+  --primario-oscuro: #3f5a4c;
+  --primario-suave: #e4ece6;
+  --acento: #c8a27a;
+  --fondo: #fbf9f5;
+  --fondo-alt: #f3efe7;
+  --superficie: #ffffff;
+  --texto: #24302a;
+  --texto-suave: #627068;
+  --borde: #e3ded3;
+}
+
+/* Propuesta 2 · Azul clínico */
+[data-paleta="azul"] {
+  --primario: #1f5f8b;
+  --primario-oscuro: #143f5e;
+  --primario-suave: #e3eef6;
+  --acento: #3bb3a9;
+  --fondo: #f8fbfd;
+  --fondo-alt: #eef4f8;
+  --superficie: #ffffff;
+  --texto: #142433;
+  --texto-suave: #5a6b7a;
+  --borde: #dbe5ec;
+}
+
+/* Propuesta 3 · Rosa empolvado */
+[data-paleta="rosa"] {
+  --primario: #a5676f;
+  --primario-oscuro: #7a4850;
+  --primario-suave: #f5e6e6;
+  --acento: #b89a6a;
+  --fondo: #fdf9f7;
+  --fondo-alt: #f7efeb;
+  --superficie: #ffffff;
+  --texto: #3a2a2d;
+  --texto-suave: #7a6669;
+  --borde: #ecdfdb;
+}
+
+/* Propuesta 4 · Turquesa y coral */
+[data-paleta="turquesa"] {
+  --primario: #148c8c;
+  --primario-oscuro: #0d6363;
+  --primario-suave: #dff3f1;
+  --acento: #ec8a6c;
+  --fondo: #f9fcfc;
+  --fondo-alt: #eef7f6;
+  --superficie: #ffffff;
+  --texto: #15302f;
+  --texto-suave: #5b7472;
+  --borde: #d7e9e7;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: var(--primario-suave);
+  color: var(--primario-oscuro);
+}
