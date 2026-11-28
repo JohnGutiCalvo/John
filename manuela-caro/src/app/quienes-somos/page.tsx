@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FotoDoctora } from "@/components/FotoDoctora";
 import { Boton, Contenedor, Etiqueta, HuecoFoto, TituloSeccion } from "@/components/ui";
 import { clinica } from "@/lib/clinica";
 
@@ -59,9 +60,8 @@ export default function QuienesSomos() {
               {clinica.doctora} · {clinica.colegiado}
             </p>
           </div>
-          <div className="relative mx-auto w-full max-w-sm">
-            <div className="absolute -inset-4 rounded-t-full border border-acento/50" aria-hidden="true" />
-            <HuecoFoto arco texto="Retrato de la doctora" className="aspect-[3/4] w-full" />
+          <div className="relative mx-auto w-full max-w-sm px-4 sm:px-0">
+            <FotoDoctora prioridad />
           </div>
         </Contenedor>
       </section>
