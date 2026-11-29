@@ -13,7 +13,7 @@ export const clinica = {
   // Mapa: vacío a propósito (la dirección es privada).
   mapa: "",
   // Usuario de Instagram sin @ (p. ej. "dra.manuelacaro"). Vacío = no se muestra.
-  instagram: "",
+  instagram: "manuela.caro.od",
   matricula: "M.N. 40.200",
   titular: "Manuela A. Caro",
   tituloProfesional:

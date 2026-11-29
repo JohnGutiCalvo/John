@@ -47,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               description: "Odontología, ortodoncia y ortopedia maxilar. Proveedora certificada Invisalign®.",
               url: "https://dramanuelacaro.com.ar",
               telephone: clinica.telefono,
+              sameAs: clinica.instagram ? [`https://www.instagram.com/${clinica.instagram}/`] : [],
               image: "https://dramanuelacaro.com.ar/dra-manuela-caro-bata.jpg",
               address: { "@type": "PostalAddress", addressLocality: "Ciudad Autónoma de Buenos Aires", addressCountry: "AR" },
             }),
