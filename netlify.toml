@@ -1,0 +1,5 @@
+# Configuración de Netlify para la web de la Dra. Manuela A. Caro
+# (solo existe en la rama claude/amazing-clarke-k8gtz7)
+[build]
+  base = "manuela-caro"
+  command = "npm run build"
