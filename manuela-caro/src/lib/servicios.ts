@@ -102,6 +102,7 @@ export const servicios: Servicio[] = [
     resumen:
       "Placa a medida para proteger tus dientes y relajar la musculatura si apretás o rechinás los dientes.",
     icono: "noche",
+    destacado: true,
   },
 
   // Odontología general
