@@ -13,7 +13,7 @@ export default function AvisoLegal() {
           h: "1. Titular del sitio",
           p: [
             `Este sitio web (${clinica.dominio}) pertenece a ${clinica.titular}, CUIT ${clinica.cuit}, con domicilio profesional en ${clinica.direccion}, República Argentina.`,
-            `Contacto: teléfono y WhatsApp ${clinica.telefono} · correo electrónico ${clinica.email}.`,
+            `Contacto: teléfono y WhatsApp ${clinica.telefono}${clinica.email ? ` · correo electrónico ${clinica.email}` : ""}.`,
           ],
         },
         {

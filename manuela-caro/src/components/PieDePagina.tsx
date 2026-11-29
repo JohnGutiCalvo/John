@@ -63,11 +63,13 @@ export function PieDePagina() {
                 {clinica.telefono}
               </a>
             </li>
-            <li>
-              <a href={`mailto:${clinica.email}`} className="hover:text-texto">
-                {clinica.email}
-              </a>
-            </li>
+            {clinica.email && (
+              <li>
+                <a href={`mailto:${clinica.email}`} className="hover:text-texto">
+                  {clinica.email}
+                </a>
+              </li>
+            )}
           </ul>
         </div>
       </div>

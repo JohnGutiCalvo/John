@@ -46,11 +46,16 @@ export function Boton({
     variante === "primario"
       ? "bg-primario-oscuro text-white hover:bg-primario"
       : "border border-primario-oscuro/40 text-primario-oscuro hover:bg-primario-oscuro hover:text-white";
+  const clases = `inline-flex items-center justify-center gap-2 rounded-none px-8 py-4 text-[0.7rem] font-medium uppercase tracking-[0.2em] transition-colors ${estilos}`;
+  if (href.startsWith("http")) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={clases}>
+        {children}
+      </a>
+    );
+  }
   return (
-    <Link
-      href={href}
-      className={`inline-flex items-center justify-center gap-2 rounded-none px-8 py-4 text-[0.7rem] font-medium uppercase tracking-[0.2em] transition-colors ${estilos}`}
-    >
+    <Link href={href} className={clases}>
       {children}
     </Link>
   );

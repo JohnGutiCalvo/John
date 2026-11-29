@@ -10,6 +10,7 @@ import { EmblemaMC } from "@/components/Logo";
 import { Boton, Contenedor, Etiqueta, HuecoFoto, TituloSeccion } from "@/components/ui";
 import { clinica } from "@/lib/clinica";
 import { servicios } from "@/lib/servicios";
+import { enlaceWhatsApp, mensajeServicio } from "@/lib/whatsapp";
 
 const valores = [
   {
@@ -65,18 +66,18 @@ export default function Inicio() {
               y tratamientos pensados para vos.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <Boton href="/contacto#cita">Pedir primer turno</Boton>
+              <Boton href={enlaceWhatsApp()}>Pedir primer turno</Boton>
               <Boton href="/servicios" variante="secundario">
                 Ver tratamientos
               </Boton>
             </div>
-            <dl className="mt-14 grid max-w-md grid-cols-3 divide-x divide-borde border-t border-borde pt-8">
+            <dl className="mt-14 grid max-w-lg grid-cols-[auto_auto_auto] justify-start divide-x divide-borde border-t border-borde pt-8">
               {[
                 ["+10", "años de experiencia"],
                 ["Invisalign®", "proveedora certificada"],
                 ["UBA", "especialista en ortodoncia"],
               ].map(([n, t]) => (
-                <div key={t} className="px-4 first:pl-0">
+                <div key={t} className="px-3 first:pl-0 sm:px-6">
                   <dt className={`font-serif font-light text-primario-oscuro ${n.length > 4 ? "text-[1.15rem] leading-[2.5rem] sm:text-[1.9rem]" : "text-4xl"}`}>{n}</dt>
                   <dd className="mt-2 text-[0.65rem] uppercase leading-snug tracking-[0.18em] text-texto-suave">{t}</dd>
                 </div>
@@ -239,7 +240,7 @@ export default function Inicio() {
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <Boton href="/contacto#cita">Pedir turno</Boton>
+              <Boton href={enlaceWhatsApp()}>Pedir turno</Boton>
               <a
                 href={`tel:${clinica.telefono.replace(/\s/g, "")}`}
                 className="inline-flex items-center rounded-none border border-primario px-6 py-3 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-primario-oscuro"

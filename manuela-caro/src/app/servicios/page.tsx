@@ -3,6 +3,7 @@ import Link from "next/link";
 import { IconoServicio } from "@/components/IconoServicio";
 import { Boton, Contenedor, TituloSeccion } from "@/components/ui";
 import { categorias, servicios } from "@/lib/servicios";
+import { enlaceWhatsApp, mensajeServicio } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Servicios",
@@ -81,7 +82,7 @@ export default function Servicios() {
             En la primera consulta valoramos tu caso y te recomendamos la opción más adecuada.
           </p>
           <div className="mt-6">
-            <Boton href="/contacto#cita">Pedir turno de valoración</Boton>
+            <Boton href={enlaceWhatsApp()}>Pedir turno de valoración</Boton>
           </div>
         </div>
       </Contenedor>

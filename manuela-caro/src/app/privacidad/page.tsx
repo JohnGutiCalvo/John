@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PaginaLegal } from "@/components/PaginaLegal";
-import { clinica } from "@/lib/clinica";
+import { clinica, contactoDatos } from "@/lib/clinica";
 
 export const metadata: Metadata = { title: "Política de privacidad" };
 
@@ -12,7 +12,7 @@ export default function Privacidad() {
         {
           h: "1. Responsable de los datos",
           p: [
-            `${clinica.titular} (${clinica.doctora}), CUIT ${clinica.cuit}, con domicilio en ${clinica.direccion}. Contacto: ${clinica.email} · ${clinica.telefono}.`,
+            `${clinica.titular} (${clinica.doctora}), CUIT ${clinica.cuit}, con domicilio en ${clinica.direccion}. Contacto: ${clinica.telefono}${clinica.email ? ` · ${clinica.email}` : ""}.`,
             "Tratamos tus datos personales conforme a la Ley 25.326 de Protección de los Datos Personales, su Decreto Reglamentario 1558/2001, las normas de la Agencia de Acceso a la Información Pública (AAIP) y la Ley 26.529 de Derechos del Paciente.",
           ],
         },
@@ -55,7 +55,7 @@ export default function Privacidad() {
         {
           h: "7. Tus derechos",
           p: [
-            `Podés ejercer tus derechos de acceso, rectificación, actualización y supresión de tus datos escribiendo a ${clinica.email}. Responderemos los pedidos de acceso dentro de los 10 días corridos y los de rectificación, actualización o supresión dentro de los 5 días hábiles, según los artículos 14 y 16 de la Ley 25.326. También podés retirar tu consentimiento en cualquier momento.`,
+            `Podés ejercer tus derechos de acceso, rectificación, actualización y supresión de tus datos escribiendo por ${contactoDatos}. Responderemos los pedidos de acceso dentro de los 10 días corridos y los de rectificación, actualización o supresión dentro de los 5 días hábiles, según los artículos 14 y 16 de la Ley 25.326. También podés retirar tu consentimiento en cualquier momento.`,
             "EL TITULAR DE LOS DATOS PERSONALES TIENE LA FACULTAD DE EJERCER EL DERECHO DE ACCESO A LOS MISMOS EN FORMA GRATUITA A INTERVALOS NO INFERIORES A SEIS MESES, SALVO QUE SE ACREDITE UN INTERÉS LEGÍTIMO AL EFECTO CONFORME LO ESTABLECIDO EN EL ARTÍCULO 14, INCISO 3 DE LA LEY N.º 25.326.",
             "LA AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, EN SU CARÁCTER DE ÓRGANO DE CONTROL DE LA LEY N.º 25.326, TIENE LA ATRIBUCIÓN DE ATENDER LAS DENUNCIAS Y RECLAMOS QUE INTERPONGAN QUIENES RESULTEN AFECTADOS EN SUS DERECHOS POR INCUMPLIMIENTO DE LAS NORMAS VIGENTES EN MATERIA DE PROTECCIÓN DE DATOS PERSONALES.",
           ],

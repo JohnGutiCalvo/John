@@ -5,12 +5,16 @@ import { SelloInvisalign } from "@/components/ImagenClinica";
 import { EmblemaMC } from "@/components/Logo";
 import { Boton, Contenedor, Etiqueta, HuecoFoto, TituloSeccion } from "@/components/ui";
 import { clinica } from "@/lib/clinica";
+import { enlaceWhatsApp, mensajeServicio } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Quiénes somos",
   description:
     "Dra. Manuela A. Caro, especialista en Ortodoncia y Ortopedia de los Maxilares (UBA) y proveedora certificada de Invisalign®.",
 };
+
+// Cambiar a true cuando tengamos fotos reales del consultorio.
+const MOSTRAR_FOTOS_CONSULTORIO = false;
 
 const cifras = [
   { n: "+10", t: "años de experiencia" },
@@ -161,7 +165,7 @@ export default function QuienesSomos() {
                   Conocer el tratamiento
                 </Link>
                 <Link
-                  href="/contacto#cita"
+                  href={enlaceWhatsApp()} target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center rounded-none border border-white/40 px-8 py-4 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-white hover:bg-white/10"
                 >
                   Pedir turno
@@ -230,7 +234,8 @@ export default function QuienesSomos() {
         </Contenedor>
       </section>
 
-      {/* La consulta */}
+      {/* La consulta: se muestra cuando haya fotos reales */}
+      {MOSTRAR_FOTOS_CONSULTORIO && (
       <section className="bg-fondo-alt py-28">
         <Contenedor>
           <TituloSeccion
@@ -244,10 +249,11 @@ export default function QuienesSomos() {
             <HuecoFoto texto="Escáner intraoral" className="aspect-square" />
           </div>
           <div className="mt-12 text-center">
-            <Boton href="/contacto#cita">Pedí tu turno</Boton>
+            <Boton href={enlaceWhatsApp()}>Pedí tu turno</Boton>
           </div>
         </Contenedor>
       </section>
+      )}
     </>
   );
 }

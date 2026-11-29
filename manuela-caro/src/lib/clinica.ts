@@ -7,17 +7,27 @@ export const clinica = {
   dominio: "dramanuelacaro.com.ar", // PENDIENTE de registrar
   telefono: "+54 9 11 3872-7806",
   whatsapp: "5491138727806",
-  email: "turnos@dramanuelacaro.com.ar", // PENDIENTE
-  direccion: "[Dirección del consultorio] · CABA", // PENDIENTE (dirección exacta)
+  email: "", // PENDIENTE: poner el email correcto (vacío = no se muestra)
+  direccion: "Ciudad Autónoma de Buenos Aires", // PENDIENTE: dirección exacta
+  // Dirección para Google Maps. Vacío = no se muestra el mapa.
+  // Ejemplo: "Av. Santa Fe 1234, CABA, Argentina"
+  mapa: "",
   matricula: "M.N. 40.200",
   titular: "Manuela A. Caro",
   tituloProfesional:
     "Odontóloga (UBA) · Especialista en Ortodoncia y Ortopedia de los Maxilares (UBA)",
   cuit: "27-37294004-8",
   habilitacion: "[N.º de habilitación del consultorio]", // PENDIENTE
+  // Poner en true cuando el horario esté confirmado (si no, no se muestra).
+  horarioConfirmado: false,
   horario: [
     { dias: "Lunes a jueves", horas: "9:00 – 13:00 · 15:00 – 20:00" },
     { dias: "Viernes", horas: "9:00 – 15:00" },
     { dias: "Sábados y domingos", horas: "Cerrado" },
   ], // PENDIENTE
 };
+
+// Canal de contacto para los textos legales (email si existe; si no, WhatsApp).
+export const contactoDatos = clinica.email
+  ? `el correo ${clinica.email}`
+  : `WhatsApp al ${clinica.telefono}`;

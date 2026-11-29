@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PaginaLegal } from "@/components/PaginaLegal";
-import { clinica } from "@/lib/clinica";
+import { contactoDatos } from "@/lib/clinica";
 
 export const metadata: Metadata = { title: "Política de cookies" };
 
@@ -27,13 +27,14 @@ export default function Cookies() {
           h: "3. Servicios de terceros",
           p: [
             "Si usás el botón de WhatsApp o un enlace a mapas, salís de este sitio y se aplican las políticas de cookies y privacidad de esos servicios.",
+            "El mapa de la página de contacto no se carga hasta que pulsás «Ver mapa». Solo entonces se conecta con Google Maps, que puede usar sus propias cookies.",
           ],
         },
         {
           h: "4. Cómo gestionarlas",
           p: [
             "Podés borrar o bloquear las cookies y el almacenamiento local desde la configuración de tu navegador. El sitio seguirá funcionando con normalidad.",
-            `Si en el futuro se incorporan herramientas de medición o publicidad, actualizaremos esta política y pediremos tu consentimiento previo. Por consultas: ${clinica.email}.`,
+            `Si en el futuro se incorporan herramientas de medición o publicidad, actualizaremos esta política y pediremos tu consentimiento previo. Por consultas: ${contactoDatos}.`,
           ],
         },
       ]}

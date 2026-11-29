@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import { IconoWhatsApp } from "@/components/BotonWhatsApp";
 import { FormularioCita } from "@/components/FormularioCita";
-import { Contenedor, Pendiente, TituloSeccion } from "@/components/ui";
+import { MapaConsultorio } from "@/components/MapaConsultorio";
+import { enlaceWhatsApp } from "@/lib/whatsapp";
+import { Contenedor, TituloSeccion } from "@/components/ui";
 import { clinica } from "@/lib/clinica";
 
 export const metadata: Metadata = {
@@ -12,8 +15,8 @@ export default function Contacto() {
   const tel = clinica.telefono.replace(/\s/g, "");
   const canales = [
     { titulo: "Llamanos", valor: clinica.telefono, href: `tel:${tel}` },
-    { titulo: "WhatsApp", valor: "Escribinos", href: `https://wa.me/${clinica.whatsapp}` },
-    { titulo: "Email", valor: clinica.email, href: `mailto:${clinica.email}` },
+    { titulo: "WhatsApp", valor: "Escribinos", href: enlaceWhatsApp() },
+    ...(clinica.email ? [{ titulo: "Email", valor: clinica.email, href: `mailto:${clinica.email}` }] : []),
   ];
 
   return (
@@ -25,11 +28,12 @@ export default function Contacto() {
             titulo="Estamos aquí para ayudarte"
             texto="Pedí un turno, resolvé tus dudas o vení a visitarnos. Te respondemos lo antes posible."
           />
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
+          <div className={`mt-10 grid gap-4 ${canales.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
             {canales.map((c) => (
               <a
                 key={c.titulo}
                 href={c.href}
+                {...(c.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 className="rounded-sm border border-borde bg-superficie p-6 transition-colors hover:border-primario"
               >
                 <p className="text-[0.62rem] uppercase tracking-[0.3em] text-acento">{c.titulo}</p>
@@ -37,6 +41,15 @@ export default function Contacto() {
               </a>
             ))}
           </div>
+          <a
+            href={enlaceWhatsApp()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center gap-3 bg-[#25D366] px-8 py-4 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-white transition-opacity hover:opacity-90"
+          >
+            <IconoWhatsApp className="h-5 w-5" />
+            Pedir turno por WhatsApp
+          </a>
         </Contenedor>
       </section>
 
@@ -53,12 +66,13 @@ export default function Contacto() {
           <div className="rounded-sm border border-borde bg-superficie p-7">
             <h3 className="text-2xl font-normal text-texto">Dónde estamos</h3>
             <p className="mt-2 text-texto-suave">{clinica.direccion}</p>
-            <div className="mt-5 flex aspect-[4/3] items-center justify-center rounded-sm bg-fondo-alt text-sm text-texto-suave">
-              <span className="flex items-center gap-2">
-                <Pendiente>Pendiente</Pendiente> Mapa de Google
-              </span>
-            </div>
+            {clinica.mapa && (
+              <div className="mt-5">
+                <MapaConsultorio direccion={clinica.mapa} />
+              </div>
+            )}
           </div>
+          {clinica.horarioConfirmado && (
           <div className="rounded-sm border border-borde bg-superficie p-7">
             <h3 className="text-2xl font-normal text-texto">Horario</h3>
             <dl className="mt-4 divide-y divide-borde text-sm">
@@ -70,6 +84,7 @@ export default function Contacto() {
               ))}
             </dl>
           </div>
+          )}
         </aside>
       </Contenedor>
     </>

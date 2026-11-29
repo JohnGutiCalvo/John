@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Jost } from "next/font/google";
+import { BotonWhatsApp } from "@/components/BotonWhatsApp";
+import { clinica } from "@/lib/clinica";
 import { Encabezado } from "@/components/Encabezado";
 import { PieDePagina } from "@/components/PieDePagina";
 import "./globals.css";
@@ -20,6 +22,7 @@ const sans = Jost({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://dramanuelacaro.com.ar"),
   title: {
     default: "Dra. Manuela A. Caro · Odontología, Ortodoncia y Ortopedia Maxilar",
     template: "%s · Manuela A. Caro Odontología",
@@ -47,6 +50,22 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Encabezado />
         <main id="contenido">{children}</main>
         <PieDePagina />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Dentist",
+              name: clinica.doctora,
+              description: "Odontología, ortodoncia y ortopedia maxilar. Proveedora certificada Invisalign®.",
+              url: "https://dramanuelacaro.com.ar",
+              telephone: clinica.telefono,
+              image: "https://dramanuelacaro.com.ar/dra-manuela-caro-bata.jpg",
+              address: { "@type": "PostalAddress", addressLocality: "Ciudad Autónoma de Buenos Aires", addressCountry: "AR" },
+            }),
+          }}
+        />
+        <BotonWhatsApp />
       </body>
     </html>
   );

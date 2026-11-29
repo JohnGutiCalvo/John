@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { enlaces } from "@/lib/navegacion";
 import { Logo } from "./Logo";
+import { enlaceWhatsApp, mensajeServicio } from "@/lib/whatsapp";
 
 
 export function Encabezado() {
@@ -36,7 +37,7 @@ export function Encabezado() {
             </Link>
           ))}
           <Link
-            href="/contacto#cita"
+            href={enlaceWhatsApp()} target="_blank" rel="noopener noreferrer"
             className="ml-4 whitespace-nowrap rounded-none bg-primario-oscuro px-5 py-2.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-white transition-colors hover:bg-primario"
           >
             Pedir turno
@@ -71,7 +72,7 @@ export function Encabezado() {
             </Link>
           ))}
           <Link
-            href="/contacto#cita"
+            href={enlaceWhatsApp()} target="_blank" rel="noopener noreferrer"
             onClick={() => setAbierto(false)}
             className="mt-3 block rounded-none bg-primario-oscuro px-5 py-3 text-center text-[0.7rem] font-medium uppercase tracking-[0.2em] text-white"
           >

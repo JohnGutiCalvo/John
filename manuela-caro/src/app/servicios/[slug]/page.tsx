@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { IconoServicio } from "@/components/IconoServicio";
-import { Boton, Contenedor, Etiqueta, HuecoFoto } from "@/components/ui";
+import { Boton, Contenedor, Etiqueta } from "@/components/ui";
+import { EmblemaMC } from "@/components/Logo";
 import { AvisoCasos, TarjetaCaso } from "@/components/TarjetaCaso";
 import { casosDeServicio } from "@/lib/casos";
 import { contenidoServicios } from "@/lib/contenidoServicios";
 import { servicioPorSlug, servicios } from "@/lib/servicios";
+import { enlaceWhatsApp, mensajeServicio } from "@/lib/whatsapp";
 
 export const dynamicParams = false;
 
@@ -53,7 +55,7 @@ export default async function Servicio({ params }: { params: Promise<{ slug: str
             <h1 className="mt-6 text-5xl font-light leading-[1.05] text-texto sm:text-6xl">{s.nombre}</h1>
             <p className="mt-5 max-w-md text-[1.05rem] leading-[1.8] text-texto-suave">{c?.intro ?? s.resumen}</p>
             <div className="mt-8">
-              <Boton href="/contacto#cita">Pedir turno para este tratamiento</Boton>
+              <Boton href={enlaceWhatsApp(mensajeServicio(s.nombre))}>Pedir turno para este tratamiento</Boton>
             </div>
           </div>
           {s.imagen ? (
@@ -63,7 +65,18 @@ export default async function Servicio({ params }: { params: Promise<{ slug: str
               <img src={s.imagen} alt={s.nombre} className="relative aspect-[4/5] w-full rounded-t-full object-cover" />
             </div>
           ) : (
-            <HuecoFoto arco texto="Imagen del tratamiento" className="mx-auto aspect-[4/5] w-full max-w-sm" />
+            <div className="relative mx-auto w-full max-w-sm">
+              <div className="absolute -inset-4 rounded-t-full border border-acento/50" aria-hidden="true" />
+              <div className="relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden rounded-t-full bg-primario-oscuro px-10 text-center text-white">
+                <EmblemaMC className="pointer-events-none absolute -bottom-10 -right-10 h-64 w-64 opacity-[0.08]" color="#fff" />
+                <span className="flex h-20 w-20 items-center justify-center rounded-full border border-acento/70 text-acento">
+                  <IconoServicio icono={s.icono} className="h-9 w-9" />
+                </span>
+                <span className="mt-6 font-serif text-3xl font-light leading-tight">{s.nombre}</span>
+                <span className="mt-3 h-px w-10 bg-acento" />
+                <span className="mt-3 text-[0.6rem] uppercase tracking-[0.3em] text-white/70">{s.categoria}</span>
+              </div>
+            </div>
           )}
         </Contenedor>
       </section>
@@ -163,7 +176,7 @@ export default async function Servicio({ params }: { params: Promise<{ slug: str
               Te explicamos tu caso y las opciones sin compromiso.
             </p>
             <Link
-              href="/contacto#cita"
+              href={enlaceWhatsApp(mensajeServicio(s.nombre))} target="_blank" rel="noopener noreferrer"
               className="mt-5 inline-block rounded-none bg-white px-5 py-2.5 text-[0.7rem] font-medium uppercase tracking-[0.2em] text-primario-oscuro"
             >
               Reservar turno
