@@ -44,7 +44,7 @@ export function Logo({ variante = "horizontal", className = "" }: Props) {
         </span>
         <span className="mt-3 h-px w-12 bg-acento" />
         <span className="mt-3 text-[0.62rem] font-normal uppercase tracking-[0.35em] text-primario">
-          Odontología · Ortodoncia · Ortopedia
+          Odontología · Ortodoncia · Ortopedia Maxilar
         </span>
       </div>
     );
@@ -57,8 +57,8 @@ export function Logo({ variante = "horizontal", className = "" }: Props) {
         <span className="font-serif text-[1.45rem] font-normal tracking-[0.04em] text-texto sm:text-[1.7rem]">
           Manuela A. Caro
         </span>
-        <span className="mt-1.5 whitespace-nowrap text-[0.52rem] font-normal uppercase tracking-[0.1em] text-primario sm:text-[0.58rem] sm:tracking-[0.28em]">
-          Odontología · Ortodoncia · Ortopedia
+        <span className="mt-1.5 whitespace-nowrap text-[0.5rem] font-normal uppercase tracking-[0.06em] text-primario sm:text-[0.58rem] sm:tracking-[0.28em]">
+          Odontología · Ortodoncia · Ortopedia Maxilar
         </span>
       </span>
     </div>

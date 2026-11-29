@@ -21,13 +21,13 @@ const sans = Jost({
 
 export const metadata: Metadata = {
   title: {
-    default: "Dra. Manuela A. Caro · Odontología, Ortodoncia y Ortopedia",
+    default: "Dra. Manuela A. Caro · Odontología, Ortodoncia y Ortopedia Maxilar",
     template: "%s · Manuela A. Caro Odontología",
   },
   description:
     "Consultorio odontológico de la Dra. Manuela A. Caro, especialista en Ortodoncia y Ortopedia de los Maxilares (UBA). Ortodoncia invisible Invisalign®, brackets, ortopedia funcional, estética dental y odontología general.",
   openGraph: {
-    title: "Dra. Manuela A. Caro · Odontología, Ortodoncia y Ortopedia",
+    title: "Dra. Manuela A. Caro · Odontología, Ortodoncia y Ortopedia Maxilar",
     description: "Cuidamos tu sonrisa con cercanía y precisión.",
     type: "website",
     locale: "es_AR",
