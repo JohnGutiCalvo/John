@@ -158,14 +158,13 @@ export default function Inicio() {
             <TituloSeccion
               etiqueta="Quiénes somos"
               titulo="Un consultorio con nombre propio"
-              texto="Detrás de cada tratamiento está la doctora Manuela A. Caro, especialista en ortodoncia por la UBA, con más de diez años de experiencia, proveedora certificada de Invisalign® y coautora de publicaciones de divulgación científica. Te atiende ella personalmente, desde la primera consulta hasta el último control."
+              texto="Detrás de cada tratamiento está la doctora Manuela A. Caro, especialista en ortodoncia por la UBA, con más de diez años de experiencia y proveedora certificada de Invisalign®. Te atiende ella personalmente, desde la primera consulta hasta el último control."
             />
             <ul className="mt-6 space-y-3 text-texto-suave">
               {[
                 "Especialista en Ortodoncia y Ortopedia de los Maxilares (UBA)",
                 "Proveedora certificada de Invisalign®",
                 "Diagnóstico y planificación digital",
-                "Coautora de libros y artículos de divulgación científica en ortodoncia",
                 "Niños, adolescentes y adultos",
               ].map((t) => (
                 <li key={t} className="flex gap-3">
