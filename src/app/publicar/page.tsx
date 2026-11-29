@@ -4,7 +4,7 @@ import { AsistentePublicar } from "@/components/publicar/AsistentePublicar";
 export const metadata: Metadata = {
   title: "Publicar un anuncio",
   description:
-    "Publica tu anuncio en dolarshop en menos de dos minutos. Sin registro y sin comisiones por venta.",
+    "Publica tu anuncio en DolarShop en menos de dos minutos. Sin registro y sin comisiones por venta.",
 };
 
 const VENTAJAS = [
