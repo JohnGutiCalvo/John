@@ -114,37 +114,69 @@ export const contenidoServicios: Record<string, Contenido> = {
 
   retenedores: {
     intro:
-      "La contención mantiene los dientes en su lugar después de la ortodoncia. Las placas miorrelajantes (placas de descanso), por su parte, protegen los dientes y la articulación de quienes aprietan o rechinan (bruxismo).",
+      "La contención es la última fase de toda ortodoncia: mantiene los dientes en la posición lograda mientras el hueso y las encías se adaptan a su nueva ubicación.",
     consiste: [
-      "Los dientes tienden a volver a su posición original con el paso del tiempo. Para evitarlo usamos contención fija (un alambre fino pegado por detrás de los dientes) o removible (placas transparentes).",
-      "La placa miorrelajante es una placa a medida que se usa de noche. Reparte la fuerza al apretar, evita el desgaste dental y alivia la tensión muscular.",
+      "Los dientes tienden a volver a su posición original con el paso del tiempo. Para evitarlo se usa contención fija (un alambre fino adherido por detrás de los dientes delanteros) o removible (placas transparentes hechas a medida).",
+      "El tipo de contención se elige según cada caso, y muchas veces se combinan las dos.",
     ],
     indicado: [
       "Todos los pacientes que terminan un tratamiento de ortodoncia.",
-      "Personas que aprietan o rechinan los dientes.",
-      "Dolor de mandíbula, cabeza o cuello al despertar.",
-      "Desgaste o pequeñas fracturas en los dientes.",
+      "Pacientes que terminaron la ortodoncia hace años y notan que sus dientes se movieron.",
+      "Reposición de contenciones perdidas o rotas.",
     ],
     proceso: [
-      { titulo: "Valoración", texto: "Revisamos la mordida, los dientes y la articulación." },
-      { titulo: "Registro", texto: "Escaneado o impresiones para fabricarlo a medida." },
-      { titulo: "Entrega", texto: "Ajustamos la contención o la placa en el consultorio." },
-      { titulo: "Controles", texto: "Controles periódicos para comprobar el ajuste y el desgaste." },
+      { titulo: "Registro", texto: "Escaneo digital al retirar la ortodoncia." },
+      { titulo: "Colocación", texto: "Adhesión de la contención fija y/o entrega de la removible." },
+      { titulo: "Indicaciones", texto: "Te explicamos cuántas horas usarla y cómo limpiarla." },
+      { titulo: "Controles", texto: "Revisiones periódicas para comprobar que todo se mantiene estable." },
     ],
     ventajas: [
-      "Protegen la inversión hecha en ortodoncia.",
-      "Evitan el desgaste y las fracturas dentales.",
-      "Alivian las molestias musculares y articulares.",
-      "Hechos a medida, cómodos y discretos.",
+      "Protege el resultado de tu ortodoncia.",
+      "Contenciones discretas y cómodas.",
+      "Hechas a medida a partir de un escaneo digital.",
     ],
-    duracion: "La contención se usa de forma prolongada; la placa, mientras persista el bruxismo.",
+    duracion: "La contención se usa de forma prolongada; la removible, normalmente solo de noche.",
     faqs: [
       { p: "¿Cuánto tiempo hay que usar la contención?", r: "La retención es a largo plazo. Al principio se usa más horas y después, normalmente, solo por la noche." },
-      { p: "¿Qué pasa si dejo de usarlo?", r: "Los dientes pueden moverse de nuevo. Si lo dejaste, vení a control antes de que el cambio vaya a más." },
-      { p: "¿La placa cura el bruxismo?", r: "No lo elimina, pero protege los dientes y reduce mucho las molestias." },
+      { p: "¿Qué pasa si dejo de usarla?", r: "Los dientes pueden moverse de nuevo. Si la dejaste, vení a control antes de que el cambio vaya a más." },
+      { p: "¿La contención fija se nota?", r: "No. Va adherida por detrás de los dientes y no se ve al sonreír." },
     ],
   },
 
+  bruxismo: {
+    intro:
+      "El bruxismo es el hábito de apretar o rechinar los dientes, muchas veces de noche y sin darse cuenta. La placa miorrelajante es el tratamiento de referencia para proteger los dientes y aliviar la sobrecarga muscular y articular.",
+    consiste: [
+      "La placa miorrelajante (también llamada placa de descanso o férula oclusal) es un dispositivo rígido de acrílico, hecho a medida a partir de un escaneo digital o de impresiones, que cubre todos los dientes de una arcada, habitualmente la superior.",
+      "Su superficie se ajusta en el consultorio para que, al cerrar, los dientes contacten de forma simultánea y pareja en ambos lados, con guías que separan los dientes posteriores en los movimientos laterales. Así se reparte la fuerza, se reduce la actividad de los músculos masticatorios (maseteros y temporales) y disminuye la carga sobre la articulación temporomandibular (ATM).",
+      "La placa no elimina la causa del bruxismo, que suele estar relacionada con el estrés y el sueño, pero protege el esmalte del desgaste, previene fracturas y alivia las molestias. Cuando hace falta, se complementa con pautas de relajación, fisioterapia o derivación a otros especialistas.",
+    ],
+    indicado: [
+      "Personas que aprietan o rechinan los dientes, de día o de noche.",
+      "Dolor o cansancio en la mandíbula, la cara, las sienes o el cuello al despertar.",
+      "Desgaste, fisuras o pequeñas fracturas en los dientes.",
+      "Ruidos, chasquidos o molestias en la articulación de la mandíbula.",
+      "Protección de tratamientos estéticos (carillas, coronas) en pacientes bruxistas.",
+    ],
+    proceso: [
+      { titulo: "Diagnóstico", texto: "Evaluamos dientes, músculos, mordida y articulación." },
+      { titulo: "Registro", texto: "Escaneo digital o impresiones para fabricar la placa a medida." },
+      { titulo: "Entrega y ajuste", texto: "Ajustamos los contactos de la placa a tu mordida en el consultorio." },
+      { titulo: "Controles", texto: "Revisiones para reajustarla y valorar la evolución de los síntomas." },
+    ],
+    ventajas: [
+      "Protege el esmalte del desgaste y previene fracturas.",
+      "Relaja la musculatura masticatoria.",
+      "Reduce la sobrecarga de la articulación temporomandibular.",
+      "Hecha a medida, cómoda para dormir.",
+    ],
+    duracion: "Se usa de noche mientras persista el bruxismo, con controles periódicos de ajuste.",
+    faqs: [
+      { p: "¿La placa cura el bruxismo?", r: "No lo elimina, porque su origen suele estar en el estrés o el sueño, pero protege los dientes y reduce mucho las molestias." },
+      { p: "¿Sirven las placas blandas de farmacia?", r: "No se recomiendan para el bruxismo: no se ajustan a tu mordida y pueden incluso aumentar el apretamiento. La placa miorrelajante es rígida y hecha a medida." },
+      { p: "¿Cuánto dura una placa?", r: "Varios años con buen cuidado. En los controles revisamos su desgaste y la reajustamos." },
+    ],
+  },
   "revision-diagnostico": {
     intro:
       "Una consulta completa es el punto de partida de cualquier tratamiento. Detectar a tiempo una caries o un problema de encías permite resolverlo de forma más sencilla, rápida y económica.",

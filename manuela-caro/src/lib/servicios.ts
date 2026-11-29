@@ -32,7 +32,8 @@ export type IconoServicio =
   | "implante"
   | "protesis"
   | "urgencia"
-  | "ferula";
+  | "ferula"
+  | "noche";
 
 export const categorias: { nombre: Categoria; descripcion: string }[] = [
   {
@@ -88,11 +89,19 @@ export const servicios: Servicio[] = [
   },
   {
     slug: "retenedores",
-    nombre: "Contención y placas miorrelajantes",
+    nombre: "Contención post-ortodoncia",
     categoria: "Ortodoncia",
     resumen:
-      "Mantenemos el resultado de tu tratamiento y protegemos tus dientes del bruxismo.",
+      "Contención fija o removible para mantener en el tiempo el resultado de tu tratamiento.",
     icono: "ferula",
+  },
+  {
+    slug: "bruxismo",
+    nombre: "Tratamiento del bruxismo · Placa miorrelajante",
+    categoria: "Odontología general",
+    resumen:
+      "Placa a medida para proteger tus dientes y relajar la musculatura si apretás o rechinás los dientes.",
+    icono: "noche",
   },
 
   // Odontología general

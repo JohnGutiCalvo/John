@@ -10,7 +10,7 @@ import { enlaceWhatsApp, mensajeServicio } from "@/lib/whatsapp";
 export const metadata: Metadata = {
   title: "Quiénes somos",
   description:
-    "Dra. Manuela A. Caro, especialista en Ortodoncia y Ortopedia de los Maxilares (UBA) y proveedora certificada de Invisalign®.",
+    "Dra. Manuela A. Caro, especialista en Ortodoncia y Ortopedia de los Maxilares (UBA), proveedora certificada de Invisalign® y coautora de publicaciones de divulgación científica en ortodoncia.",
 };
 
 // Cambiar a true cuando tengamos fotos reales del consultorio.
@@ -38,6 +38,11 @@ const trayectoria = [
     años: "2021 – 2024",
     titulo: "Especialista en Ortodoncia y Ortopedia de los Maxilares",
     lugar: "Carrera de Especialización · Facultad de Odontología, UBA. Título de especialista expedido.",
+  },
+  {
+    años: "Publicaciones",
+    titulo: "Coautora de libros y artículos de divulgación científica",
+    lugar: "Sobre odontología y ortodoncia.",
   },
   {
     años: "Actualidad",
@@ -93,6 +98,11 @@ export default function QuienesSomos() {
                 Ortodoncia y Ortopedia de los Maxilares por la misma universidad. Trabajo en
                 consultorios de la Ciudad de Buenos Aires tratando a niños,
                 adolescentes y adultos.
+              </p>
+              <p>
+                Además, participé como coautora en libros y artículos de divulgación
+                científica sobre odontología y ortodoncia, porque compartir el conocimiento
+                también es parte de cuidar la salud de mis pacientes.
               </p>
               <p>
                 Trabajo con ortodoncia convencional, ortopedia funcional y alineadores
@@ -183,7 +193,7 @@ export default function QuienesSomos() {
             <TituloSeccion
               etiqueta="Trayectoria"
               titulo="Formación académica y experiencia"
-              texto="Una carrera construida en la Universidad de Buenos Aires, entre la práctica clínica diaria y la docencia."
+              texto="Una carrera construida en la Universidad de Buenos Aires, entre la práctica clínica diaria, la docencia y la divulgación científica."
             />
             <h3 className="mt-12 text-2xl text-texto">Áreas de práctica</h3>
             <ul className="mt-4 space-y-3">

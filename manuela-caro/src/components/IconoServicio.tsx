@@ -84,6 +84,12 @@ const trazos: Record<Tipo, React.ReactNode> = {
       <path d="M12 7.5v5l3 2" />
     </>
   ),
+  noche: (
+    <>
+      <path d="M15.5 3.5a7 7 0 1 0 5 11.5A7.5 7.5 0 0 1 15.5 3.5Z" />
+      <path d="M6 19.5h8M7.5 17v2.5M10 17v2.5M12.5 17v2.5" opacity=".6" />
+    </>
+  ),
   ferula: (
     <>
       <path d="M4 8c0 6 3.6 10 8 10s8-4 8-10" />
