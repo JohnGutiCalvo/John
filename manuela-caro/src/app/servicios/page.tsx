@@ -7,7 +7,7 @@ import { categorias, servicios } from "@/lib/servicios";
 export const metadata: Metadata = {
   title: "Servicios",
   description:
-    "Ortodoncia con brackets e invisible, ortodoncia infantil, implantes, blanqueamiento, carillas, endodoncia y más.",
+    "Ortodoncia con brackets e invisible, ortodoncia infantil y ortopedia de los maxilares, blanqueamiento, carillas, endodoncia y más.",
 };
 
 const ancla = (c: string) =>

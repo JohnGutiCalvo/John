@@ -189,7 +189,7 @@ export const contenidoServicios: Record<string, Contenido> = {
       "Todas las personas, como prevención, una o dos veces al año.",
       "Encías que sangran o están inflamadas.",
       "Manchas por café, té, vino o tabaco.",
-      "Pacientes con ortodoncia o implantes.",
+      "Pacientes con ortodoncia o prótesis.",
     ],
     proceso: [
       { titulo: "Revisión", texto: "Comprobamos el estado de dientes y encías." },
@@ -266,7 +266,7 @@ export const contenidoServicios: Record<string, Contenido> = {
     ventajas: [
       "Elimina el dolor y la infección.",
       "Conserva el diente natural.",
-      "Evita la extracción y la necesidad de un implante.",
+      "Evita la extracción del diente.",
     ],
     duracion: "Una o dos sesiones, según el diente.",
     faqs: [
@@ -375,44 +375,11 @@ export const contenidoServicios: Record<string, Contenido> = {
     ],
   },
 
-  implantes: {
-    intro:
-      "Los implantes dentales sustituyen los dientes perdidos con una raíz artificial de titanio sobre la que se coloca una corona. Se ven, se sienten y funcionan como dientes naturales.",
-    consiste: [
-      "El implante se coloca en el hueso con una pequeña intervención con anestesia local. Durante las semanas siguientes se integra con el hueso (osteointegración).",
-      "Una vez integrado, colocamos la corona definitiva, fabricada a medida para que se integre en tu sonrisa. También pueden usarse varios implantes para fijar puentes o prótesis completas.",
-    ],
-    indicado: [
-      "Pérdida de uno o varios dientes.",
-      "Prótesis removibles que se mueven o resultan incómodas.",
-      "Dientes que no se pueden conservar.",
-      "Pacientes con hueso suficiente (o tras regenerarlo).",
-    ],
-    proceso: [
-      { titulo: "Estudio", texto: "Exploración y radiografía 3D para valorar el hueso." },
-      { titulo: "Cirugía", texto: "Colocación del implante con anestesia local." },
-      { titulo: "Integración", texto: "Periodo de cicatrización, con provisional si es necesario." },
-      { titulo: "Corona", texto: "Colocación de la corona definitiva." },
-    ],
-    ventajas: [
-      "Solución fija, cómoda y estable.",
-      "No hay que tallar los dientes vecinos.",
-      "Ayuda a conservar el hueso.",
-      "Estética y función como un diente natural.",
-    ],
-    duracion: "Generalmente entre 3 y 6 meses en total.",
-    faqs: [
-      { p: "¿Duele ponerse un implante?", r: "La intervención se hace con anestesia local y es indolora. Las molestias posteriores suelen ser leves y se controlan con medicación." },
-      { p: "¿Cuánto dura un implante?", r: "Con buena higiene y controles, puede durar muchos años." },
-      { p: "¿Y si no tengo hueso suficiente?", r: "Existen técnicas de regeneración ósea que en muchos casos permiten colocarlo." },
-    ],
-  },
-
   protesis: {
     intro:
       "Las coronas, los puentes y las prótesis devuelven la función y la estética a la boca cuando los dientes están muy dañados o se han perdido.",
     consiste: [
-      "Una corona cubre por completo un diente debilitado para protegerlo. Un puente reemplaza uno o varios dientes ausentes apoyándose en los vecinos o en implantes.",
+      "Una corona cubre por completo un diente debilitado para protegerlo. Un puente reemplaza uno o varios dientes ausentes apoyándose en los dientes vecinos.",
       "Las prótesis removibles, parciales o completas, son una alternativa cuando faltan varios dientes. Todas se fabrican a medida con materiales estéticos como el zirconio o la cerámica.",
     ],
     indicado: [
@@ -423,7 +390,7 @@ export const contenidoServicios: Record<string, Contenido> = {
     ],
     proceso: [
       { titulo: "Estudio", texto: "Valoramos el caso y elegimos la opción más adecuada." },
-      { titulo: "Preparación", texto: "Preparamos los dientes o implantes de soporte." },
+      { titulo: "Preparación", texto: "Preparamos los dientes de soporte." },
       { titulo: "Registro", texto: "Escaneado o impresiones para el laboratorio." },
       { titulo: "Colocación", texto: "Prueba, ajuste y colocación definitiva." },
     ],
@@ -436,7 +403,7 @@ export const contenidoServicios: Record<string, Contenido> = {
     duracion: "Habitualmente entre 2 y 4 semanas.",
     faqs: [
       { p: "¿Qué material es mejor?", r: "Depende de la zona y del caso. El zirconio y la cerámica ofrecen gran resistencia y estética." },
-      { p: "¿Las prótesis removibles se mueven?", r: "Bien ajustadas, deben ser estables. Si una prótesis se mueve, puede sujetarse sobre implantes." },
+      { p: "¿Las prótesis removibles se mueven?", r: "Bien ajustadas, deben ser estables. Si una prótesis se mueve, conviene revisarla y reajustarla." },
       { p: "¿Cómo se limpian?", r: "Te enseñaremos a limpiarlas correctamente para mantenerlas en buen estado." },
     ],
   },

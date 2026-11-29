@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { IconoServicio } from "@/components/IconoServicio";
 import { Boton, Contenedor, Etiqueta, HuecoFoto } from "@/components/ui";
+import { AvisoCasos, TarjetaCaso } from "@/components/TarjetaCaso";
+import { casosDeServicio } from "@/lib/casos";
 import { contenidoServicios } from "@/lib/contenidoServicios";
 import { servicioPorSlug, servicios } from "@/lib/servicios";
 
@@ -54,7 +56,15 @@ export default async function Servicio({ params }: { params: Promise<{ slug: str
               <Boton href="/contacto#cita">Pedir turno para este tratamiento</Boton>
             </div>
           </div>
-          <HuecoFoto arco texto="Imagen del tratamiento" className="mx-auto aspect-[4/5] w-full max-w-sm" />
+          {s.imagen ? (
+            <div className="relative mx-auto w-full max-w-sm">
+              <div className="absolute -inset-4 rounded-t-full border border-acento/50" aria-hidden="true" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={s.imagen} alt={s.nombre} className="relative aspect-[4/5] w-full rounded-t-full object-cover" />
+            </div>
+          ) : (
+            <HuecoFoto arco texto="Imagen del tratamiento" className="mx-auto aspect-[4/5] w-full max-w-sm" />
+          )}
         </Contenedor>
       </section>
 
@@ -111,6 +121,18 @@ export default async function Servicio({ params }: { params: Promise<{ slug: str
                   ))}
                 </ul>
               </section>
+
+              {casosDeServicio(s.slug).length > 0 && (
+                <section>
+                  <h2 className="text-4xl font-light text-texto">Casos de éxito</h2>
+                  <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                    {casosDeServicio(s.slug).map((c) => (
+                      <TarjetaCaso key={c.id} caso={c} />
+                    ))}
+                  </div>
+                  <AvisoCasos />
+                </section>
+              )}
 
               <section>
                 <h2 className="text-4xl font-light text-texto">Preguntas frecuentes</h2>

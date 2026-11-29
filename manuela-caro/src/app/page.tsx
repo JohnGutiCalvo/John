@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { IconoServicio } from "@/components/IconoServicio";
 import { FotoDoctora } from "@/components/FotoDoctora";
+import { SeccionOpiniones } from "@/components/SeccionOpiniones";
+import { AvisoCasos, TarjetaCaso } from "@/components/TarjetaCaso";
+import { casosVisibles } from "@/lib/casos";
+import { opinionesVisibles } from "@/lib/opiniones";
 import { ImagenClinica, type VarianteImagen } from "@/components/ImagenClinica";
 import { EmblemaMC } from "@/components/Logo";
 import { Boton, Contenedor, Etiqueta, HuecoFoto, TituloSeccion } from "@/components/ui";
@@ -33,26 +37,6 @@ const pasos = [
   { n: "04", titulo: "Seguimiento", texto: "Te acompañamos hasta el final y después." },
 ];
 
-// Opiniones: activar solo con reseñas reales y con autorización escrita de cada paciente.
-const MOSTRAR_OPINIONES = false;
-
-const testimonios = [
-  {
-    texto:
-      "Me puse ortodoncia invisible de adulta y ha sido mucho más fácil de lo que pensaba. Un trato de diez.",
-    autor: "Laura M.",
-  },
-  {
-    texto:
-      "Mis hijos van encantados. Tiene una paciencia increíble y lo explica todo muy bien.",
-    autor: "Carlos R.",
-  },
-  {
-    texto:
-      "Profesional, puntual y muy cercana. Por fin he perdido el miedo al dentista.",
-    autor: "Ana G.",
-  },
-];
 
 // Opción elegida para la imagen de «Un consultorio con nombre propio».
 // Alternativas: "doctora" | "combinada" | "logo" | "clinica" (ver /propuestas).
@@ -68,7 +52,7 @@ export default function Inicio() {
         <div className="absolute inset-x-0 top-0 -z-10 h-full bg-gradient-to-b from-fondo-alt to-fondo" />
         <Contenedor className="grid items-center gap-16 py-16 md:grid-cols-[1.1fr_1fr] md:py-28">
           <div>
-            <Etiqueta>Odontología · Ortodoncia</Etiqueta>
+            <Etiqueta>Odontología · Ortodoncia · Ortopedia de los Maxilares</Etiqueta>
             <h1 className="mt-6 text-[3.4rem] font-light leading-[1] text-texto sm:text-[5rem]">
               Tu sonrisa,
               <br />
@@ -221,25 +205,26 @@ export default function Inicio() {
         </Contenedor>
       </section>
 
-      {/* Testimonios: ocultos hasta tener reseñas reales y autorizadas por los pacientes */}
-      {MOSTRAR_OPINIONES && (
-      <section className="py-28">
-        <Contenedor>
-          <TituloSeccion etiqueta="Opiniones" titulo="Lo que dicen nuestros pacientes" centrado />
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {testimonios.map((t) => (
-              <figure key={t.autor} className="border border-borde bg-superficie p-10 text-center">
-                <div className="text-sm tracking-[0.3em] text-acento" aria-label="5 estrellas">★★★★★</div>
-                <blockquote className="mt-6 font-serif text-2xl font-light italic leading-snug text-texto">
-                  “{t.texto}”
-                </blockquote>
-                <figcaption className="mt-6 text-[0.65rem] uppercase tracking-[0.3em] text-texto-suave">{t.autor}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </Contenedor>
-      </section>
+      {/* Casos de éxito (solo si hay casos publicados) */}
+      {casosVisibles.length > 0 && (
+        <section className="bg-fondo-alt py-28">
+          <Contenedor>
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <TituloSeccion etiqueta="Casos de éxito" titulo="Antes y después" texto="Deslizá sobre cada imagen para comparar." />
+              <Boton href="/casos-de-exito" variante="secundario">Ver todos los casos →</Boton>
+            </div>
+            <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {casosVisibles.slice(0, 3).map((c) => (
+                <TarjetaCaso key={c.id} caso={c} />
+              ))}
+            </div>
+            <AvisoCasos />
+          </Contenedor>
+        </section>
       )}
+
+      {/* Opiniones (solo si hay opiniones publicadas) */}
+      {opinionesVisibles.length > 0 && <SeccionOpiniones />}
 
       <div className="py-14" aria-hidden="true" />
 

@@ -15,6 +15,7 @@ export type Servicio = {
   resumen: string;
   icono: IconoServicio;
   destacado?: boolean;
+  imagen?: string; // foto del tratamiento en /public (opcional)
 };
 
 export type IconoServicio =
@@ -157,15 +158,6 @@ export const servicios: Servicio[] = [
   },
 
   // Rehabilitación
-  {
-    slug: "implantes",
-    nombre: "Implantes dentales",
-    categoria: "Rehabilitación oral",
-    resumen:
-      "Sustituimos dientes perdidos con implantes fijos que se ven y funcionan como los naturales.",
-    icono: "implante",
-    destacado: true,
-  },
   {
     slug: "protesis",
     nombre: "Prótesis y coronas",

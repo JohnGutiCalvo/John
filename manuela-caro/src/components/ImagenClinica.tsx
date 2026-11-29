@@ -78,7 +78,7 @@ export function ImagenClinica({ variante }: { variante: VarianteImagen }) {
           <span className="mt-6 font-serif text-3xl font-light text-white">Manuela A. Caro</span>
           <span className="mt-3 h-px w-12 bg-acento" />
           <span className="mt-3 text-[0.6rem] uppercase tracking-[0.4em] text-white/70">
-            Odontología · Ortodoncia
+            Odontología · Ortodoncia · Ortopedia de los Maxilares
           </span>
         </div>
         <SelloInvisalign className="absolute -bottom-6 -right-2 sm:-right-10" />
