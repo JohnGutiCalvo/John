@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Datos generados en tiempo de ejecución
 /data
+
+# netlify
+.netlify
