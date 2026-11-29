@@ -87,7 +87,7 @@ export const servicios: Servicio[] = [
   },
   {
     slug: "retenedores",
-    nombre: "Retenedores y férulas",
+    nombre: "Contención y placas miorrelajantes",
     categoria: "Ortodoncia",
     resumen:
       "Mantenemos el resultado de tu tratamiento y protegemos tus dientes del bruxismo.",
@@ -97,7 +97,7 @@ export const servicios: Servicio[] = [
   // Odontología general
   {
     slug: "revision-diagnostico",
-    nombre: "Revisión y diagnóstico",
+    nombre: "Consulta y diagnóstico",
     categoria: "Odontología general",
     resumen:
       "Exploración completa, radiografías y un plan de tratamiento claro y personalizado.",
@@ -114,7 +114,7 @@ export const servicios: Servicio[] = [
   },
   {
     slug: "empastes",
-    nombre: "Empastes",
+    nombre: "Arreglos (obturaciones)",
     categoria: "Odontología general",
     resumen:
       "Tratamos las caries con materiales estéticos del mismo color que tu diente.",

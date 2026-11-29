@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s · Manuela A. Caro Odontología",
   },
   description:
-    "Clínica dental de la Dra. Manuela A. Caro, odontóloga y ortodoncista. Ortodoncia invisible, brackets, implantes, estética dental y odontología general.",
+    "Consultorio odontológico de la Dra. Manuela A. Caro, odontóloga y ortodoncista. Ortodoncia invisible, brackets, implantes, estética dental y odontología general.",
   openGraph: {
     title: "Manuela A. Caro · Odontología y Ortodoncia",
     description: "Cuidamos tu sonrisa con cercanía y precisión.",

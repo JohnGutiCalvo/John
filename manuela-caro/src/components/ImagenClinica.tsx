@@ -53,7 +53,7 @@ export function ImagenClinica({ variante }: { variante: VarianteImagen }) {
   if (variante === "combinada") {
     return (
       <div className="relative mx-auto w-full max-w-sm">
-        <HuecoFoto arco texto="Foto de la clínica" className="aspect-[3/4] w-full" />
+        <HuecoFoto arco texto="Foto del consultorio" className="aspect-[3/4] w-full" />
         <div className="absolute -bottom-8 -left-6 w-36 rounded-full border-4 border-fondo sm:-left-12 sm:w-44">
           <Image
             src="/dra-manuela-caro.png"
@@ -89,7 +89,7 @@ export function ImagenClinica({ variante }: { variante: VarianteImagen }) {
   return (
     <div className="relative mx-auto w-full max-w-sm">
       <div className="absolute -inset-4 rounded-t-full border border-acento/50" aria-hidden="true" />
-      <HuecoFoto arco texto="Foto de la clínica" className="relative aspect-[3/4] w-full" />
+      <HuecoFoto arco texto="Foto del consultorio" className="relative aspect-[3/4] w-full" />
       <SelloInvisalign className="absolute -bottom-6 -right-2 sm:-right-10" />
     </div>
   );

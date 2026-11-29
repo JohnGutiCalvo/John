@@ -11,9 +11,11 @@ export function PieDePagina() {
         <div className="md:col-span-1">
           <Logo />
           <p className="mt-4 text-sm leading-relaxed text-texto-suave">
-            Clínica dental especializada en ortodoncia y odontología general.
-            {" "}
-            {clinica.matricula}.
+            {clinica.doctora}
+            <br />
+            {clinica.tituloProfesional}
+            <br />
+            {clinica.matricula}
           </p>
         </div>
 

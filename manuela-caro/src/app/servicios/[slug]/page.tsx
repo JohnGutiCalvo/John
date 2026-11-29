@@ -135,7 +135,7 @@ export default async function Servicio({ params }: { params: Promise<{ slug: str
         <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
           <div className="bg-primario-oscuro p-8 text-white">
             <Etiqueta>
-              <span className="text-white/80">Primera visita</span>
+              <span className="text-white/80">Primera consulta</span>
             </Etiqueta>
             <p className="mt-3 font-serif text-2xl leading-snug">
               Te explicamos tu caso y las opciones sin compromiso.

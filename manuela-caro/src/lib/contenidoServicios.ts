@@ -28,9 +28,9 @@ export const contenidoServicios: Record<string, Contenido> = {
     ],
     proceso: [
       { titulo: "Estudio", texto: "Fotografías, radiografías y registros digitales para planificar el tratamiento." },
-      { titulo: "Colocación", texto: "Cementamos los brackets en una sesión sin dolor ni anestesia." },
-      { titulo: "Revisiones", texto: "Cada 4–8 semanas ajustamos el aparato y vemos la evolución." },
-      { titulo: "Retención", texto: "Al terminar, colocamos retenedores para mantener el resultado." },
+      { titulo: "Colocación", texto: "Cementamos los brackets en una sesión, sin necesidad de anestesia." },
+      { titulo: "Controles", texto: "Cada 4–8 semanas ajustamos el aparato y vemos la evolución." },
+      { titulo: "Retención", texto: "Al terminar, colocamos la contención para mantener el resultado." },
     ],
     ventajas: [
       "Permite tratar desde casos sencillos hasta los más complejos.",
@@ -48,7 +48,7 @@ export const contenidoServicios: Record<string, Contenido> = {
 
   "ortodoncia-invisible": {
     intro:
-      "La ortodoncia invisible alinea tus dientes con una serie de alineadores transparentes hechos a medida. La Dra. Manuela A. Caro es proveedora certificada de Invisalign®, uno de los sistemas de alineadores más reconocidos del mundo: prácticamente imperceptibles, se retiran para comer y te permiten seguir tu vida con total normalidad.",
+      "La ortodoncia invisible alinea tus dientes con una serie de alineadores transparentes hechos a medida. La Dra. Manuela A. Caro es proveedora certificada de Invisalign®, un sistema de alineadores transparentes reconocido internacionalmente: prácticamente imperceptibles, se retiran para comer y te permiten seguir tu vida con total normalidad.",
     consiste: [
       "A partir de un escaneado digital de tu boca, diseñamos en 3D todo el movimiento de tus dientes de principio a fin. Así podés ver una simulación del resultado antes de empezar.",
       "Con ese plan se fabrican varios juegos de alineadores. Cada uno realiza un pequeño movimiento y se cambia cada una o dos semanas, hasta llegar a la posición final.",
@@ -63,10 +63,10 @@ export const contenidoServicios: Record<string, Contenido> = {
       { titulo: "Escaneado", texto: "Tomamos un escáner intraoral 3D, sin moldes ni pastas." },
       { titulo: "Planificación", texto: "Diseñamos el tratamiento y te mostramos la simulación del resultado." },
       { titulo: "Alineadores", texto: "Te entregamos los alineadores y te explicamos cómo usarlos." },
-      { titulo: "Seguimiento", texto: "Revisiones periódicas para comprobar que todo avanza según lo previsto." },
+      { titulo: "Seguimiento", texto: "Controles periódicos para comprobar que todo avanza según lo previsto." },
     ],
     ventajas: [
-      "Prácticamente invisibles: nadie notará que llevás ortodoncia.",
+      "Muy discretos: pasan prácticamente desapercibidos.",
       "Removibles: comés lo que quieras y te cepillás con normalidad.",
       "Más cómodos, sin roces de brackets ni alambres.",
       "Ves el resultado final antes de empezar.",
@@ -75,7 +75,7 @@ export const contenidoServicios: Record<string, Contenido> = {
     faqs: [
       { p: "¿Cuántas horas al día hay que llevarlos?", r: "Entre 20 y 22 horas al día. Solo se retiran para comer, beber algo que no sea agua y cepillarse." },
       { p: "¿Se nota al hablar?", r: "Puede haber un ligero cambio los primeros días, pero la lengua se adapta enseguida." },
-      { p: "¿Sirve para cualquier caso?", r: "Para la gran mayoría. En la primera visita valoramos si es la mejor opción para ti o si conviene otra técnica." },
+      { p: "¿Sirve para cualquier caso?", r: "Para la gran mayoría. En la primera consulta valoramos si es la opción adecuada para vos o si conviene otra técnica." },
     ],
   },
 
@@ -114,10 +114,10 @@ export const contenidoServicios: Record<string, Contenido> = {
 
   retenedores: {
     intro:
-      "Los retenedores mantienen los dientes en su sitio después de la ortodoncia. Las férulas de descarga, por su parte, protegen los dientes y la articulación de quienes aprietan o rechinan (bruxismo).",
+      "La contención mantiene los dientes en su lugar después de la ortodoncia. Las placas miorrelajantes (placas de descanso), por su parte, protegen los dientes y la articulación de quienes aprietan o rechinan (bruxismo).",
     consiste: [
-      "Los dientes tienden a volver a su posición original con el paso del tiempo. Para evitarlo usamos retenedores fijos (un alambre fino pegado por detrás de los dientes) o removibles (férulas transparentes).",
-      "La férula de descarga es una placa a medida que se usa por la noche. Reparte la fuerza al apretar, evita el desgaste dental y alivia la tensión muscular.",
+      "Los dientes tienden a volver a su posición original con el paso del tiempo. Para evitarlo usamos contención fija (un alambre fino pegado por detrás de los dientes) o removible (placas transparentes).",
+      "La placa miorrelajante es una placa a medida que se usa de noche. Reparte la fuerza al apretar, evita el desgaste dental y alivia la tensión muscular.",
     ],
     indicado: [
       "Todos los pacientes que terminan un tratamiento de ortodoncia.",
@@ -128,8 +128,8 @@ export const contenidoServicios: Record<string, Contenido> = {
     proceso: [
       { titulo: "Valoración", texto: "Revisamos la mordida, los dientes y la articulación." },
       { titulo: "Registro", texto: "Escaneado o impresiones para fabricarlo a medida." },
-      { titulo: "Entrega", texto: "Ajustamos el retenedor o la férula en la consulta." },
-      { titulo: "Revisiones", texto: "Controles periódicos para comprobar el ajuste y el desgaste." },
+      { titulo: "Entrega", texto: "Ajustamos la contención o la placa en el consultorio." },
+      { titulo: "Controles", texto: "Controles periódicos para comprobar el ajuste y el desgaste." },
     ],
     ventajas: [
       "Protegen la inversión hecha en ortodoncia.",
@@ -137,17 +137,17 @@ export const contenidoServicios: Record<string, Contenido> = {
       "Alivian las molestias musculares y articulares.",
       "Hechos a medida, cómodos y discretos.",
     ],
-    duracion: "El retenedor se usa de forma prolongada; la férula, mientras persista el bruxismo.",
+    duracion: "La contención se usa de forma prolongada; la placa, mientras persista el bruxismo.",
     faqs: [
-      { p: "¿Cuánto tiempo hay que llevar el retenedor?", r: "La retención es a largo plazo. Al principio se usa más horas y después, normalmente, solo por la noche." },
+      { p: "¿Cuánto tiempo hay que usar la contención?", r: "La retención es a largo plazo. Al principio se usa más horas y después, normalmente, solo por la noche." },
       { p: "¿Qué pasa si dejo de usarlo?", r: "Los dientes pueden moverse de nuevo. Si lo dejaste, vení a control antes de que el cambio vaya a más." },
-      { p: "¿La férula cura el bruxismo?", r: "No lo elimina, pero protege los dientes y reduce mucho las molestias." },
+      { p: "¿La placa cura el bruxismo?", r: "No lo elimina, pero protege los dientes y reduce mucho las molestias." },
     ],
   },
 
   "revision-diagnostico": {
     intro:
-      "Una revisión completa es el punto de partida de cualquier tratamiento. Detectar a tiempo una caries o un problema de encías permite resolverlo de forma más sencilla, rápida y económica.",
+      "Una consulta completa es el punto de partida de cualquier tratamiento. Detectar a tiempo una caries o un problema de encías permite resolverlo de forma más sencilla, rápida y económica.",
     consiste: [
       "Exploramos dientes, encías, mordida, articulación y tejidos de la boca. Si es necesario, realizamos radiografías para ver lo que no se aprecia a simple vista.",
       "Después te explicamos con calma lo que hemos visto y, si hace falta algún tratamiento, te entregamos un plan con las opciones y su presupuesto por escrito.",
@@ -180,10 +180,10 @@ export const contenidoServicios: Record<string, Contenido> = {
 
   "limpieza-dental": {
     intro:
-      "La limpieza dental profesional elimina el sarro y las manchas que el cepillado diario no puede quitar. Es la mejor forma de prevenir la caries y los problemas de encías.",
+      "La limpieza dental profesional elimina el sarro y las manchas que el cepillado diario no puede quitar. Es una forma muy eficaz de prevenir la caries y los problemas de encías.",
     consiste: [
       "Con ultrasonidos retiramos el sarro acumulado por encima y ligeramente por debajo de la encía. Después pulimos los dientes para eliminar manchas superficiales y dejar una superficie lisa donde la placa se adhiere menos.",
-      "Aprovechamos la visita para revisar tu técnica de cepillado y recomendarte los productos más adecuados para ti.",
+      "Aprovechamos la visita para revisar tu técnica de cepillado y recomendarte los productos más adecuados para vos.",
     ],
     indicado: [
       "Todas las personas, como prevención, una o dos veces al año.",
@@ -213,15 +213,15 @@ export const contenidoServicios: Record<string, Contenido> = {
 
   empastes: {
     intro:
-      "Un empaste (obturación) repara el diente afectado por una caries. Utilizamos resinas del mismo color que tu diente, de modo que el resultado es prácticamente invisible.",
+      "Un arreglo u obturación repara el diente afectado por una caries. Utilizamos resinas del mismo color que tu diente, de modo que el resultado es prácticamente invisible.",
     consiste: [
       "Retiramos con cuidado la parte del diente dañada por la caries y rellenamos el espacio con composite, un material estético que se adhiere al diente y se endurece con una luz especial.",
-      "Damos forma al empaste para que encaje perfectamente con tu mordida y lo pulimos para que quede liso y natural.",
+      "Damos forma a la obturación para que encaje con tu mordida y lo pulimos para que quede liso y natural.",
     ],
     indicado: [
       "Caries detectadas en la revisión o en una radiografía.",
       "Dientes con pequeñas fracturas o desgastes.",
-      "Sustitución de empastes antiguos deteriorados.",
+      "Recambio de arreglos antiguos deteriorados.",
       "Sensibilidad provocada por una cavidad.",
     ],
     proceso: [
@@ -240,7 +240,7 @@ export const contenidoServicios: Record<string, Contenido> = {
     faqs: [
       { p: "¿Duele?", r: "No. Usamos anestesia local y el tratamiento es cómodo." },
       { p: "¿Puedo comer después?", r: "Sí, en cuanto se pase el efecto de la anestesia, para evitar morderte sin darte cuenta." },
-      { p: "¿Cuánto dura un empaste?", r: "Muchos años si mantenés una buena higiene y venís a tus controles." },
+      { p: "¿Cuánto dura un arreglo?", r: "Muchos años si mantenés una buena higiene y venís a tus controles." },
     ],
   },
 
@@ -267,11 +267,10 @@ export const contenidoServicios: Record<string, Contenido> = {
       "Elimina el dolor y la infección.",
       "Conserva el diente natural.",
       "Evita la extracción y la necesidad de un implante.",
-      "Alta tasa de éxito.",
     ],
     duracion: "Una o dos sesiones, según el diente.",
     faqs: [
-      { p: "¿La endodoncia duele?", r: "Con anestesia el tratamiento es indoloro. Después puede haber una ligera molestia unos días, que se controla con analgésicos." },
+      { p: "¿La endodoncia duele?", r: "Con anestesia local el tratamiento es muy llevadero. Después puede haber una ligera molestia unos días, que se controla con analgésicos." },
       { p: "¿El diente queda muerto?", r: "Queda sin nervio, pero sigue sano y funcional gracias a los tejidos que lo rodean." },
       { p: "¿Necesito una corona después?", r: "En muelas suele recomendarse para evitar fracturas. Te lo indicaremos en cada caso." },
     ],
@@ -314,7 +313,7 @@ export const contenidoServicios: Record<string, Contenido> = {
     intro:
       "El blanqueamiento dental aclara el color de tus dientes de forma segura y controlada por la doctora. Un resultado luminoso y natural, sin dañar el esmalte.",
     consiste: [
-      "Aplicamos un gel blanqueador que actúa sobre los pigmentos del interior del diente y los aclara. Puede hacerse en la clínica, en casa con férulas a medida o combinando ambas opciones para un resultado más intenso.",
+      "Aplicamos un gel blanqueador que actúa sobre los pigmentos del interior del diente y los aclara. Puede hacerse en el consultorio, en casa con cubetas a medida o combinando ambas opciones para un resultado más intenso.",
       "Antes de empezar revisamos tu boca y hacemos una limpieza, ya que el blanqueamiento debe hacerse siempre sobre dientes y encías sanos.",
     ],
     indicado: [
@@ -325,21 +324,21 @@ export const contenidoServicios: Record<string, Contenido> = {
     ],
     proceso: [
       { titulo: "Revisión y limpieza", texto: "Comprobamos que todo está sano y registramos el color inicial." },
-      { titulo: "Férulas", texto: "Si incluye fase en casa, tomamos medidas para las férulas." },
-      { titulo: "Blanqueamiento", texto: "Aplicación del gel en clínica y/o en casa." },
+      { titulo: "Cubetas", texto: "Si incluye fase en casa, tomamos medidas para las cubetas." },
+      { titulo: "Blanqueamiento", texto: "Aplicación del gel en el consultorio y/o en casa." },
       { titulo: "Control", texto: "Comparamos el color y te damos pautas de mantenimiento." },
     ],
     ventajas: [
       "Sonrisa más luminosa en poco tiempo.",
       "Tratamiento seguro y supervisado.",
-      "Resultado natural, adaptado a ti.",
+      "Resultado natural, adaptado a vos.",
       "No es invasivo.",
     ],
-    duracion: "Entre una sesión en clínica y unas 2–3 semanas en casa.",
+    duracion: "Entre una sesión en el consultorio y unas 2–3 semanas en casa.",
     faqs: [
       { p: "¿Daña el esmalte?", r: "No, si se realiza bajo control profesional con los productos adecuados." },
       { p: "¿Da sensibilidad?", r: "Puede aparecer una sensibilidad pasajera durante el tratamiento, que desaparece al terminarlo." },
-      { p: "¿Blanquea empastes y coronas?", r: "No. Solo actúa sobre el diente natural; lo valoramos antes de empezar." },
+      { p: "¿Blanquea arreglos y coronas?", r: "No. Solo actúa sobre el diente natural; lo valoramos antes de empezar." },
     ],
   },
 
@@ -404,7 +403,7 @@ export const contenidoServicios: Record<string, Contenido> = {
     duracion: "Generalmente entre 3 y 6 meses en total.",
     faqs: [
       { p: "¿Duele ponerse un implante?", r: "La intervención se hace con anestesia local y es indolora. Las molestias posteriores suelen ser leves y se controlan con medicación." },
-      { p: "¿Cuánto dura un implante?", r: "Con buena higiene y revisiones, puede durar muchos años." },
+      { p: "¿Cuánto dura un implante?", r: "Con buena higiene y controles, puede durar muchos años." },
       { p: "¿Y si no tengo hueso suficiente?", r: "Existen técnicas de regeneración ósea que en muchos casos permiten colocarlo." },
     ],
   },
@@ -423,7 +422,7 @@ export const contenidoServicios: Record<string, Contenido> = {
       "Dificultad para masticar.",
     ],
     proceso: [
-      { titulo: "Estudio", texto: "Valoramos el caso y elegimos la mejor opción." },
+      { titulo: "Estudio", texto: "Valoramos el caso y elegimos la opción más adecuada." },
       { titulo: "Preparación", texto: "Preparamos los dientes o implantes de soporte." },
       { titulo: "Registro", texto: "Escaneado o impresiones para el laboratorio." },
       { titulo: "Colocación", texto: "Prueba, ajuste y colocación definitiva." },
@@ -450,8 +449,8 @@ export const contenidoServicios: Record<string, Contenido> = {
       "También enseñamos a los niños, y a sus familias, a cepillarse bien y a cuidar su alimentación para tener dientes sanos.",
     ],
     indicado: [
-      "Primera visita al dentista, hacia el primer año de vida.",
-      "Revisiones periódicas durante la infancia.",
+      "Primera consulta con el odontopediatra, hacia el primer año de vida.",
+      "Controles periódicos durante la infancia.",
       "Caries en dientes de leche.",
       "Golpes o traumatismos en los dientes.",
     ],
@@ -496,7 +495,7 @@ export const contenidoServicios: Record<string, Contenido> = {
     ],
     ventajas: [
       "Atención rápida.",
-      "Alivio del dolor desde la primera visita.",
+      "Alivio del dolor desde la primera consulta.",
       "Mayor probabilidad de salvar el diente.",
       "Seguimiento hasta resolver el problema.",
     ],
@@ -504,7 +503,7 @@ export const contenidoServicios: Record<string, Contenido> = {
     faqs: [
       { p: "¿Qué hago si se me cae un diente por un golpe?", r: "Agarralo por la corona, sin tocar la raíz, guardalo en leche o en saliva y vení inmediatamente." },
       { p: "¿Puedo tomar algo para el dolor?", r: "Podés tomar el analgésico que uses habitualmente. Evitá aplicar calor en la zona." },
-      { p: "¿Atendéis fuera de horario?", r: "Pendiente de definir por la clínica." },
+      { p: "¿Atienden urgencias fuera de horario?", r: "Consultanos por WhatsApp y te indicamos cómo te podemos atender." },
     ],
   },
 };

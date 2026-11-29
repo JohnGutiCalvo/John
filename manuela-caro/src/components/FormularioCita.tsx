@@ -40,7 +40,7 @@ export function FormularioCita() {
       <label className="block text-sm font-medium text-texto sm:col-span-2">
         Tratamiento de interés
         <select name="servicio" className={campo} defaultValue="">
-          <option value="">Primera visita / no lo sé</option>
+          <option value="">Primera consulta / no lo sé</option>
           {servicios.map((s) => (
             <option key={s.slug}>{s.nombre}</option>
           ))}
@@ -58,7 +58,7 @@ export function FormularioCita() {
           onChange={(e) => setAceptado(e.target.checked)}
           className="mt-1 h-4 w-4 accent-[var(--primario)]"
         />
-        <span>He leído y acepto la <a href="/privacidad" className="underline hover:text-texto">política de privacidad</a>.</span>
+        <span>Acepto que mis datos, incluida la información de salud que comparta, se usen para gestionar mi turno y se envíen por WhatsApp, según la <a href="/privacidad/" className="underline hover:text-texto">política de privacidad</a> (Ley 25.326).</span>
       </label>
       <div className="sm:col-span-2">
         <button

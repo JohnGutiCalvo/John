@@ -22,7 +22,7 @@ export default function Propuestas() {
       <TarjetasPaleta />
 
       <section className="mt-20" id="imagen-clinica">
-        <h2 className="text-3xl font-normal text-texto">Imagen de «Una clínica con nombre propio»</h2>
+        <h2 className="text-3xl font-normal text-texto">Imagen de «Un consultorio con nombre propio»</h2>
         <p className="mt-2 max-w-2xl text-texto-suave">
           Cuatro opciones para la sección de presentación de la portada. Todas llevan el sello
           «Proveedora certificada Invisalign®».
@@ -31,9 +31,9 @@ export default function Propuestas() {
           {(
             [
               ["doctora", "A · Foto de la doctora en arco", "Recomendada: cercana y personal, distinta del círculo de la portada."],
-              ["combinada", "B · Clínica + doctora", "Foto de la clínica grande y la doctora en pequeño. Necesita foto de la clínica."],
+              ["combinada", "B · Consultorio + doctora", "Foto del consultorio grande y la doctora en pequeño. Necesita foto del consultorio."],
               ["logo", "C · Logo", "Composición de marca con el monograma. Elegante, sin foto."],
-              ["clinica", "D · Solo la clínica", "Foto de la consulta o la recepción. Necesita foto de la clínica."],
+              ["clinica", "D · Solo el consultorio", "Foto del consultorio o la recepción. Necesita foto del consultorio."],
             ] as const
           ).map(([v, t, d]) => (
             <div key={v}>

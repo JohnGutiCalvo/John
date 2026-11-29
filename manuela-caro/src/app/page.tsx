@@ -27,11 +27,14 @@ const valores = [
 ];
 
 const pasos = [
-  { n: "01", titulo: "Primera visita", texto: "Conocemos tu caso y resolvemos tus dudas." },
+  { n: "01", titulo: "Primera consulta", texto: "Conocemos tu caso y resolvemos tus dudas." },
   { n: "02", titulo: "Diagnóstico", texto: "Exploración, radiografías y estudio detallado." },
   { n: "03", titulo: "Plan a medida", texto: "Te proponemos el tratamiento y su presupuesto." },
   { n: "04", titulo: "Seguimiento", texto: "Te acompañamos hasta el final y después." },
 ];
+
+// Opiniones: activar solo con reseñas reales y con autorización escrita de cada paciente.
+const MOSTRAR_OPINIONES = false;
 
 const testimonios = [
   {
@@ -51,7 +54,7 @@ const testimonios = [
   },
 ];
 
-// Opción elegida para la imagen de «Una clínica con nombre propio».
+// Opción elegida para la imagen de «Un consultorio con nombre propio».
 // Alternativas: "doctora" | "combinada" | "logo" | "clinica" (ver /propuestas).
 const VARIANTE_IMAGEN_CLINICA: VarianteImagen = "doctora";
 
@@ -102,7 +105,7 @@ export default function Inicio() {
             <div className="absolute -bottom-8 -left-4 flex items-center gap-4 border border-borde bg-superficie px-6 py-5 shadow-[0_30px_60px_-30px_rgba(60,30,40,.4)] sm:-left-12">
               <EmblemaMC className="h-12 w-12" />
               <div>
-                <p className="font-serif text-xl text-texto">Primera visita</p>
+                <p className="font-serif text-xl text-texto">Primera consulta</p>
                 <p className="text-xs text-texto-suave">Diagnóstico y plan personalizado</p>
               </div>
             </div>
@@ -169,8 +172,8 @@ export default function Inicio() {
           <div>
             <TituloSeccion
               etiqueta="Quiénes somos"
-              titulo="Una clínica con nombre propio"
-              texto="Detrás de cada tratamiento está la doctora Manuela A. Caro, especialista en ortodoncia por la UBA, con más de ocho años de práctica clínica y siete años como docente universitaria. Te atiende ella personalmente, desde la primera visita hasta el último control."
+              titulo="Un consultorio con nombre propio"
+              texto="Detrás de cada tratamiento está la doctora Manuela A. Caro, especialista en ortodoncia por la UBA, con más de ocho años de práctica clínica y siete años como docente universitaria. Te atiende ella personalmente, desde la primera consulta hasta el último control."
             />
             <ul className="mt-6 space-y-3 text-texto-suave">
               {[
@@ -204,7 +207,7 @@ export default function Inicio() {
             Cómo trabajamos
           </p>
           <h2 className="mt-4 max-w-xl text-4xl font-light sm:text-[3.4rem]">
-            Paso a paso, contigo
+            Paso a paso, con vos
           </h2>
           <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {pasos.map((p) => (
@@ -218,7 +221,8 @@ export default function Inicio() {
         </Contenedor>
       </section>
 
-      {/* Testimonios */}
+      {/* Testimonios: ocultos hasta tener reseñas reales y autorizadas por los pacientes */}
+      {MOSTRAR_OPINIONES && (
       <section className="py-28">
         <Contenedor>
           <TituloSeccion etiqueta="Opiniones" titulo="Lo que dicen nuestros pacientes" centrado />
@@ -233,11 +237,11 @@ export default function Inicio() {
               </figure>
             ))}
           </div>
-          <p className="mt-6 text-center text-xs text-texto-suave">
-            Opiniones de ejemplo para la maqueta: se sustituirán por reseñas reales.
-          </p>
         </Contenedor>
       </section>
+      )}
+
+      <div className="py-14" aria-hidden="true" />
 
       {/* Llamada a la acción */}
       <section>

@@ -152,8 +152,8 @@ export default function QuienesSomos() {
                 Proveedora certificada <span className="italic">Invisalign®</span>
               </h2>
               <p className="mt-5 leading-[1.85] text-white/80">
-                Estoy autorizada para diagnosticar, planificar y tratar con Invisalign®, uno de
-                los sistemas de alineadores transparentes más reconocidos del mundo. Trabajo con
+                Estoy autorizada para diagnosticar, planificar y tratar con Invisalign®, un sistema de
+                alineadores transparentes reconocido internacionalmente. Trabajo con
                 alineadores y escaneo intraoral desde 2019: con un escaneo 3D de tu boca
                 diseñamos todo el tratamiento y podés ver una simulación del resultado antes de
                 empezar.

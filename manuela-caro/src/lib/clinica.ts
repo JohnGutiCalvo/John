@@ -10,6 +10,11 @@ export const clinica = {
   email: "turnos@dramanuelacaro.com.ar", // PENDIENTE
   direccion: "[Dirección del consultorio] · CABA", // PENDIENTE (dirección exacta)
   matricula: "M.N. 40.200",
+  titular: "Manuela A. Caro",
+  tituloProfesional:
+    "Odontóloga (UBA) · Especialista en Ortodoncia y Ortopedia de los Maxilares (UBA)",
+  cuit: "[CUIT]", // PENDIENTE
+  habilitacion: "[N.º de habilitación del consultorio]", // PENDIENTE
   horario: [
     { dias: "Lunes a jueves", horas: "9:00 – 13:00 · 15:00 – 20:00" },
     { dias: "Viernes", horas: "9:00 – 15:00" },

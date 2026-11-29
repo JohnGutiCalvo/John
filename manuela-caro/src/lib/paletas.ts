@@ -12,7 +12,7 @@ export const paletas = [
     id: "nude",
     nombre: "Nude y oro",
     descripcion:
-      "Rosa nude cálido, casi piel, con oro suave. La opción más luminosa y delicada, con aire de clínica estética de lujo.",
+      "Rosa nude cálido, casi piel, con oro suave. La opción más luminosa y delicada, con aire de consultorio estético de lujo.",
     colores: ["#b5857c", "#6a4840", "#c3a27a", "#f5ebe4", "#fdfaf7"],
   },
   {
