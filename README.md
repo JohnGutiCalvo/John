@@ -1,4 +1,4 @@
-# DólarShop
+# dolarshop
 
 Clasificados en dólares: publica un anuncio en minutos, sin registro, y negocia
 directo por WhatsApp. El corazón de la app es el asistente de publicación

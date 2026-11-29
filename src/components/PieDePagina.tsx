@@ -55,7 +55,7 @@ export function PieDePagina() {
       </div>
 
       <div className="border-t border-borde px-4 py-6 text-center text-xs text-texto-suave sm:px-6">
-        © {new Date().getFullYear()} DólarShop · Proyecto de demostración. Los anuncios
+        © {new Date().getFullYear()} dolarshop · Proyecto de demostración. Los anuncios
         mostrados son ficticios.
       </div>
     </footer>

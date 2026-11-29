@@ -5,7 +5,7 @@ import { precioUsd } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Planes y precios",
-  description: "Publicar es gratis. Compara los planes Destacado y Premium de DólarShop.",
+  description: "Publicar es gratis. Compara los planes Destacado y Premium de dolarshop.",
 };
 
 const PREGUNTAS = [

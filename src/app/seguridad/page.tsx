@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Consejos de seguridad",
-  description: "Cómo comprar y vender sin sustos en DólarShop.",
+  description: "Cómo comprar y vender sin sustos en dolarshop.",
 };
 
 const COMPRADORES = [
@@ -29,7 +29,7 @@ export default function Seguridad() {
         Consejos de seguridad
       </h1>
       <p className="mt-3 text-texto-suave">
-        DólarShop conecta a compradores y vendedores, pero no participa en el pago ni en
+        dolarshop conecta a compradores y vendedores, pero no participa en el pago ni en
         la entrega. Estas recomendaciones evitan la mayoría de los problemas.
       </p>
 
