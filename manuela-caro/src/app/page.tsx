@@ -52,7 +52,7 @@ export default function Inicio() {
         <div className="absolute inset-x-0 top-0 -z-10 h-full bg-gradient-to-b from-fondo-alt to-fondo" />
         <Contenedor className="grid items-center gap-16 py-16 md:grid-cols-[1.1fr_1fr] md:py-28">
           <div>
-            <Etiqueta>Odontología · Ortodoncia · Ortopedia de los Maxilares</Etiqueta>
+            <Etiqueta>Odontología · Ortodoncia · Ortopedia</Etiqueta>
             <h1 className="mt-6 text-[3.4rem] font-light leading-[1] text-texto sm:text-[5rem]">
               Tu sonrisa,
               <br />

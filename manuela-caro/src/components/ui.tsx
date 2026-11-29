@@ -6,7 +6,7 @@ export function Contenedor({ children, className = "" }: { children: React.React
 
 export function Etiqueta({ children }: { children: React.ReactNode }) {
   return (
-    <p className="flex items-center gap-3 text-[0.7rem] font-normal uppercase tracking-[0.32em] text-primario">
+    <p className="flex items-center gap-3 text-[0.62rem] font-normal uppercase tracking-[0.18em] text-primario sm:text-[0.7rem] sm:tracking-[0.32em]">
       <span className="h-px w-8 bg-acento" aria-hidden="true" />
       {children}
     </p>
