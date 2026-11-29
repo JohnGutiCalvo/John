@@ -15,8 +15,8 @@
   --color-texto-suave: var(--texto-suave);
   --color-borde: var(--borde);
 
-  --font-serif: var(--fuente-serif), "Iowan Old Style", Palatino, Georgia, serif;
-  --font-sans: var(--fuente-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond Variable", "Iowan Old Style", Palatino, Georgia, serif;
+  --font-sans: "Jost Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Propuesta 1 · Rosa empolvado y champán (por defecto, con el rosa del logo) */
