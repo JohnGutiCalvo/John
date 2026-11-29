@@ -20,7 +20,6 @@ const cifras = [
   { n: "+10", t: "años de experiencia" },
   { n: "Invisalign®", t: "proveedora certificada" },
   { n: "UBA", t: "especialista en Ortodoncia" },
-  { n: "2019", t: "trabajando con alineadores" },
 ];
 
 const trayectoria = [
@@ -123,7 +122,7 @@ export default function QuienesSomos() {
       {/* Cifras */}
       <section className="border-b border-borde py-16">
         <Contenedor>
-          <dl className="grid grid-cols-2 gap-y-10 lg:grid-cols-4">
+          <dl className="grid grid-cols-1 gap-y-10 sm:grid-cols-3">
             {cifras.map((c) => (
               <div key={c.t} className="border-l border-acento/50 px-6">
                 <dt className={`font-serif font-light text-primario-oscuro ${c.n.length > 4 ? "text-[2.1rem] leading-[3rem]" : "text-5xl"}`}>{c.n}</dt>
@@ -152,8 +151,7 @@ export default function QuienesSomos() {
               </h2>
               <p className="mt-5 leading-[1.85] text-white/80">
                 Estoy autorizada para diagnosticar, planificar y tratar con Invisalign®, un sistema de
-                alineadores transparentes reconocido internacionalmente. Trabajo con
-                alineadores y escaneo intraoral desde 2019: con un escaneo 3D de tu boca
+                alineadores transparentes reconocido internacionalmente. Trabajo con alineadores y escaneo intraoral: con un escaneo 3D de tu boca
                 diseñamos todo el tratamiento y podés ver una simulación del resultado antes de
                 empezar.
               </p>
