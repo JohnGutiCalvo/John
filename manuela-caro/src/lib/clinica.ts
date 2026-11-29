@@ -13,7 +13,7 @@ export const clinica = {
   titular: "Manuela A. Caro",
   tituloProfesional:
     "Odontóloga (UBA) · Especialista en Ortodoncia y Ortopedia de los Maxilares (UBA)",
-  cuit: "[CUIT]", // PENDIENTE
+  cuit: "27-37294004-8",
   habilitacion: "[N.º de habilitación del consultorio]", // PENDIENTE
   horario: [
     { dias: "Lunes a jueves", horas: "9:00 – 13:00 · 15:00 – 20:00" },
