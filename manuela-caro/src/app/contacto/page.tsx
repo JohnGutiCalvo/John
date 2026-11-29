@@ -17,6 +17,9 @@ export default function Contacto() {
     { titulo: "Llamanos", valor: clinica.telefono, href: `tel:${tel}` },
     { titulo: "WhatsApp", valor: "Escribinos", href: enlaceWhatsApp() },
     ...(clinica.email ? [{ titulo: "Email", valor: clinica.email, href: `mailto:${clinica.email}` }] : []),
+    ...(clinica.instagram
+      ? [{ titulo: "Instagram", valor: `@${clinica.instagram}`, href: `https://www.instagram.com/${clinica.instagram}/` }]
+      : []),
   ];
 
   return (
@@ -28,7 +31,7 @@ export default function Contacto() {
             titulo="Estamos aquí para ayudarte"
             texto="Pedí un turno, resolvé tus dudas o vení a visitarnos. Te respondemos lo antes posible."
           />
-          <div className={`mt-10 grid gap-4 ${canales.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+          <div className={`mt-10 grid gap-4 ${canales.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
             {canales.map((c) => (
               <a
                 key={c.titulo}
@@ -65,7 +68,10 @@ export default function Contacto() {
         <aside className="space-y-6">
           <div className="rounded-sm border border-borde bg-superficie p-7">
             <h3 className="text-2xl font-normal text-texto">Dónde estamos</h3>
-            <p className="mt-2 text-texto-suave">{clinica.direccion}</p>
+            <p className="mt-2 text-texto-suave">Consultorio en la {clinica.direccion}.</p>
+            <p className="mt-2 text-sm text-texto-suave">
+              Por privacidad, te enviamos la dirección exacta por WhatsApp al confirmar tu turno.
+            </p>
             {clinica.mapa && (
               <div className="mt-5">
                 <MapaConsultorio direccion={clinica.mapa} />

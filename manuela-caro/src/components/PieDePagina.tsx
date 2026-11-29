@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { clinica } from "@/lib/clinica";
+import { IconoInstagram } from "./IconoInstagram";
 import { servicios } from "@/lib/servicios";
 import { enlaces } from "@/lib/navegacion";
 import { Logo } from "./Logo";
@@ -57,12 +58,24 @@ export function PieDePagina() {
             Contacto
           </h3>
           <ul className="mt-4 space-y-2 text-sm text-texto-suave">
-            <li>{clinica.direccion}</li>
+            <li>Consultorio en CABA</li>
             <li>
               <a href={`tel:${clinica.telefono.replace(/\s/g, "")}`} className="hover:text-texto">
                 {clinica.telefono}
               </a>
             </li>
+            {clinica.instagram && (
+              <li>
+                <a
+                  href={`https://www.instagram.com/${clinica.instagram}/`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 hover:text-texto"
+                >
+                  <IconoInstagram className="h-4 w-4" />@{clinica.instagram}
+                </a>
+              </li>
+            )}
             {clinica.email && (
               <li>
                 <a href={`mailto:${clinica.email}`} className="hover:text-texto">

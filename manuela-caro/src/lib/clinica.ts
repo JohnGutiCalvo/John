@@ -8,10 +8,12 @@ export const clinica = {
   telefono: "+54 9 11 3872-7806",
   whatsapp: "5491138727806",
   email: "", // PENDIENTE: poner el email correcto (vacío = no se muestra)
-  direccion: "Ciudad Autónoma de Buenos Aires", // PENDIENTE: dirección exacta
-  // Dirección para Google Maps. Vacío = no se muestra el mapa.
-  // Ejemplo: "Av. Santa Fe 1234, CABA, Argentina"
+  // La dirección exacta NO se publica: se envía en privado al confirmar el turno.
+  direccion: "Ciudad Autónoma de Buenos Aires",
+  // Mapa: vacío a propósito (la dirección es privada).
   mapa: "",
+  // Usuario de Instagram sin @ (p. ej. "dra.manuelacaro"). Vacío = no se muestra.
+  instagram: "",
   matricula: "M.N. 40.200",
   titular: "Manuela A. Caro",
   tituloProfesional:
