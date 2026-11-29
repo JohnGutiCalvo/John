@@ -9,12 +9,12 @@ import { clinica } from "@/lib/clinica";
 export const metadata: Metadata = {
   title: "Quiénes somos",
   description:
-    "Dra. Manuela A. Caro, especialista en Ortodoncia y Ortopedia de los Maxilares (UBA), docente universitaria y proveedora certificada de Invisalign®.",
+    "Dra. Manuela A. Caro, especialista en Ortodoncia y Ortopedia de los Maxilares (UBA) y proveedora certificada de Invisalign®.",
 };
 
 const cifras = [
-  { n: "+8", t: "años de práctica clínica" },
-  { n: "7", t: "años como docente en la UBA" },
+  { n: "+10", t: "años de experiencia" },
+  { n: "Invisalign®", t: "proveedora certificada" },
   { n: "UBA", t: "especialista en Ortodoncia" },
   { n: "2019", t: "trabajando con alineadores" },
 ];
@@ -86,14 +86,9 @@ export default function QuienesSomos() {
             <div className="mt-6 space-y-4 text-[1.05rem] leading-[1.85] text-texto-suave">
               <p>
                 Soy odontóloga egresada de la Universidad de Buenos Aires y especialista en
-                Ortodoncia y Ortopedia de los Maxilares por la misma universidad. Desde 2018
-                trabajo en consultorios de la Ciudad de Buenos Aires tratando a niños,
+                Ortodoncia y Ortopedia de los Maxilares por la misma universidad. Trabajo en
+                consultorios de la Ciudad de Buenos Aires tratando a niños,
                 adolescentes y adultos.
-              </p>
-              <p>
-                Durante siete años fui docente en la Facultad de Odontología de la UBA, una
-                experiencia que me enseñó a explicar cada tratamiento con claridad y a
-                mantenerme siempre al día.
               </p>
               <p>
                 Trabajo con ortodoncia convencional, ortopedia funcional y alineadores
@@ -127,7 +122,7 @@ export default function QuienesSomos() {
           <dl className="grid grid-cols-2 gap-y-10 lg:grid-cols-4">
             {cifras.map((c) => (
               <div key={c.t} className="border-l border-acento/50 px-6">
-                <dt className="font-serif text-5xl font-light text-primario-oscuro">{c.n}</dt>
+                <dt className={`font-serif font-light text-primario-oscuro ${c.n.length > 4 ? "text-[2.1rem] leading-[3rem]" : "text-5xl"}`}>{c.n}</dt>
                 <dd className="mt-2 text-[0.65rem] uppercase leading-snug tracking-[0.2em] text-texto-suave">{c.t}</dd>
               </div>
             ))}
@@ -207,7 +202,7 @@ export default function QuienesSomos() {
             ))}
             <li className="relative">
               <span className="absolute -left-[2.35rem] top-2 h-3 w-3 rounded-full border border-acento bg-fondo-alt" />
-              <p className="text-[0.65rem] uppercase tracking-[0.28em] text-primario">Desde 2018</p>
+              <p className="text-[0.65rem] uppercase tracking-[0.28em] text-primario">Trayectoria clínica</p>
               <h3 className="mt-2 text-2xl leading-snug text-texto">Práctica clínica en la Ciudad de Buenos Aires</h3>
               <p className="mt-1 text-sm leading-relaxed text-texto-suave">
                 Ortodoncia convencional y con alineadores, ortopedia funcional de los maxilares,

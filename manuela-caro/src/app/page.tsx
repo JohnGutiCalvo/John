@@ -72,12 +72,12 @@ export default function Inicio() {
             </div>
             <dl className="mt-14 grid max-w-md grid-cols-3 divide-x divide-borde border-t border-borde pt-8">
               {[
-                ["+8", "años de experiencia"],
-                ["7", "años docente en la UBA"],
+                ["+10", "años de experiencia"],
+                ["Invisalign®", "proveedora certificada"],
                 ["UBA", "especialista en ortodoncia"],
               ].map(([n, t]) => (
                 <div key={t} className="px-4 first:pl-0">
-                  <dt className="font-serif text-4xl font-light text-primario-oscuro">{n}</dt>
+                  <dt className={`font-serif font-light text-primario-oscuro ${n.length > 4 ? "text-[1.15rem] leading-[2.5rem] sm:text-[1.9rem]" : "text-4xl"}`}>{n}</dt>
                   <dd className="mt-2 text-[0.65rem] uppercase leading-snug tracking-[0.18em] text-texto-suave">{t}</dd>
                 </div>
               ))}
@@ -157,13 +157,13 @@ export default function Inicio() {
             <TituloSeccion
               etiqueta="Quiénes somos"
               titulo="Un consultorio con nombre propio"
-              texto="Detrás de cada tratamiento está la doctora Manuela A. Caro, especialista en ortodoncia por la UBA, con más de ocho años de práctica clínica y siete años como docente universitaria. Te atiende ella personalmente, desde la primera consulta hasta el último control."
+              texto="Detrás de cada tratamiento está la doctora Manuela A. Caro, especialista en ortodoncia por la UBA, con más de diez años de experiencia y proveedora certificada de Invisalign®. Te atiende ella personalmente, desde la primera consulta hasta el último control."
             />
             <ul className="mt-6 space-y-3 text-texto-suave">
               {[
                 "Especialista en Ortodoncia y Ortopedia de los Maxilares (UBA)",
                 "Proveedora certificada de Invisalign®",
-                "Docente de la Facultad de Odontología de la UBA (2018–2025)",
+                "Diagnóstico y planificación digital",
                 "Niños, adolescentes y adultos",
               ].map((t) => (
                 <li key={t} className="flex gap-3">
