@@ -4,9 +4,7 @@
 export type Categoria =
   | "Ortodoncia"
   | "Odontología general"
-  | "Estética dental"
-  | "Rehabilitación oral"
-  | "Odontopediatría";
+  | "Estética dental";
 
 export type Servicio = {
   slug: string;
@@ -47,14 +45,6 @@ export const categorias: { nombre: Categoria; descripcion: string }[] = [
   {
     nombre: "Estética dental",
     descripcion: "Una sonrisa más blanca, armónica y natural.",
-  },
-  {
-    nombre: "Rehabilitación oral",
-    descripcion: "Recuperamos la función y la estética de las piezas perdidas.",
-  },
-  {
-    nombre: "Odontopediatría",
-    descripcion: "Cuidado dental adaptado a los más pequeños de la casa.",
   },
 ];
 
@@ -132,14 +122,6 @@ export const servicios: Servicio[] = [
     icono: "empaste",
   },
   {
-    slug: "endodoncia",
-    nombre: "Endodoncia",
-    categoria: "Odontología general",
-    resumen:
-      "Salvamos el diente cuando el nervio está dañado, eliminando el dolor y la infección.",
-    icono: "endodoncia",
-  },
-  {
     slug: "periodoncia",
     nombre: "Periodoncia",
     categoria: "Odontología general",
@@ -167,25 +149,7 @@ export const servicios: Servicio[] = [
     icono: "carilla",
   },
 
-  // Rehabilitación
-  {
-    slug: "protesis",
-    nombre: "Prótesis y coronas",
-    categoria: "Rehabilitación oral",
-    resumen:
-      "Coronas, puentes y prótesis fijas o removibles hechas a medida.",
-    icono: "protesis",
-  },
 
-  // Odontopediatría
-  {
-    slug: "odontopediatria",
-    nombre: "Odontología infantil",
-    categoria: "Odontopediatría",
-    resumen:
-      "Primeras visitas, selladores y flúor en un ambiente tranquilo y amable para los niños.",
-    icono: "nino",
-  },
   {
     slug: "urgencias",
     nombre: "Urgencias dentales",

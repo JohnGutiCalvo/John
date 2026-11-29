@@ -8,7 +8,7 @@ import { enlaceWhatsApp, mensajeServicio } from "@/lib/whatsapp";
 export const metadata: Metadata = {
   title: "Servicios",
   description:
-    "Ortodoncia con brackets e invisible, ortodoncia infantil y ortopedia de los maxilares, blanqueamiento, carillas, endodoncia y más.",
+    "Ortodoncia con brackets e invisible, ortodoncia infantil y ortopedia de los maxilares, blanqueamiento, carillas, bruxismo y más.",
 };
 
 const ancla = (c: string) =>

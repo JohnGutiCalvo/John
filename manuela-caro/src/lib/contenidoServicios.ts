@@ -93,7 +93,7 @@ export const contenidoServicios: Record<string, Contenido> = {
       "Hábitos como chuparse el dedo o respirar por la boca.",
     ],
     proceso: [
-      { titulo: "Primera revisión", texto: "Recomendamos una revisión de ortodoncia hacia los 6–7 años." },
+      { titulo: "Primera revisión", texto: "A partir de los 3 años, cuando el niño ya colabora en la consulta." },
       { titulo: "Diagnóstico", texto: "Valoramos el crecimiento y si es necesario intervenir ya o esperar." },
       { titulo: "Tratamiento", texto: "Aparatos adaptados a su edad, cómodos y fáciles de llevar." },
       { titulo: "Control", texto: "Seguimos su desarrollo hasta que salen los dientes definitivos." },
@@ -106,7 +106,7 @@ export const contenidoServicios: Record<string, Contenido> = {
     ],
     duracion: "Normalmente entre 6 y 12 meses por fase.",
     faqs: [
-      { p: "¿A qué edad debe ir mi hijo a la ortodoncista?", r: "Recomendamos una primera revisión hacia los 6–7 años, aunque no veas ningún problema." },
+      { p: "¿A qué edad debe ir mi hijo a la ortodoncista?", r: "Recomendamos una primera consulta a partir de los 3 años, si el niño ya se deja atender. Desde entonces conviene hacer controles periódicos, aunque no se vea ningún problema: así detectamos a tiempo cualquier alteración del crecimiento o de la mordida." },
       { p: "¿Tendrá que llevar brackets después?", r: "Depende del caso. A veces la fase infantil es suficiente y otras simplifica mucho el tratamiento posterior." },
       { p: "¿Los aparatos son molestos?", r: "Son aparatos pensados para niños: los primeros días requieren adaptación, pero enseguida se acostumbran." },
     ],
@@ -221,7 +221,7 @@ export const contenidoServicios: Record<string, Contenido> = {
       "Todas las personas, como prevención, una o dos veces al año.",
       "Encías que sangran o están inflamadas.",
       "Manchas por café, té, vino o tabaco.",
-      "Pacientes con ortodoncia o prótesis.",
+      "Pacientes con ortodoncia o contención.",
     ],
     proceso: [
       { titulo: "Revisión", texto: "Comprobamos el estado de dientes y encías." },
@@ -273,38 +273,6 @@ export const contenidoServicios: Record<string, Contenido> = {
       { p: "¿Duele?", r: "No. Usamos anestesia local y el tratamiento es cómodo." },
       { p: "¿Puedo comer después?", r: "Sí, en cuanto se pase el efecto de la anestesia, para evitar morderte sin darte cuenta." },
       { p: "¿Cuánto dura un arreglo?", r: "Muchos años si mantenés una buena higiene y venís a tus controles." },
-    ],
-  },
-
-  endodoncia: {
-    intro:
-      "La endodoncia permite salvar un diente cuando el nervio está inflamado o infectado. Elimina el dolor y conserva tu diente natural en lugar de tener que extraerlo.",
-    consiste: [
-      "Accedemos al interior del diente, retiramos el tejido nervioso dañado, limpiamos y desinfectamos los conductos de la raíz y los sellamos con un material biocompatible.",
-      "Después reconstruimos el diente. En muchos casos se recomienda una corona para protegerlo, ya que un diente endodonciado es más frágil.",
-    ],
-    indicado: [
-      "Dolor intenso o que aparece espontáneamente, sobre todo de noche.",
-      "Sensibilidad prolongada al frío o al calor.",
-      "Caries muy profundas que llegan al nervio.",
-      "Infecciones o flemones.",
-    ],
-    proceso: [
-      { titulo: "Diagnóstico", texto: "Pruebas y radiografía para confirmar el estado del nervio." },
-      { titulo: "Anestesia", texto: "Trabajamos con el diente completamente dormido." },
-      { titulo: "Tratamiento", texto: "Limpieza, desinfección y sellado de los conductos." },
-      { titulo: "Reconstrucción", texto: "Restauramos el diente para devolverle su función." },
-    ],
-    ventajas: [
-      "Elimina el dolor y la infección.",
-      "Conserva el diente natural.",
-      "Evita la extracción del diente.",
-    ],
-    duracion: "Una o dos sesiones, según el diente.",
-    faqs: [
-      { p: "¿La endodoncia duele?", r: "Con anestesia local el tratamiento es muy llevadero. Después puede haber una ligera molestia unos días, que se controla con analgésicos." },
-      { p: "¿El diente queda muerto?", r: "Queda sin nervio, pero sigue sano y funcional gracias a los tejidos que lo rodean." },
-      { p: "¿Necesito una corona después?", r: "En muelas suele recomendarse para evitar fracturas. Te lo indicaremos en cada caso." },
     ],
   },
 
@@ -407,72 +375,6 @@ export const contenidoServicios: Record<string, Contenido> = {
     ],
   },
 
-  protesis: {
-    intro:
-      "Las coronas, los puentes y las prótesis devuelven la función y la estética a la boca cuando los dientes están muy dañados o se han perdido.",
-    consiste: [
-      "Una corona cubre por completo un diente debilitado para protegerlo. Un puente reemplaza uno o varios dientes ausentes apoyándose en los dientes vecinos.",
-      "Las prótesis removibles, parciales o completas, son una alternativa cuando faltan varios dientes. Todas se fabrican a medida con materiales estéticos como el zirconio o la cerámica.",
-    ],
-    indicado: [
-      "Dientes muy destruidos o tras una endodoncia.",
-      "Pérdida de uno o varios dientes.",
-      "Prótesis antiguas desajustadas o poco estéticas.",
-      "Dificultad para masticar.",
-    ],
-    proceso: [
-      { titulo: "Estudio", texto: "Valoramos el caso y elegimos la opción más adecuada." },
-      { titulo: "Preparación", texto: "Preparamos los dientes de soporte." },
-      { titulo: "Registro", texto: "Escaneado o impresiones para el laboratorio." },
-      { titulo: "Colocación", texto: "Prueba, ajuste y colocación definitiva." },
-    ],
-    ventajas: [
-      "Recuperas la capacidad de masticar.",
-      "Estética natural.",
-      "Protege los dientes debilitados.",
-      "Soluciones fijas o removibles según el caso.",
-    ],
-    duracion: "Habitualmente entre 2 y 4 semanas.",
-    faqs: [
-      { p: "¿Qué material es mejor?", r: "Depende de la zona y del caso. El zirconio y la cerámica ofrecen gran resistencia y estética." },
-      { p: "¿Las prótesis removibles se mueven?", r: "Bien ajustadas, deben ser estables. Si una prótesis se mueve, conviene revisarla y reajustarla." },
-      { p: "¿Cómo se limpian?", r: "Te enseñaremos a limpiarlas correctamente para mantenerlas en buen estado." },
-    ],
-  },
-
-  odontopediatria: {
-    intro:
-      "Cuidamos la boca de los más pequeños desde sus primeros dientes, en un ambiente tranquilo y cercano para que vengan al dentista sin miedo.",
-    consiste: [
-      "Revisamos su desarrollo dental, aplicamos medidas preventivas como el flúor y los selladores, y tratamos las caries de los dientes de leche cuando es necesario.",
-      "También enseñamos a los niños, y a sus familias, a cepillarse bien y a cuidar su alimentación para tener dientes sanos.",
-    ],
-    indicado: [
-      "Primera consulta con el odontopediatra, hacia el primer año de vida.",
-      "Controles periódicos durante la infancia.",
-      "Caries en dientes de leche.",
-      "Golpes o traumatismos en los dientes.",
-    ],
-    proceso: [
-      { titulo: "Adaptación", texto: "Primeras visitas para que se sientan seguros." },
-      { titulo: "Revisión", texto: "Exploración adaptada a su edad." },
-      { titulo: "Prevención", texto: "Flúor, selladores y consejos de higiene." },
-      { titulo: "Tratamiento", texto: "Si es necesario, siempre con calma y paciencia." },
-    ],
-    ventajas: [
-      "Previene caries desde pequeños.",
-      "Crea buenos hábitos para toda la vida.",
-      "Experiencia positiva con el dentista.",
-      "Detecta pronto problemas de crecimiento.",
-    ],
-    duracion: "Visitas cortas, adaptadas al niño.",
-    faqs: [
-      { p: "¿Cuándo debe ir mi hijo al dentista por primera vez?", r: "Se recomienda hacia el primer año de vida o al salir los primeros dientes." },
-      { p: "¿Hay que tratar las caries de los dientes de leche?", r: "Sí. Pueden causar dolor e infecciones y afectar a los dientes definitivos." },
-      { p: "¿Qué son los selladores?", r: "Una capa protectora que se aplica en las muelas para prevenir las caries en sus surcos." },
-    ],
-  },
-
   urgencias: {
     intro:
       "Un dolor intenso, un golpe o un diente roto no pueden esperar. Te atendemos lo antes posible para aliviar el dolor y resolver el problema.",
@@ -484,7 +386,7 @@ export const contenidoServicios: Record<string, Contenido> = {
       "Dolor de muelas intenso.",
       "Flemón o hinchazón de la cara.",
       "Dientes rotos o caídos por un golpe.",
-      "Rotura de un aparato de ortodoncia o una prótesis.",
+      "Rotura de un aparato de ortodoncia o de una contención.",
     ],
     proceso: [
       { titulo: "Contacto", texto: "Llamanos o escribinos por WhatsApp." },
