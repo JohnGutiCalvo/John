@@ -44,12 +44,24 @@ export function usaNetlifyBlobs(): boolean {
 function almacenBlobs(nombre: string): Almacen {
   // Consistencia fuerte: al pausar o borrar un anuncio, el cambio se ve al instante.
   const store = getStore({ name: nombre, consistency: "strong" });
+
+  /**
+   * En el runtime de Next.js en Netlify, pedir una clave que no existe se
+   * queda colgado hasta que la función agota su tiempo (en vez de devolver
+   * null). Por eso antes de leer comprobamos con `list`, que sí responde.
+   */
+  async function existe(clave: string): Promise<boolean> {
+    const { blobs } = await store.list({ prefix: clave });
+    return blobs.some((b) => b.key === clave);
+  }
+
   return {
     async listar(prefijo) {
       const { blobs } = await store.list({ prefix: prefijo });
       return blobs.map((b) => b.key);
     },
     async leerJSON<T>(clave: string) {
+      if (!(await existe(clave))) return null;
       const entrada = await store.getWithMetadata(clave, { type: "json" });
       if (entrada === null) return null;
       return { datos: entrada.data as T, etag: entrada.etag ?? "" };
@@ -64,6 +76,7 @@ function almacenBlobs(nombre: string): Almacen {
       return modified;
     },
     async leerBinario(clave) {
+      if (!(await existe(clave))) return null;
       return store.get(clave, { type: "arrayBuffer" });
     },
     async escribirBinario(clave, valor) {
