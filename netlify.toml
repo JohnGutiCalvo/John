@@ -4,3 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Adaptador de Netlify para Next.js: convierte las páginas dinámicas y las
+# rutas /api en funciones. Se declara explícitamente porque los despliegues
+# subidos como archivo (sin Git) no siempre lo detectan solos.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
