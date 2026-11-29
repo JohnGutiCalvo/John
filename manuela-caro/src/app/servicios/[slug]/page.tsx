@@ -6,6 +6,8 @@ import { Boton, Contenedor, Etiqueta, HuecoFoto } from "@/components/ui";
 import { contenidoServicios } from "@/lib/contenidoServicios";
 import { servicioPorSlug, servicios } from "@/lib/servicios";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return servicios.map((s) => ({ slug: s.slug }));
 }

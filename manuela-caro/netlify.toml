@@ -1,0 +1,4 @@
+# Netlify: construir la web y publicar el HTML exportado.
+[build]
+  command = "npm run build"
+  publish = "out"
