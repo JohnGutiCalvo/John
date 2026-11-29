@@ -1,5 +1,3 @@
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import { randomUUID } from "node:crypto";
 import type {
   Anuncio,
@@ -10,39 +8,77 @@ import type {
 import { getPlan } from "./planes";
 import { slugify } from "./format";
 import { anunciosDeEjemplo } from "./semilla";
+import { abrirAlmacen, type Entrada } from "./almacen";
 
-const RUTA_DATOS = path.join(process.cwd(), "data", "anuncios.json");
+/**
+ * Cada anuncio se guarda como un registro propio (`anuncios/<id>`), más un
+ * índice `slugs/<slug>` → id. Así publicar, pausar o contar una visita solo
+ * reescribe ese anuncio y nunca puede borrar el de otra persona.
+ */
+const almacen = () => abrirAlmacen("dolarshop");
+const claveAnuncio = (id: string) => `anuncios/${id}`;
+const claveSlug = (slug: string) => `slugs/${slug}`;
+const MARCA_SEMILLA = "meta/sembrado";
 
-let escrituraPendiente: Promise<void> = Promise.resolve();
+let semillaLista: Promise<void> | null = null;
 
-async function leerTodos(): Promise<Anuncio[]> {
-  try {
-    const crudo = await fs.readFile(RUTA_DATOS, "utf8");
-    return JSON.parse(crudo) as Anuncio[];
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-    const semilla = anunciosDeEjemplo();
-    await guardarTodos(semilla);
-    return semilla;
-  }
+/** Carga los anuncios de ejemplo una sola vez, aunque varias instancias arranquen a la vez. */
+function asegurarSemilla(): Promise<void> {
+  semillaLista ??= (async () => {
+    const db = almacen();
+    if (await db.leerJSON(MARCA_SEMILLA)) return;
+    await Promise.all(
+      anunciosDeEjemplo().map(async (anuncio) => {
+        await db.escribirJSON(claveAnuncio(anuncio.id), anuncio, { soloSiNuevo: true });
+        await db.escribirJSON(claveSlug(anuncio.slug), { id: anuncio.id }, { soloSiNuevo: true });
+      }),
+    );
+    await db.escribirJSON(MARCA_SEMILLA, { en: new Date().toISOString() }, { soloSiNuevo: true });
+  })().catch((error) => {
+    semillaLista = null;
+    throw error;
+  });
+  return semillaLista;
 }
 
-async function guardarTodos(anuncios: Anuncio[]): Promise<void> {
-  await fs.mkdir(path.dirname(RUTA_DATOS), { recursive: true });
-  await fs.writeFile(RUTA_DATOS, JSON.stringify(anuncios, null, 2), "utf8");
+async function leerTodos(): Promise<Anuncio[]> {
+  await asegurarSemilla();
+  const db = almacen();
+  const claves = await db.listar("anuncios/");
+  const entradas = await Promise.all(claves.map((clave) => db.leerJSON<Anuncio>(clave)));
+  return entradas.filter((e): e is Entrada<Anuncio> => e !== null).map((e) => e.datos);
+}
+
+/** Busca por id o por slug y devuelve el anuncio con su etag. */
+async function leerUno(idOSlug: string): Promise<Entrada<Anuncio> | null> {
+  await asegurarSemilla();
+  const db = almacen();
+  const directo = await db.leerJSON<Anuncio>(claveAnuncio(idOSlug));
+  if (directo) return directo;
+  const indice = await db.leerJSON<{ id: string }>(claveSlug(idOSlug));
+  return indice ? db.leerJSON<Anuncio>(claveAnuncio(indice.datos.id)) : null;
 }
 
 /**
- * Serializa las escrituras: dos publicaciones simultáneas no deben pisarse
- * al reescribir el archivo completo.
+ * Lee, modifica y guarda un anuncio solo si nadie lo cambió entretanto;
+ * si hubo un choque, vuelve a intentarlo con la versión nueva.
  */
-function enCola<T>(tarea: () => Promise<T>): Promise<T> {
-  const resultado = escrituraPendiente.then(tarea, tarea);
-  escrituraPendiente = resultado.then(
-    () => undefined,
-    () => undefined,
-  );
-  return resultado;
+async function modificar(
+  id: string,
+  cambio: (anuncio: Anuncio) => boolean,
+  intentos = 3,
+): Promise<Anuncio | null> {
+  for (let i = 0; i < intentos; i++) {
+    const entrada = await leerUno(id);
+    if (!entrada) return null;
+    const anuncio = entrada.datos;
+    if (!cambio(anuncio)) return null;
+    const guardado = await almacen().escribirJSON(claveAnuncio(anuncio.id), anuncio, {
+      soloSiCoincide: entrada.etag,
+    });
+    if (guardado) return anuncio;
+  }
+  throw new Error("No se pudo guardar el anuncio: demasiados cambios simultáneos.");
 }
 
 export function sinToken(anuncio: Anuncio): AnuncioPublico {
@@ -129,19 +165,20 @@ export async function buscarAnuncios(filtros: FiltrosBusqueda = {}): Promise<Res
 }
 
 export async function obtenerAnuncio(id: string): Promise<AnuncioPublico | null> {
-  const todos = await leerTodos();
-  const encontrado = todos.find((a) => a.id === id || a.slug === id);
-  return encontrado ? sinToken(encontrado) : null;
+  const entrada = await leerUno(id);
+  return entrada ? sinToken(entrada.datos) : null;
 }
 
 export async function registrarVista(id: string): Promise<void> {
-  await enCola(async () => {
-    const todos = await leerTodos();
-    const anuncio = todos.find((a) => a.id === id || a.slug === id);
-    if (!anuncio) return;
-    anuncio.vistas += 1;
-    await guardarTodos(todos);
-  });
+  // Un solo intento: si choca con otra escritura, perder una visita no importa.
+  await modificar(
+    id,
+    (anuncio) => {
+      anuncio.vistas += 1;
+      return true;
+    },
+    1,
+  ).catch(() => undefined);
 }
 
 export async function anunciosDestacados(limite = 8): Promise<AnuncioPublico[]> {
@@ -170,44 +207,42 @@ export async function conteoPorCategoria(): Promise<Record<string, number>> {
 }
 
 export async function crearAnuncio(datos: NuevoAnuncio): Promise<Anuncio> {
-  return enCola(async () => {
-    const todos = await leerTodos();
-    const plan = getPlan(datos.plan);
-    const ahora = new Date();
-    const expira = new Date(ahora.getTime() + plan.dias * 24 * 60 * 60 * 1000);
-    const id = randomUUID();
+  const plan = getPlan(datos.plan);
+  const ahora = new Date();
+  const expira = new Date(ahora.getTime() + plan.dias * 24 * 60 * 60 * 1000);
+  const id = randomUUID();
 
-    const anuncio: Anuncio = {
-      id,
-      slug: `${slugify(datos.titulo)}-${id.slice(0, 6)}`,
-      titulo: datos.titulo.trim(),
-      descripcion: datos.descripcion.trim(),
-      precioUsd: Number(datos.precioUsd),
-      aceptaOfertas: Boolean(datos.aceptaOfertas),
-      condicion: datos.condicion,
-      categoria: datos.categoria,
-      subcategoria: datos.subcategoria,
-      fotos: datos.fotos,
-      contacto: {
-        nombre: datos.contacto.nombre.trim(),
-        whatsapp: datos.contacto.whatsapp.trim(),
-        email: datos.contacto.email?.trim() || undefined,
-        estado: datos.contacto.estado,
-        ciudad: datos.contacto.ciudad.trim(),
-      },
-      plan: plan.id,
-      estado: "activo",
-      destacado: plan.destacado,
-      vistas: 0,
-      creadoEn: ahora.toISOString(),
-      expiraEn: expira.toISOString(),
-      ownerToken: randomUUID(),
-    };
+  const anuncio: Anuncio = {
+    id,
+    slug: `${slugify(datos.titulo)}-${id.slice(0, 6)}`,
+    titulo: datos.titulo.trim(),
+    descripcion: datos.descripcion.trim(),
+    precioUsd: Number(datos.precioUsd),
+    aceptaOfertas: Boolean(datos.aceptaOfertas),
+    condicion: datos.condicion,
+    categoria: datos.categoria,
+    subcategoria: datos.subcategoria,
+    fotos: datos.fotos,
+    contacto: {
+      nombre: datos.contacto.nombre.trim(),
+      whatsapp: datos.contacto.whatsapp.trim(),
+      email: datos.contacto.email?.trim() || undefined,
+      estado: datos.contacto.estado,
+      ciudad: datos.contacto.ciudad.trim(),
+    },
+    plan: plan.id,
+    estado: "activo",
+    destacado: plan.destacado,
+    vistas: 0,
+    creadoEn: ahora.toISOString(),
+    expiraEn: expira.toISOString(),
+    ownerToken: randomUUID(),
+  };
 
-    todos.unshift(anuncio);
-    await guardarTodos(todos);
-    return anuncio;
-  });
+  const db = almacen();
+  await db.escribirJSON(claveAnuncio(anuncio.id), anuncio, { soloSiNuevo: true });
+  await db.escribirJSON(claveSlug(anuncio.slug), { id: anuncio.id });
+  return anuncio;
 }
 
 export async function actualizarEstado(
@@ -215,23 +250,19 @@ export async function actualizarEstado(
   ownerToken: string,
   estado: Anuncio["estado"],
 ): Promise<AnuncioPublico | null> {
-  return enCola(async () => {
-    const todos = await leerTodos();
-    const anuncio = todos.find((a) => a.id === id);
-    if (!anuncio || anuncio.ownerToken !== ownerToken) return null;
-    anuncio.estado = estado;
-    await guardarTodos(todos);
-    return sinToken(anuncio);
+  const anuncio = await modificar(id, (a) => {
+    if (a.ownerToken !== ownerToken) return false;
+    a.estado = estado;
+    return true;
   });
+  return anuncio ? sinToken(anuncio) : null;
 }
 
 export async function eliminarAnuncio(id: string, ownerToken: string): Promise<boolean> {
-  return enCola(async () => {
-    const todos = await leerTodos();
-    const indice = todos.findIndex((a) => a.id === id);
-    if (indice === -1 || todos[indice].ownerToken !== ownerToken) return false;
-    todos.splice(indice, 1);
-    await guardarTodos(todos);
-    return true;
-  });
+  const entrada = await leerUno(id);
+  if (!entrada || entrada.datos.ownerToken !== ownerToken) return false;
+  const db = almacen();
+  await db.borrar(claveAnuncio(entrada.datos.id));
+  await db.borrar(claveSlug(entrada.datos.slug));
+  return true;
 }

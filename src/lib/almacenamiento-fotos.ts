@@ -1,12 +1,14 @@
 import path from "node:path";
 
+import { abrirAlmacen } from "./almacen";
+
 /**
  * Las fotos NO se guardan en `public/`: en producción Next resuelve esa carpeta
  * con un manifiesto creado durante el build, así que un archivo escrito después
- * de arrancar nunca se serviría. Se guardan aparte y se sirven desde
- * `/api/fotos/[nombre]`.
+ * de arrancar nunca se serviría. Se guardan en el almacén (Netlify Blobs en
+ * producción, `data/` en local) y se sirven desde `/api/fotos/[nombre]`.
  */
-export const DIRECTORIO_FOTOS = path.join(process.cwd(), "data", "uploads");
+export const almacenFotos = () => abrirAlmacen("dolarshop-fotos");
 
 export const TIPOS_PERMITIDOS: Record<string, string> = {
   "image/jpeg": ".jpg",

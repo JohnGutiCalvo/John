@@ -1,9 +1,7 @@
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import {
-  DIRECTORIO_FOTOS,
+  almacenFotos,
   TIPOS_PERMITIDOS,
   urlPublicaDeFoto,
 } from "@/lib/almacenamiento-fotos";
@@ -13,11 +11,7 @@ export const dynamic = "force-dynamic";
 const TAMANO_MAXIMO = 5 * 1024 * 1024; // 5 MB por foto
 const MAXIMO_POR_PETICION = 12;
 
-/**
- * Recibe las fotos del anuncio, las guarda en disco y devuelve las URL desde
- * las que se sirven. Para un despliegue serverless habría que cambiar el
- * destino por un bucket externo.
- */
+/** Recibe las fotos del anuncio, las guarda en el almacén y devuelve sus URL. */
 export async function POST(peticion: Request) {
   const datos = await peticion.formData().catch(() => null);
   if (!datos) {
@@ -35,8 +29,6 @@ export async function POST(peticion: Request) {
     );
   }
 
-  await fs.mkdir(DIRECTORIO_FOTOS, { recursive: true });
-
   const rutas: string[] = [];
   for (const archivo of archivos) {
     const extension = TIPOS_PERMITIDOS[archivo.type];
@@ -51,7 +43,7 @@ export async function POST(peticion: Request) {
     }
 
     const nombre = `${randomUUID()}${extension}`;
-    await fs.writeFile(path.join(DIRECTORIO_FOTOS, nombre), Buffer.from(await archivo.arrayBuffer()));
+    await almacenFotos().escribirBinario(nombre, await archivo.arrayBuffer());
     rutas.push(urlPublicaDeFoto(nombre));
   }
 
