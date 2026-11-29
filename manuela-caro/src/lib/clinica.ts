@@ -5,8 +5,8 @@ export const clinica = {
   titulo: "Especialista en Ortodoncia y Ortopedia de los Maxilares",
   doctora: "Dra. Manuela A. Caro",
   dominio: "dramanuelacaro.com.ar", // PENDIENTE de registrar
-  telefono: "+54 9 11 0000-0000", // PENDIENTE
-  whatsapp: "5491100000000", // PENDIENTE (solo dígitos: 54 9 + código de área + número)
+  telefono: "+54 9 11 3872-7806",
+  whatsapp: "5491138727806",
   email: "turnos@dramanuelacaro.com.ar", // PENDIENTE
   direccion: "[Dirección del consultorio] · CABA", // PENDIENTE (dirección exacta)
   matricula: "M.N. 40.200",
