@@ -276,39 +276,6 @@ export const contenidoServicios: Record<string, Contenido> = {
     ],
   },
 
-  periodoncia: {
-    intro:
-      "La periodoncia trata las enfermedades de las encías y del hueso que sujeta los dientes. Si las encías sangran, hay que actuar: es la primera señal de alarma.",
-    consiste: [
-      "En la gingivitis, la encía está inflamada por la placa bacteriana; con una buena limpieza y los cuidados adecuados es reversible.",
-      "Si no se trata puede evolucionar a periodontitis, que destruye el hueso y puede provocar la movilidad y pérdida de los dientes. Su tratamiento principal es el raspado y alisado radicular, una limpieza profunda bajo la encía, seguido de un mantenimiento periódico.",
-    ],
-    indicado: [
-      "Encías que sangran al cepillarse.",
-      "Encías inflamadas, enrojecidas o retraídas.",
-      "Mal aliento persistente.",
-      "Dientes que se mueven o se separan.",
-    ],
-    proceso: [
-      { titulo: "Estudio periodontal", texto: "Medimos la encía alrededor de cada diente y hacemos radiografías." },
-      { titulo: "Tratamiento básico", texto: "Raspado y alisado radicular con anestesia local." },
-      { titulo: "Reevaluación", texto: "Comprobamos la respuesta de las encías." },
-      { titulo: "Mantenimiento", texto: "Limpiezas periódicas para que no vuelva a avanzar." },
-    ],
-    ventajas: [
-      "Detiene la enfermedad y evita la pérdida de dientes.",
-      "Encías sanas que no sangran.",
-      "Mejora el aliento.",
-      "Beneficia también a tu salud general.",
-    ],
-    duracion: "Habitualmente entre 2 y 4 sesiones, más mantenimientos periódicos.",
-    faqs: [
-      { p: "¿Es normal que sangren las encías?", r: "No. El sangrado es un signo de inflamación y conviene revisarlo." },
-      { p: "¿La periodontitis se cura?", r: "Se puede detener y controlar con tratamiento y mantenimiento regular." },
-      { p: "¿Tiene relación con otras enfermedades?", r: "Sí, se ha relacionado con la diabetes y la salud cardiovascular, entre otras." },
-    ],
-  },
-
   blanqueamiento: {
     intro:
       "El blanqueamiento dental aclara el color de tus dientes de forma segura y controlada por la doctora. Un resultado luminoso y natural, sin dañar el esmalte.",
@@ -375,36 +342,4 @@ export const contenidoServicios: Record<string, Contenido> = {
     ],
   },
 
-  urgencias: {
-    intro:
-      "Un dolor intenso, un golpe o un diente roto no pueden esperar. Te atendemos lo antes posible para aliviar el dolor y resolver el problema.",
-    consiste: [
-      "En una urgencia lo primero es controlar el dolor y la infección. Después valoramos la causa y te proponemos el tratamiento definitivo.",
-      "Si se trata de un diente fracturado o caído por un golpe, actuar rápido es clave: en algunos casos puede volver a colocarse.",
-    ],
-    indicado: [
-      "Dolor de muelas intenso.",
-      "Flemón o hinchazón de la cara.",
-      "Dientes rotos o caídos por un golpe.",
-      "Rotura de un aparato de ortodoncia o de una contención.",
-    ],
-    proceso: [
-      { titulo: "Contacto", texto: "Llamanos o escribinos por WhatsApp." },
-      { titulo: "Atención", texto: "Te damos turno lo antes posible." },
-      { titulo: "Alivio", texto: "Tratamos el dolor y la causa inmediata." },
-      { titulo: "Plan", texto: "Te explicamos el tratamiento definitivo." },
-    ],
-    ventajas: [
-      "Atención rápida.",
-      "Alivio del dolor desde la primera consulta.",
-      "Mayor probabilidad de salvar el diente.",
-      "Seguimiento hasta resolver el problema.",
-    ],
-    duracion: "Atención en el menor tiempo posible.",
-    faqs: [
-      { p: "¿Qué hago si se me cae un diente por un golpe?", r: "Agarralo por la corona, sin tocar la raíz, guardalo en leche o en saliva y vení inmediatamente." },
-      { p: "¿Puedo tomar algo para el dolor?", r: "Podés tomar el analgésico que uses habitualmente. Evitá aplicar calor en la zona." },
-      { p: "¿Atienden urgencias fuera de horario?", r: "Consultanos por WhatsApp y te indicamos cómo te podemos atender." },
-    ],
-  },
 };

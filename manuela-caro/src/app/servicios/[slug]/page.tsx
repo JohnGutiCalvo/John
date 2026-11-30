@@ -3,9 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { IconoServicio } from "@/components/IconoServicio";
 import { Boton, Contenedor, Etiqueta } from "@/components/ui";
+import { IconoInstagram } from "@/components/IconoInstagram";
 import { EmblemaMC } from "@/components/Logo";
 import { AvisoCasos, TarjetaCaso } from "@/components/TarjetaCaso";
 import { casosDeServicio } from "@/lib/casos";
+import { clinica } from "@/lib/clinica";
 import { contenidoServicios } from "@/lib/contenidoServicios";
 import { servicioPorSlug, servicios } from "@/lib/servicios";
 import { enlaceWhatsApp, mensajeServicio } from "@/lib/whatsapp";
@@ -182,6 +184,24 @@ export default async function Servicio({ params }: { params: Promise<{ slug: str
               Reservar turno
             </Link>
           </div>
+          {clinica.instagram && (
+            <a
+              href={`https://www.instagram.com/${clinica.instagram}/`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-4 border border-borde bg-superficie p-6 transition-colors hover:border-primario"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primario-suave text-primario">
+                <IconoInstagram className="h-5 w-5" />
+              </span>
+              <span>
+                <span className="block text-[0.62rem] uppercase tracking-[0.25em] text-acento">Casos de éxito</span>
+                <span className="mt-1 block font-serif text-lg leading-snug text-texto">
+                  Mirá antes y después en @{clinica.instagram}
+                </span>
+              </span>
+            </a>
+          )}
           {relacionados.length > 0 && (
             <div className="rounded-sm border border-borde bg-superficie p-6">
               <p className="text-xs font-medium uppercase tracking-widest text-texto-suave">

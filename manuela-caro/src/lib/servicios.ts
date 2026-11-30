@@ -85,15 +85,6 @@ export const servicios: Servicio[] = [
       "Contención fija o removible para mantener en el tiempo el resultado de tu tratamiento.",
     icono: "ferula",
   },
-  {
-    slug: "bruxismo",
-    nombre: "Tratamiento del bruxismo · Placa miorrelajante",
-    categoria: "Odontología general",
-    resumen:
-      "Placa a medida para proteger tus dientes y relajar la musculatura si apretás o rechinás los dientes.",
-    icono: "noche",
-    destacado: true,
-  },
 
   // Odontología general
   {
@@ -122,12 +113,13 @@ export const servicios: Servicio[] = [
     icono: "empaste",
   },
   {
-    slug: "periodoncia",
-    nombre: "Periodoncia",
+    slug: "bruxismo",
+    nombre: "Tratamiento del bruxismo · Placa miorrelajante",
     categoria: "Odontología general",
     resumen:
-      "Tratamiento de encías inflamadas o que sangran (gingivitis y periodontitis).",
-    icono: "encia",
+      "Placa a medida para proteger tus dientes y relajar la musculatura si apretás o rechinás los dientes.",
+    icono: "noche",
+    destacado: true,
   },
 
   // Estética
@@ -150,14 +142,6 @@ export const servicios: Servicio[] = [
   },
 
 
-  {
-    slug: "urgencias",
-    nombre: "Urgencias dentales",
-    categoria: "Odontología general",
-    resumen:
-      "Dolor, golpes o roturas: te atendemos lo antes posible para aliviarte.",
-    icono: "urgencia",
-  },
 ];
 
 export function servicioPorSlug(slug: string) {
