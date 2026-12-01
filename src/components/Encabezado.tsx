@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Suspense, useState } from "react";
 import { CATEGORIAS } from "@/lib/categorias";
-import { TASA_BS } from "@/lib/format";
+import { TASA_ARS } from "@/lib/format";
 import { BuscadorGlobal } from "./BuscadorGlobal";
 import { Logo } from "./Logo";
 
@@ -24,15 +24,21 @@ export function Encabezado() {
         </div>
 
         <span
-          title="Tasa de referencia usada para mostrar los precios en bolívares"
-          className="ml-auto hidden whitespace-nowrap rounded-lg bg-marca-50 px-3 py-1.5 text-xs font-semibold text-marca-700 2xl:inline-block dark:bg-marca-900/40 dark:text-marca-300"
+          title="Tasa de referencia para mostrar el equivalente en pesos (demostración)"
+          className="ml-auto hidden whitespace-nowrap rounded-full bg-marca-50 px-3 py-1.5 text-xs font-semibold text-marca-700 2xl:inline-block dark:bg-marca-900/40 dark:text-marca-300"
         >
-          1 USD = {TASA_BS.toFixed(2)} Bs
+          US$ 1 = $ {TASA_ARS.toLocaleString("es-AR")}
         </span>
 
         <nav className="hidden items-center gap-1 lg:flex">
           <Link href="/anuncios" className="boton-fantasma">
             Explorar
+          </Link>
+          <Link href="/planes" className="boton-fantasma">
+            Precios
+          </Link>
+          <Link href="/tiendas" className="boton-fantasma">
+            Para tiendas
           </Link>
           <Link href="/mis-anuncios" className="boton-fantasma">
             Mis anuncios
@@ -98,7 +104,15 @@ export function Encabezado() {
               </Link>
             ))}
           </div>
-          <div className="mt-4 flex gap-2">
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            <Link href="/planes" onClick={() => setMenuAbierto(false)} className="boton-secundario">
+              Precios
+            </Link>
+            <Link href="/tiendas" onClick={() => setMenuAbierto(false)} className="boton-secundario">
+              Para tiendas
+            </Link>
+          </div>
+          <div className="mt-2 flex gap-2">
             <Link href="/mis-anuncios" onClick={() => setMenuAbierto(false)} className="boton-secundario flex-1">
               Mis anuncios
             </Link>

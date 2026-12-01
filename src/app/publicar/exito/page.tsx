@@ -24,8 +24,8 @@ export default async function Exito({ searchParams }: { searchParams: Params }) 
         ¡Tu anuncio ya está publicado!
       </h1>
       <p className="mx-auto mt-3 max-w-md text-texto-suave">
-        Desde ahora aparece en las búsquedas. Los interesados te escribirán directo por
-        WhatsApp.
+        Ya aparece en las búsquedas. Cuando alguien lo compre, la plata queda protegida
+        hasta que lo reciba y después la cobrás en dólares.
       </p>
 
       {anuncio && (
@@ -63,9 +63,9 @@ export default async function Exito({ searchParams }: { searchParams: Params }) 
       <div className="tarjeta mt-12 p-6 text-left">
         <h2 className="font-semibold text-texto">Para vender más rápido</h2>
         <ul className="mt-3 space-y-2 text-sm text-texto-suave">
-          <li>· Responde los mensajes el mismo día: la mayoría compra a quien contesta primero.</li>
-          <li>· Si en una semana no recibes mensajes, revisa el precio antes que la descripción.</li>
-          <li>· Marca el anuncio como vendido cuando cierres el trato, así evitas llamadas.</li>
+          <li>· Respondé las consultas el mismo día: la mayoría compra a quien contesta primero.</li>
+          <li>· Si en una semana no tenés consultas, revisá el precio antes que la descripción.</li>
+          <li>· Despachá siempre con seguimiento: sin seguimiento la venta no queda protegida.</li>
         </ul>
       </div>
     </div>

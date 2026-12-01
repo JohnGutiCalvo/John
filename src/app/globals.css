@@ -1,38 +1,46 @@
 @import "tailwindcss";
 
 @theme {
-  --color-marca-50: #ecfdf5;
-  --color-marca-100: #d1fae5;
-  --color-marca-200: #a7f3d0;
-  --color-marca-300: #6ee7b7;
-  --color-marca-400: #34d399;
-  --color-marca-500: #10b981;
-  --color-marca-600: #059669;
-  --color-marca-700: #047857;
-  --color-marca-800: #065f46;
-  --color-marca-900: #064e3b;
+  /* Verde dólar (sistema de marca DolarShop v5): brand = 600, brand-bright = 400. */
+  --color-marca-50: #e9f8f0;
+  --color-marca-100: #cdeedd;
+  --color-marca-200: #9fdcbf;
+  --color-marca-300: #62c897;
+  --color-marca-400: #19c37d;
+  --color-marca-500: #0a9d5e;
+  --color-marca-600: #00804a;
+  --color-marca-700: #006b3e;
+  --color-marca-800: #055533;
+  --color-marca-900: #08452b;
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  /* Amarillo moneda (accent) y rosa feria (pop). */
+  --color-moneda: #ffc21a;
+  --color-moneda-oscuro: #e0a800;
+  --color-feria: #d81f5a;
+
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Arial, sans-serif;
+  --font-display: "Plus Jakarta Sans", "DM Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  --fondo: #f8fafc;
+  /* surface, surface-raised, ink, ink-muted y line del sistema de marca. */
+  --fondo: #fff8ec;
   --superficie: #ffffff;
-  --superficie-2: #f1f5f9;
-  --texto: #0f172a;
-  --texto-suave: #64748b;
-  --borde: #e2e8f0;
+  --superficie-2: #fbf1de;
+  --texto: #13201a;
+  --texto-suave: #4f5c55;
+  --borde: #e8dfce;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --fondo: #0b1120;
-    --superficie: #111a2e;
-    --superficie-2: #16213a;
-    --texto: #e2e8f0;
-    --texto-suave: #94a3b8;
-    --borde: #1e2b45;
+    --fondo: #121a16;
+    --superficie: #1b2620;
+    --superficie-2: #223029;
+    --texto: #f4f1e8;
+    --texto-suave: #b5bdb7;
+    --borde: #2c3831;
   }
 }
 
@@ -50,6 +58,14 @@ body {
   color: var(--texto);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Títulos y precios en Plus Jakarta Sans, la letra del logo. */
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
 }
 
 @layer components {
@@ -85,7 +101,7 @@ body {
   .boton-primario,
   .boton-secundario,
   .boton-fantasma {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-5 py-2.5
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5
       text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
   }
 

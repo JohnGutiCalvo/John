@@ -148,7 +148,7 @@ export function Filtros() {
 
       <div className="p-4">
         <label className="etiqueta" htmlFor="f-estado">
-          Estado
+          Provincia
         </label>
         <select
           id="f-estado"

@@ -17,9 +17,9 @@ export function PasoPlan({
 
   return (
     <div>
-      <h2 className="text-xl font-bold text-texto">Elige cuánta gente ve tu anuncio</h2>
+      <h2 className="text-xl font-bold text-texto">Destacá tu anuncio (opcional)</h2>
       <p className="mt-1 text-sm text-texto-suave">
-        Publicar es gratis siempre. Los planes pagos solo suben tu posición.
+        Publicar y vender sigue igual. Destacar solo sube tu anuncio en las búsquedas y la portada.
       </p>
 
       <div role="radiogroup" aria-label="Plan de publicación" className="mt-6 space-y-3">
@@ -77,7 +77,7 @@ export function PasoPlan({
       </div>
 
       <section className="tarjeta mt-8 p-6">
-        <h3 className="font-bold text-texto">Revisa antes de publicar</h3>
+        <h3 className="font-bold text-texto">Revisá antes de publicar</h3>
         <dl className="mt-4 space-y-3 text-sm">
           <Fila termino="Título" valor={datos.titulo} />
           <Fila

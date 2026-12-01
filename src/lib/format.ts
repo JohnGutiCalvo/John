@@ -1,29 +1,30 @@
 /**
- * Tasa de referencia USD → Bs. En una app real vendría de un servicio externo;
- * aquí se mantiene como constante para que la UI sea determinista.
+ * Tasa de referencia USD → ARS. En producción vendrá del PSAV en el momento del
+ * pago; aquí es una constante de demostración (la misma que usa el plan de
+ * negocio) para que la interfaz sea determinista.
  */
-export const TASA_BS = 36.5;
+export const TASA_ARS = 1200;
 
 export function precioUsd(valor: number): string {
-  return new Intl.NumberFormat("es-VE", {
+  return new Intl.NumberFormat("es-AR", {
     style: "currency",
     currency: "USD",
-    // Sin `narrowSymbol`, es-VE imprime "USD 390" en vez de "$390".
-    currencyDisplay: "narrowSymbol",
+    // En Argentina "$" es el peso: el dólar se escribe "US$".
+    currencyDisplay: "symbol",
     minimumFractionDigits: valor % 1 === 0 ? 0 : 2,
     maximumFractionDigits: 2,
   }).format(valor);
 }
 
-export function precioBs(valorUsd: number): string {
-  return new Intl.NumberFormat("es-VE", {
+export function precioArs(valorUsd: number): string {
+  return new Intl.NumberFormat("es-AR", {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
-  }).format(valorUsd * TASA_BS);
+  }).format(Math.round(valorUsd * TASA_ARS));
 }
 
 export function fechaCorta(iso: string): string {
-  return new Intl.DateTimeFormat("es-VE", {
+  return new Intl.DateTimeFormat("es-AR", {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -74,12 +75,16 @@ export function slugify(texto: string): string {
     .slice(0, 60);
 }
 
-/** Normaliza un teléfono venezolano a formato internacional para enlaces de WhatsApp. */
+/**
+ * Normaliza un celular argentino al formato internacional de WhatsApp
+ * (54 9 + código de área + número, sin el 0 ni el 15).
+ */
 export function whatsappLink(numero: string, mensaje?: string): string {
   const digitos = numero.replace(/\D/g, "");
-  const internacional = digitos.startsWith("58")
-    ? digitos
-    : `58${digitos.replace(/^0+/, "")}`;
+  let internacional: string;
+  if (digitos.startsWith("549")) internacional = digitos;
+  else if (digitos.startsWith("54")) internacional = `549${digitos.slice(2)}`;
+  else internacional = `549${digitos.replace(/^0+/, "").replace(/^(\d{2,4})15/, "$1")}`;
   const query = mensaje ? `?text=${encodeURIComponent(mensaje)}` : "";
   return `https://wa.me/${internacional}${query}`;
 }

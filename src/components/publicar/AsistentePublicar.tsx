@@ -118,7 +118,7 @@ function Formulario() {
 
       if (respuesta.status === 422 && cuerpo.errores) {
         setErrores(cuerpo.errores);
-        setFalloEnvio("Revisa los datos marcados y vuelve a intentar.");
+        setFalloEnvio("Revisá los datos marcados y probá de nuevo.");
         return;
       }
       if (!respuesta.ok || !cuerpo.id || !cuerpo.slug || !cuerpo.ownerToken) {
@@ -204,7 +204,7 @@ function Formulario() {
       </div>
 
       <p className="mt-4 text-center text-xs text-texto-suave">
-        Guardamos tu avance en este navegador. Puedes cerrar y continuar más tarde.
+        Guardamos tu avance en este navegador. Podés cerrar y seguir más tarde.
       </p>
     </div>
   );

@@ -22,7 +22,7 @@ export const PLANES: Plan[] = [
     beneficios: [
       "15 días publicado",
       "Hasta 4 fotos",
-      "Contacto por WhatsApp",
+      "Consultas por WhatsApp",
       "Aparece en búsquedas y categorías",
     ],
   },
@@ -32,7 +32,7 @@ export const PLANES: Plan[] = [
     precioUsd: 3,
     dias: 30,
     destacado: true,
-    resumen: "Tu anuncio de primero en su categoría.",
+    resumen: "Tu anuncio primero en su categoría.",
     beneficios: [
       "30 días publicado",
       "Hasta 8 fotos",

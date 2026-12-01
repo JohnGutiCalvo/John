@@ -4,12 +4,16 @@ export type PlanId = "gratis" | "destacado" | "premium";
 
 export type EstadoAnuncio = "activo" | "pausado" | "vendido";
 
+export type TipoVendedor = "particular" | "tienda";
+
 export interface Contacto {
   nombre: string;
   whatsapp: string;
   email?: string;
   estado: string;
   ciudad: string;
+  /** Particular (P2P, el comprador paga el pago protegido) o tienda (paga comisión). */
+  tipo?: TipoVendedor;
 }
 
 export interface Anuncio {

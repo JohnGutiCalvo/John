@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Galeria } from "@/components/Galeria";
+import { CajaCompra } from "@/components/CajaCompra";
 import { PanelContacto } from "@/components/PanelContacto";
 import { RejillaAnuncios } from "@/components/TarjetaAnuncio";
 import { obtenerAnuncio, registrarVista, relacionados } from "@/lib/db";
@@ -10,9 +11,9 @@ import {
   etiquetaCondicion,
   fechaCorta,
   haceCuanto,
-  precioBs,
+  precioArs,
   precioUsd,
-  TASA_BS,
+  TASA_ARS,
 } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
@@ -119,11 +120,11 @@ export default async function DetalleAnuncio({ params }: { params: Params }) {
               {anuncio.titulo}
             </h1>
 
-            <p className="mt-4 text-3xl font-extrabold text-marca-600">
+            <p className="font-display mt-4 text-3xl font-extrabold text-marca-600 dark:text-marca-400">
               {precioUsd(anuncio.precioUsd)}
             </p>
             <p className="mt-1 text-sm text-texto-suave">
-              ≈ {precioBs(anuncio.precioUsd)} Bs · tasa {TASA_BS.toFixed(2)}
+              ≈ $ {precioArs(anuncio.precioUsd)} · referencia US$ 1 = $ {TASA_ARS.toLocaleString("es-AR")}
             </p>
             {anuncio.aceptaOfertas && (
               <span className="insignia mt-3 bg-marca-100 text-marca-800 dark:bg-marca-900/50 dark:text-marca-200">
@@ -131,9 +132,18 @@ export default async function DetalleAnuncio({ params }: { params: Params }) {
               </span>
             )}
 
+            <div className="mt-5">
+              <CajaCompra anuncio={anuncio} />
+            </div>
+
             <div className="mt-6 border-t border-borde pt-6">
-              <p className="text-xs uppercase tracking-wide text-texto-suave">Publicado por</p>
-              <p className="mt-1 font-semibold text-texto">{anuncio.contacto.nombre}</p>
+              <p className="text-xs uppercase tracking-wide text-texto-suave">Vende</p>
+              <p className="mt-1 flex flex-wrap items-center gap-2 font-semibold text-texto">
+                {anuncio.contacto.nombre}
+                <span className="insignia bg-superficie-2 text-texto-suave">
+                  {anuncio.contacto.tipo === "tienda" ? "Tienda" : "Particular"}
+                </span>
+              </p>
               <p className="text-sm text-texto-suave">
                 Publicado {haceCuanto(anuncio.creadoEn)} · {anuncio.contacto.ciudad}
               </p>
@@ -146,15 +156,16 @@ export default async function DetalleAnuncio({ params }: { params: Params }) {
 
           <div className="tarjeta mt-4 p-5">
             <h2 className="flex items-center gap-2 text-sm font-semibold text-texto">
-              <span aria-hidden>🛡️</span> Compra con cabeza
+              <span aria-hidden>🔒</span> Así te protegemos
             </h2>
             <ul className="mt-3 space-y-2 text-xs leading-relaxed text-texto-suave">
-              <li>Revisa el artículo en persona antes de pagar.</li>
-              <li>Reúnete en un lugar público y concurrido.</li>
-              <li>Desconfía de quien pida adelantos o datos bancarios.</li>
+              <li>Pagás en DolarShop y la plata queda guardada, no la recibe el vendedor.</li>
+              <li>El vendedor despacha con seguimiento; si es en mano, le das un código al recibir.</li>
+              <li>Si no llega o no es lo que se describió, te devolvemos la plata.</li>
+              <li>Nunca pagues por fuera ni transfieras a un CBU que te pasen por chat.</li>
             </ul>
-            <Link href="/seguridad" className="mt-3 inline-block text-xs font-semibold text-marca-700 hover:underline">
-              Más consejos de seguridad →
+            <Link href="/seguridad" className="mt-3 inline-block text-xs font-semibold text-marca-700 hover:underline dark:text-marca-300">
+              Cómo funciona el pago protegido →
             </Link>
           </div>
         </aside>

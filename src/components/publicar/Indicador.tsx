@@ -1,9 +1,9 @@
 export const PASOS = [
   { titulo: "Categoría", descripcion: "¿Qué vas a publicar?" },
   { titulo: "Detalles", descripcion: "Título, precio y descripción" },
-  { titulo: "Fotos", descripcion: "Muestra lo que vendes" },
-  { titulo: "Contacto", descripcion: "Cómo te ubican" },
-  { titulo: "Plan", descripcion: "Cuánta gente lo ve" },
+  { titulo: "Fotos", descripcion: "Mostrá lo que vendés" },
+  { titulo: "Vendedor", descripcion: "Quién vende y contacto" },
+  { titulo: "Destacar", descripcion: "Opcional" },
 ];
 
 export function Indicador({ paso }: { paso: number }) {

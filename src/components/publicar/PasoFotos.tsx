@@ -57,7 +57,7 @@ export function PasoFotos({
 
   return (
     <div>
-      <h2 className="text-xl font-bold text-texto">Agrega fotos reales</h2>
+      <h2 className="text-xl font-bold text-texto">Agregá fotos reales</h2>
       <p className="mt-1 text-sm text-texto-suave">
         Los anuncios con más de tres fotos reciben cerca del doble de mensajes. La primera
         es la portada.
@@ -82,7 +82,7 @@ export function PasoFotos({
           📷
         </span>
         <p className="mt-3 text-sm font-medium text-texto">
-          Arrastra tus fotos aquí o selecciónalas
+          Arrastrá tus fotos acá o elegilas
         </p>
         <p className="mt-1 text-xs text-texto-suave">
           JPG, PNG o WebP · hasta 5 MB cada una · te quedan {Math.max(restantes, 0)} de {limite}

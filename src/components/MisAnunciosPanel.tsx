@@ -95,10 +95,10 @@ export function MisAnunciosPanel() {
         <span aria-hidden className="text-5xl">
           📭
         </span>
-        <h2 className="text-lg font-semibold text-texto">Todavía no has publicado nada</h2>
+        <h2 className="text-lg font-semibold text-texto">Todavía no publicaste nada</h2>
         <p className="max-w-sm text-sm text-texto-suave">
-          Los anuncios que publiques desde este navegador aparecerán aquí para que puedas
-          pausarlos, marcarlos como vendidos o eliminarlos.
+          Los anuncios que publiques desde este navegador van a aparecer acá para que
+          puedas pausarlos, marcarlos como vendidos o eliminarlos.
         </p>
         <Link href="/publicar" className="boton-primario">
           Publicar mi primer anuncio

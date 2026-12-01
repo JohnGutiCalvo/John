@@ -3,7 +3,21 @@
 import { Campo } from "./Campo";
 import { ESTADOS } from "@/lib/ubicaciones";
 import type { Errores } from "@/lib/validacion";
-import type { Contacto } from "@/lib/types";
+import type { Contacto, TipoVendedor } from "@/lib/types";
+import { pct, TARIFAS } from "@/lib/tarifas";
+
+const TIPOS: { valor: TipoVendedor; titulo: string; texto: string }[] = [
+  {
+    valor: "particular",
+    titulo: "Soy particular",
+    texto: `Vendés gratis. El comprador paga el pago protegido (${pct(TARIFAS.pagoProtegido)} + US$ ${TARIFAS.pagoProtegidoFijoUsd.toLocaleString("es-AR")}).`,
+  },
+  {
+    valor: "tienda",
+    titulo: "Tengo una tienda",
+    texto: `Pagás una comisión del ${pct(TARIFAS.comisionTienda)} + IVA por venta. Los primeros ${TARIFAS.diasGratisTienda} días, 0 %.`,
+  },
+];
 
 export function PasoContacto({
   contacto,
@@ -17,11 +31,37 @@ export function PasoContacto({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-bold text-texto">¿Cómo te contactan?</h2>
+        <h2 className="text-xl font-bold text-texto">¿Quién vende y cómo te contactan?</h2>
         <p className="mt-1 text-sm text-texto-suave">
-          Tu número solo se muestra a quien abre el anuncio. No publicamos tu correo.
+          Tu número solo lo ve quien abre el anuncio. No publicamos tu correo.
         </p>
       </div>
+
+      <fieldset>
+        <legend className="etiqueta">¿Cómo vendés?</legend>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {TIPOS.map((t) => {
+            const activo = (contacto.tipo ?? "particular") === t.valor;
+            return (
+              <button
+                key={t.valor}
+                type="button"
+                role="radio"
+                aria-checked={activo}
+                onClick={() => alCambiar({ tipo: t.valor })}
+                className={`rounded-2xl border p-4 text-left transition ${
+                  activo
+                    ? "border-marca-500 bg-marca-50 ring-2 ring-marca-500/30 dark:bg-marca-900/30"
+                    : "border-borde bg-superficie hover:bg-superficie-2"
+                }`}
+              >
+                <span className="block font-semibold text-texto">{t.titulo}</span>
+                <span className="mt-1 block text-xs leading-relaxed text-texto-suave">{t.texto}</span>
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
 
       <div className="grid gap-6 sm:grid-cols-2">
         <Campo
@@ -45,7 +85,7 @@ export function PasoContacto({
           etiqueta="WhatsApp"
           requerido
           error={errores["contacto.whatsapp"]}
-          ayuda="Con este número te escriben los interesados."
+          ayuda="Con código de área, sin el 0 ni el 15."
         >
           <input
             id="whatsapp"
@@ -53,7 +93,7 @@ export function PasoContacto({
             inputMode="tel"
             value={contacto.whatsapp ?? ""}
             onChange={(e) => alCambiar({ whatsapp: e.target.value })}
-            placeholder="0412-1234567"
+            placeholder="11 2345-6789"
             className={`campo ${errores["contacto.whatsapp"] ? "campo-error" : ""}`}
           />
         </Campo>
@@ -76,14 +116,14 @@ export function PasoContacto({
       </Campo>
 
       <div className="grid gap-6 sm:grid-cols-2">
-        <Campo id="estado" etiqueta="Estado" requerido error={errores["contacto.estado"]}>
+        <Campo id="estado" etiqueta="Provincia" requerido error={errores["contacto.estado"]}>
           <select
             id="estado"
             value={contacto.estado ?? ""}
             onChange={(e) => alCambiar({ estado: e.target.value })}
             className={`campo ${errores["contacto.estado"] ? "campo-error" : ""}`}
           >
-            <option value="">Selecciona…</option>
+            <option value="">Elegí…</option>
             {ESTADOS.map((estado) => (
               <option key={estado} value={estado}>
                 {estado}
@@ -92,13 +132,13 @@ export function PasoContacto({
           </select>
         </Campo>
 
-        <Campo id="ciudad" etiqueta="Ciudad" requerido error={errores["contacto.ciudad"]}>
+        <Campo id="ciudad" etiqueta="Ciudad o barrio" requerido error={errores["contacto.ciudad"]}>
           <input
             id="ciudad"
             type="text"
             value={contacto.ciudad ?? ""}
             onChange={(e) => alCambiar({ ciudad: e.target.value })}
-            placeholder="Maracay"
+            placeholder="Palermo"
             className={`campo ${errores["contacto.ciudad"] ? "campo-error" : ""}`}
           />
         </Campo>

@@ -4,26 +4,50 @@ import { BuscadorGlobal } from "@/components/BuscadorGlobal";
 import { RejillaAnuncios } from "@/components/TarjetaAnuncio";
 import { CATEGORIAS } from "@/lib/categorias";
 import { anunciosDestacados, anunciosRecientes, conteoPorCategoria } from "@/lib/db";
-import { PLANES } from "@/lib/planes";
 import { precioUsd } from "@/lib/format";
+import { pct, TARIFAS } from "@/lib/tarifas";
 
 export const dynamic = "force-dynamic";
 
 const PASOS = [
   {
-    titulo: "Describe lo que vendes",
-    texto: "Título, precio en dólares y un par de fotos. No hace falta crear cuenta.",
-    icono: "📝",
+    titulo: "Pagás en DolarShop",
+    texto: "En pesos, con tu billetera o en dólares digitales. La plata queda guardada, no va al vendedor.",
+    icono: "🔒",
   },
   {
-    titulo: "Elige cuánta gente lo ve",
-    texto: "Publica gratis o destaca tu anuncio para aparecer de primero.",
-    icono: "🚀",
+    titulo: "Te llega lo que compraste",
+    texto: "El vendedor despacha con seguimiento. Si no llega o no es lo que se describió, te devolvemos la plata.",
+    icono: "📦",
   },
   {
-    titulo: "Cierra por WhatsApp",
-    texto: "Los interesados te escriben directo. Sin comisiones por venta.",
-    icono: "💬",
+    titulo: "El vendedor cobra en dólares",
+    texto: "Cuando confirmás que recibiste, liberamos el pago en dólar digital. Sin fronteras.",
+    icono: "💵",
+  },
+];
+
+const CAPAS = [
+  {
+    titulo: "Particulares",
+    precio: "Vendés gratis",
+    texto: `El comprador paga el pago protegido: ${pct(TARIFAS.pagoProtegido)} + ${precioUsd(TARIFAS.pagoProtegidoFijoUsd)}.`,
+    href: "/publicar",
+    cta: "Publicar gratis",
+  },
+  {
+    titulo: "Tiendas",
+    precio: `${pct(TARIFAS.comisionTienda)} + IVA`,
+    texto: `Sin cargo fijo. ${TARIFAS.diasGratisTienda} días al 0 % y cobro anticipado al ${pct(TARIFAS.cobroAnticipado)}.`,
+    href: "/tiendas",
+    cta: "Sumar mi tienda",
+  },
+  {
+    titulo: "Mayoristas",
+    precio: `${pct(TARIFAS.comisionMayorista)} + IVA`,
+    texto: "Ventas entre empresas, con pago contra entrega o por hitos.",
+    href: "/tiendas#mayoristas",
+    cta: "Hablar con ventas",
   },
 ];
 
@@ -41,15 +65,15 @@ export default async function Inicio() {
       <section className="border-b border-borde bg-gradient-to-b from-marca-50 to-fondo dark:from-marca-900/25">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="insignia bg-marca-100 text-marca-800 dark:bg-marca-900/50 dark:text-marca-200">
-              {total} {total === 1 ? "anuncio activo" : "anuncios activos"} en todo el país
+            <span className="insignia bg-moneda text-[#13201a]">
+              {total} {total === 1 ? "anuncio activo" : "anuncios activos"} · pago protegido
             </span>
             <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-texto sm:text-5xl">
-              Compra y vende <span className="text-marca-600">en dólares</span>, cerca de ti
+              La moneda de la tienda es <span className="text-marca-600 dark:text-marca-400">el dólar</span>
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-lg text-texto-suave">
-              Publica tu anuncio en menos de dos minutos, sin registro y sin comisiones.
-              Los compradores te escriben directo por WhatsApp.
+              Comprá y vendé de todo con la plata protegida hasta que recibís. Publicá gratis y
+              cobrá en dólares digitales, desde donde estés.
             </p>
 
             <div className="mx-auto mt-8 max-w-3xl">
@@ -59,11 +83,14 @@ export default async function Inicio() {
             </div>
 
             <p className="mt-4 text-sm text-texto-suave">
-              Búsquedas populares:{" "}
-              {["iphone", "toyota", "apartamento", "nevera"].map((termino, i) => (
+              Lo más buscado:{" "}
+              {["iphone", "zapatillas", "play 5", "bicicleta"].map((termino, i) => (
                 <span key={termino}>
                   {i > 0 && ", "}
-                  <Link href={`/anuncios?q=${termino}`} className="font-medium text-marca-700 hover:underline">
+                  <Link
+                    href={`/anuncios?q=${encodeURIComponent(termino)}`}
+                    className="font-medium text-marca-700 hover:underline dark:text-marca-300"
+                  >
                     {termino}
                   </Link>
                 </span>
@@ -73,8 +100,37 @@ export default async function Inicio() {
         </div>
       </section>
 
+      <section className="border-b border-borde bg-superficie">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+          <h2 className="text-center text-2xl font-bold tracking-tight text-texto">
+            Tu plata, en dólares y protegida
+          </h2>
+          <div className="mt-8 grid gap-8 md:grid-cols-3">
+            {PASOS.map((paso, i) => (
+              <div key={paso.titulo} className="text-center">
+                <div
+                  aria-hidden
+                  className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-marca-50 text-2xl dark:bg-marca-900/40"
+                >
+                  {paso.icono}
+                </div>
+                <h3 className="mt-4 font-semibold text-texto">
+                  {i + 1}. {paso.titulo}
+                </h3>
+                <p className="mx-auto mt-2 max-w-xs text-sm text-texto-suave">{paso.texto}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 text-center">
+            <Link href="/seguridad" className="text-sm font-semibold text-marca-700 hover:underline dark:text-marca-300">
+              Cómo funciona el pago protegido →
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <h2 className="text-2xl font-bold tracking-tight text-texto">Explora por categoría</h2>
+        <h2 className="text-2xl font-bold tracking-tight text-texto">Explorá por categoría</h2>
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {CATEGORIAS.map((categoria) => (
             <Link
@@ -99,10 +155,8 @@ export default async function Inicio() {
         <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-bold tracking-tight text-texto">Anuncios destacados</h2>
-              <p className="mt-1 text-sm text-texto-suave">
-                Publicaciones con plan Destacado o Premium.
-              </p>
+              <h2 className="text-2xl font-bold tracking-tight text-texto">Destacados</h2>
+              <p className="mt-1 text-sm text-texto-suave">Anuncios con más visibilidad esta semana.</p>
             </div>
             <Link href="/anuncios" className="boton-secundario shrink-0">
               Ver todos
@@ -115,7 +169,7 @@ export default async function Inicio() {
       )}
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-        <h2 className="text-2xl font-bold tracking-tight text-texto">Publicados recientemente</h2>
+        <h2 className="text-2xl font-bold tracking-tight text-texto">Recién publicados</h2>
         <div className="mt-6">
           <RejillaAnuncios anuncios={recientes} />
         </div>
@@ -126,76 +180,46 @@ export default async function Inicio() {
         </div>
       </section>
 
-      <section className="border-y border-borde bg-superficie">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-          <h2 className="text-center text-2xl font-bold tracking-tight text-texto">
-            Vender aquí toma tres pasos
-          </h2>
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
-            {PASOS.map((paso, i) => (
-              <div key={paso.titulo} className="text-center">
-                <div
-                  aria-hidden
-                  className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-marca-50 text-2xl dark:bg-marca-900/40"
-                >
-                  {paso.icono}
-                </div>
-                <h3 className="mt-4 font-semibold text-texto">
-                  {i + 1}. {paso.titulo}
-                </h3>
-                <p className="mx-auto mt-2 max-w-xs text-sm text-texto-suave">{paso.texto}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-10 text-center">
-            <Link href="/publicar" className="boton-primario px-8 py-3 text-base">
-              Publicar mi anuncio
-            </Link>
-          </div>
-        </div>
-      </section>
-
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <div className="text-center">
-          <h2 className="text-2xl font-bold tracking-tight text-texto">Planes de publicación</h2>
+          <h2 className="text-2xl font-bold tracking-tight text-texto">Tres formas de vender</h2>
           <p className="mt-2 text-sm text-texto-suave">
-            Publicar siempre es gratis. Los planes pagos solo compran visibilidad.
+            Publicar siempre es gratis. Se paga solo cuando hay una venta.
           </p>
         </div>
-        <div className="mx-auto mt-8 grid max-w-4xl gap-4 md:grid-cols-3">
-          {PLANES.map((plan) => (
-            <div
-              key={plan.id}
-              className={`tarjeta p-6 ${plan.recomendado ? "ring-2 ring-marca-500" : ""}`}
-            >
-              <div className="flex items-center justify-between">
-                <h3 className="font-bold text-texto">{plan.nombre}</h3>
-                {plan.recomendado && (
-                  <span className="insignia bg-marca-100 text-marca-800 dark:bg-marca-900/50 dark:text-marca-200">
-                    Recomendado
-                  </span>
-                )}
-              </div>
-              <p className="mt-3 text-3xl font-extrabold text-texto">
-                {plan.precioUsd === 0 ? "Gratis" : precioUsd(plan.precioUsd)}
+        <div className="mx-auto mt-8 grid max-w-5xl gap-4 md:grid-cols-3">
+          {CAPAS.map((capa, i) => (
+            <div key={capa.titulo} className={`tarjeta flex flex-col p-6 ${i === 0 ? "ring-2 ring-marca-500" : ""}`}>
+              <h3 className="font-bold text-texto">{capa.titulo}</h3>
+              <p className="font-display mt-3 text-3xl font-extrabold text-marca-700 dark:text-marca-400">
+                {capa.precio}
               </p>
-              <p className="mt-1 text-xs text-texto-suave">{plan.dias} días publicado</p>
-              <ul className="mt-4 space-y-2 text-sm text-texto-suave">
-                {plan.beneficios.map((beneficio) => (
-                  <li key={beneficio} className="flex gap-2">
-                    <span aria-hidden className="text-marca-600">
-                      ✓
-                    </span>
-                    {beneficio}
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-2 flex-1 text-sm text-texto-suave">{capa.texto}</p>
+              <Link href={capa.href} className={`mt-5 ${i === 0 ? "boton-primario" : "boton-secundario"}`}>
+                {capa.cta}
+              </Link>
             </div>
           ))}
         </div>
         <div className="mt-8 text-center">
-          <Link href="/planes" className="text-sm font-semibold text-marca-700 hover:underline">
-            Comparar planes en detalle →
+          <Link href="/planes" className="text-sm font-semibold text-marca-700 hover:underline dark:text-marca-300">
+            Ver precios y comparación con Mercado Libre →
+          </Link>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 pb-6 sm:px-6">
+        <div className="grid gap-6 rounded-3xl bg-marca-700 p-8 text-white sm:p-10 md:grid-cols-[1fr_auto] md:items-center dark:bg-marca-800">
+          <div>
+            <p className="text-sm font-semibold text-moneda">Para tiendas</p>
+            <h2 className="mt-1 text-2xl font-bold sm:text-3xl">Vendé a toda Latinoamérica y cobrá en dólares</h2>
+            <p className="mt-2 max-w-2xl text-sm text-white/85">
+              Compradores del exterior pagan en dólar digital y vos despachás por courier, sin tope
+              de valor. ¿No querés esperar a cobrar? Adelantalo al {pct(TARIFAS.cobroAnticipado)}.
+            </p>
+          </div>
+          <Link href="/tiendas" className="boton bg-moneda text-[#13201a] hover:brightness-95">
+            Conocé cómo funciona
           </Link>
         </div>
       </section>

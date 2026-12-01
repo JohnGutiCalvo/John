@@ -24,7 +24,7 @@ export async function POST(peticion: Request) {
   }
   if (archivos.length > MAXIMO_POR_PETICION) {
     return NextResponse.json(
-      { error: `Sube máximo ${MAXIMO_POR_PETICION} fotos a la vez.` },
+      { error: `Subí como máximo ${MAXIMO_POR_PETICION} fotos a la vez.` },
       { status: 413 },
     );
   }

@@ -4,9 +4,10 @@ import { Logo } from "./Logo";
 
 const AYUDA = [
   { href: "/publicar", texto: "Publicar un anuncio" },
-  { href: "/planes", texto: "Planes y precios" },
+  { href: "/planes", texto: "Precios y comisiones" },
+  { href: "/tiendas", texto: "Vender con tu tienda" },
+  { href: "/seguridad", texto: "Cómo funciona el pago protegido" },
   { href: "/mis-anuncios", texto: "Administrar mis anuncios" },
-  { href: "/seguridad", texto: "Consejos de seguridad" },
 ];
 
 export function PieDePagina() {
@@ -16,11 +17,11 @@ export function PieDePagina() {
         <div className="md:col-span-2">
           <Logo />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-texto-suave">
-            El clasificado en dólares para comprar y vender cerca de ti. Publica en
-            minutos, negocia por WhatsApp y cierra el trato donde te quede cómodo.
+            La tienda donde la moneda es el dólar. Publicá gratis, comprá con el pago
+            protegido y cobrá en dólares digitales, desde donde estés.
           </p>
           <Link href="/publicar" className="boton-primario mt-6">
-            Publica tu primer anuncio
+            Publicá tu primer anuncio
           </Link>
         </div>
 
@@ -55,8 +56,9 @@ export function PieDePagina() {
       </div>
 
       <div className="border-t border-borde px-4 py-6 text-center text-xs text-texto-suave sm:px-6">
-        © {new Date().getFullYear()} DolarShop · Proyecto de demostración. Los anuncios
-        mostrados son ficticios.
+        © {new Date().getFullYear()} DolarShop · Versión de demostración: los anuncios son
+        ficticios y todavía no se procesan pagos. La liquidación en dólares digitales la
+        realizará un PSAV registrado ante la CNV.
       </div>
     </footer>
   );

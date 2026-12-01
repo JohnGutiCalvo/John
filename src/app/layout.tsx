@@ -6,30 +6,40 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "DolarShop · Clasificados en dólares",
+    default: "DolarShop · Comprá y vendé en dólares, con pago protegido",
     template: "%s · DolarShop",
   },
   description:
-    "Compra y vende en dólares cerca de ti. Publica tu anuncio gratis en minutos y negocia directo por WhatsApp.",
+    "La moneda de la tienda es el dólar. Publicá gratis, comprá con el pago protegido y cobrá en dólares digitales.",
   applicationName: "DolarShop",
   openGraph: {
-    title: "DolarShop · Clasificados en dólares",
-    description: "Publica tu anuncio gratis y véndelo en dólares.",
+    title: "DolarShop · Comprá y vendé en dólares, con pago protegido",
+    description: "Publicá gratis y cobrá en dólares. Tu plata queda protegida hasta que recibís.",
     type: "website",
-    locale: "es_VE",
+    locale: "es_AR",
   },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1120" },
+    { media: "(prefers-color-scheme: light)", color: "#fff8ec" },
+    { media: "(prefers-color-scheme: dark)", color: "#121a16" },
   ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
+    <html lang="es-AR">
+      <head>
+        {/* Tipografías de la marca, servidas por Google Fonts (uso libre). */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+        />
+      </head>
       <body className="min-h-dvh pb-20 sm:pb-0">
         <a
           href="#contenido"

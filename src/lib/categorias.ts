@@ -11,9 +11,9 @@ export const CATEGORIAS: Categoria[] = [
     nombre: "Vehículos",
     icono: "🚗",
     subcategorias: [
-      { slug: "carros", nombre: "Carros" },
+      { slug: "autos", nombre: "Autos" },
       { slug: "motos", nombre: "Motos" },
-      { slug: "camiones", nombre: "Camiones y buses" },
+      { slug: "camiones", nombre: "Camiones y utilitarios" },
       { slug: "repuestos", nombre: "Repuestos y accesorios" },
     ],
   },
@@ -22,7 +22,7 @@ export const CATEGORIAS: Categoria[] = [
     nombre: "Inmuebles",
     icono: "🏠",
     subcategorias: [
-      { slug: "apartamentos-venta", nombre: "Apartamentos en venta" },
+      { slug: "departamentos-venta", nombre: "Departamentos en venta" },
       { slug: "casas-venta", nombre: "Casas en venta" },
       { slug: "alquiler", nombre: "Alquiler" },
       { slug: "terrenos", nombre: "Terrenos" },
@@ -35,7 +35,7 @@ export const CATEGORIAS: Categoria[] = [
     icono: "📱",
     subcategorias: [
       { slug: "celulares", nombre: "Celulares" },
-      { slug: "computadoras", nombre: "Computadoras" },
+      { slug: "computadoras", nombre: "Notebooks y PC" },
       { slug: "consolas", nombre: "Consolas y videojuegos" },
       { slug: "audio", nombre: "Audio y video" },
       { slug: "accesorios", nombre: "Accesorios" },
@@ -71,7 +71,7 @@ export const CATEGORIAS: Categoria[] = [
       { slug: "reparaciones", nombre: "Reparaciones" },
       { slug: "construccion", nombre: "Construcción" },
       { slug: "clases", nombre: "Clases y cursos" },
-      { slug: "delivery", nombre: "Delivery y transporte" },
+      { slug: "delivery", nombre: "Envíos y fletes" },
       { slug: "profesionales", nombre: "Servicios profesionales" },
     ],
   },

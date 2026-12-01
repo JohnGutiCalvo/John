@@ -32,20 +32,20 @@ export function validarAnuncio(datos: Partial<NuevoAnuncio>): Errores {
   }
 
   if (descripcion.length < LIMITES.descripcionMin) {
-    errores.descripcion = `Describe tu artículo con al menos ${LIMITES.descripcionMin} caracteres.`;
+    errores.descripcion = `Describí tu artículo con al menos ${LIMITES.descripcionMin} caracteres.`;
   } else if (descripcion.length > LIMITES.descripcionMax) {
     errores.descripcion = `La descripción no puede pasar de ${LIMITES.descripcionMax} caracteres.`;
   }
 
   const precio = Number(datos.precioUsd);
   if (!Number.isFinite(precio) || precio < 0) {
-    errores.precioUsd = "Indica un precio válido en dólares.";
+    errores.precioUsd = "Indicá un precio válido en dólares.";
   } else if (precio > LIMITES.precioMax) {
     errores.precioUsd = "El precio supera el máximo permitido.";
   }
 
   if (!datos.categoria || !getCategoria(datos.categoria)) {
-    errores.categoria = "Selecciona una categoría.";
+    errores.categoria = "Elegí una categoría.";
   } else if (datos.subcategoria) {
     const sub = getCategoria(datos.categoria)!.subcategorias;
     if (!sub.some((s) => s.slug === datos.subcategoria)) {
@@ -54,36 +54,36 @@ export function validarAnuncio(datos: Partial<NuevoAnuncio>): Errores {
   }
 
   if (!datos.condicion || !CONDICIONES_VALIDAS.includes(datos.condicion)) {
-    errores.condicion = "Indica la condición del artículo.";
+    errores.condicion = "Indicá el estado del artículo.";
   }
 
   const plan = datos.plan ?? "gratis";
   if (!PLANES.some((p) => p.id === plan)) {
-    errores.plan = "Selecciona un plan válido.";
+    errores.plan = "Elegí un plan válido.";
   }
 
   const fotos = datos.fotos ?? [];
   if (fotos.length === 0) {
-    errores.fotos = "Agrega al menos una foto.";
+    errores.fotos = "Agregá al menos una foto.";
   } else if (fotos.length > maxFotos(plan)) {
     errores.fotos = `El plan ${plan} admite hasta ${maxFotos(plan)} fotos.`;
   }
 
   const contacto = datos.contacto;
   if (!contacto?.nombre || contacto.nombre.trim().length < 3) {
-    errores["contacto.nombre"] = "Escribe tu nombre o el de tu negocio.";
+    errores["contacto.nombre"] = "Escribí tu nombre o el de tu negocio.";
   }
   if (!contacto?.whatsapp || !esTelefonoValido(contacto.whatsapp)) {
-    errores["contacto.whatsapp"] = "Escribe un número de WhatsApp válido (ej. 0412-1234567).";
+    errores["contacto.whatsapp"] = "Escribí un WhatsApp válido, con código de área (ej. 11 2345-6789).";
   }
   if (contacto?.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contacto.email)) {
     errores["contacto.email"] = "Ese correo no parece válido.";
   }
   if (!contacto?.estado || !ESTADOS.includes(contacto.estado as (typeof ESTADOS)[number])) {
-    errores["contacto.estado"] = "Selecciona tu estado.";
+    errores["contacto.estado"] = "Elegí tu provincia.";
   }
   if (!contacto?.ciudad || contacto.ciudad.trim().length < 3) {
-    errores["contacto.ciudad"] = "Indica tu ciudad.";
+    errores["contacto.ciudad"] = "Indicá tu ciudad o barrio.";
   }
 
   return errores;
@@ -91,7 +91,7 @@ export function validarAnuncio(datos: Partial<NuevoAnuncio>): Errores {
 
 export function esTelefonoValido(numero: string): boolean {
   const digitos = numero.replace(/\D/g, "");
-  // 0412XXXXXXX (11) o 58412XXXXXXX (12)
+  // 11 2345-6789 (10), 011 15 2345-6789 (13) o +54 9 11 2345-6789 (13)
   return digitos.length >= 10 && digitos.length <= 13;
 }
 

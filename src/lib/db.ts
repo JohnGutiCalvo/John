@@ -18,7 +18,29 @@ import { abrirAlmacen, type Entrada } from "./almacen";
 const almacen = () => abrirAlmacen("dolarshop");
 const claveAnuncio = (id: string) => `anuncios/${id}`;
 const claveSlug = (slug: string) => `slugs/${slug}`;
-const MARCA_SEMILLA = "meta/sembrado";
+/**
+ * v2: catálogo de ejemplo de Argentina. Al pasar a esta versión se retiran los
+ * anuncios de ejemplo de la versión anterior (ids `seed-*`) y un anuncio de
+ * prueba que quedó publicado durante la verificación del despliegue.
+ */
+const MARCA_SEMILLA = "meta/sembrado-ar-v2";
+const IDS_DE_PRUEBA = new Set(["237b4b37-cbad-4f1d-b4ee-a939022ce76e"]);
+
+async function retirarCatalogoAnterior(): Promise<void> {
+  const db = almacen();
+  const claves = await db.listar("anuncios/");
+  const viejas = claves.filter((clave) => {
+    const id = clave.slice("anuncios/".length);
+    return id.startsWith("seed-") || IDS_DE_PRUEBA.has(id);
+  });
+  await Promise.all(
+    viejas.map(async (clave) => {
+      const entrada = await db.leerJSON<Anuncio>(clave);
+      if (entrada) await db.borrar(claveSlug(entrada.datos.slug));
+      await db.borrar(clave);
+    }),
+  );
+}
 
 let semillaLista: Promise<void> | null = null;
 
@@ -27,6 +49,7 @@ function asegurarSemilla(): Promise<void> {
   semillaLista ??= (async () => {
     const db = almacen();
     if (await db.leerJSON(MARCA_SEMILLA)) return;
+    await retirarCatalogoAnterior();
     await Promise.all(
       anunciosDeEjemplo().map(async (anuncio) => {
         await db.escribirJSON(claveAnuncio(anuncio.id), anuncio, { soloSiNuevo: true });
@@ -229,6 +252,7 @@ export async function crearAnuncio(datos: NuevoAnuncio): Promise<Anuncio> {
       email: datos.contacto.email?.trim() || undefined,
       estado: datos.contacto.estado,
       ciudad: datos.contacto.ciudad.trim(),
+      tipo: datos.contacto.tipo === "tienda" ? "tienda" : "particular",
     },
     plan: plan.id,
     estado: "activo",

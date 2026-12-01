@@ -49,7 +49,7 @@ export async function generateMetadata({
   const busqueda = await searchParams;
   const q = primero(busqueda.q);
   const categoria = primero(busqueda.categoria);
-  if (q) return { title: `"${q}" en clasificados` };
+  if (q) return { title: `"${q}" en DolarShop` };
   if (categoria) return { title: `${nombreCategoria(categoria)} en venta` };
   return { title: "Todos los anuncios" };
 }
@@ -118,8 +118,8 @@ export default async function Explorar({ searchParams }: { searchParams: Params 
               </span>
               <h2 className="text-lg font-semibold text-texto">Sin resultados por ahora</h2>
               <p className="max-w-sm text-sm text-texto-suave">
-                Prueba con menos filtros o con otras palabras. Si tienes algo parecido para
-                vender, este es buen momento para publicarlo.
+                Probá con menos filtros o con otras palabras. Si tenés algo parecido para
+                vender, es un buen momento para publicarlo.
               </p>
               <div className="flex gap-2">
                 <Link href="/anuncios" className="boton-secundario">

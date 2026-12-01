@@ -1,7 +1,7 @@
 "use client";
 
 import { Campo } from "./Campo";
-import { CONDICIONES, precioBs, TASA_BS } from "@/lib/format";
+import { CONDICIONES, precioArs, TASA_ARS } from "@/lib/format";
 import { LIMITES, type Errores } from "@/lib/validacion";
 import type { Condicion, NuevoAnuncio } from "@/lib/types";
 
@@ -21,7 +21,7 @@ export function PasoDetalles({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-bold text-texto">Cuéntanos qué estás ofreciendo</h2>
+        <h2 className="text-xl font-bold text-texto">Contanos qué estás vendiendo</h2>
         <p className="mt-1 text-sm text-texto-suave">
           Un título claro y una descripción honesta ahorran mensajes innecesarios.
         </p>
@@ -32,7 +32,7 @@ export function PasoDetalles({
         etiqueta="Título del anuncio"
         requerido
         error={errores.titulo}
-        ayuda={`${titulo.length}/${LIMITES.tituloMax} · Ej: “Toyota Corolla 2015 automático, único dueño”`}
+        ayuda={`${titulo.length}/${LIMITES.tituloMax} · Ej: “Toyota Corolla 2019 XEI, único dueño”`}
       >
         <input
           id="titulo"
@@ -53,8 +53,8 @@ export function PasoDetalles({
           error={errores.precioUsd}
           ayuda={
             Number.isFinite(precio) && precio > 0
-              ? `≈ ${precioBs(precio)} Bs a tasa ${TASA_BS.toFixed(2)}`
-              : "Escribe 0 si prefieres acordar el precio por privado."
+              ? `≈ $ ${precioArs(precio)} a una referencia de $ ${TASA_ARS.toLocaleString("es-AR")} por dólar`
+              : "Escribí 0 si preferís acordar el precio por privado."
           }
         >
           <div className="relative">
@@ -84,7 +84,7 @@ export function PasoDetalles({
             onChange={(e) => alCambiar({ condicion: e.target.value as Condicion })}
             className={`campo ${errores.condicion ? "campo-error" : ""}`}
           >
-            <option value="">Selecciona…</option>
+            <option value="">Elegí…</option>
             {CONDICIONES.map((c) => (
               <option key={c.valor} value={c.valor}>
                 {c.etiqueta}
@@ -114,7 +114,7 @@ export function PasoDetalles({
         etiqueta="Descripción"
         requerido
         error={errores.descripcion}
-        ayuda={`${descripcion.length}/${LIMITES.descripcionMax} · Incluye estado, tiempo de uso, accesorios y motivo de venta.`}
+        ayuda={`${descripcion.length}/${LIMITES.descripcionMax} · Incluí estado, tiempo de uso, accesorios y motivo de venta.`}
       >
         <textarea
           id="descripcion"
@@ -122,7 +122,7 @@ export function PasoDetalles({
           value={descripcion}
           maxLength={LIMITES.descripcionMax}
           onChange={(e) => alCambiar({ descripcion: e.target.value })}
-          placeholder="Describe el artículo con detalle: características, condición real, qué incluye…"
+          placeholder="Describí el artículo con detalle: características, estado real, qué incluye…"
           className={`campo resize-y ${errores.descripcion ? "campo-error" : ""}`}
         />
       </Campo>
