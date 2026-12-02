@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { Galeria } from "@/components/Galeria";
-import { CajaCompra } from "@/components/CajaCompra";
+import { BarraCompraMovil, CajaCompra } from "@/components/CajaCompra";
 import { PanelContacto } from "@/components/PanelContacto";
 import { RejillaAnuncios } from "@/components/TarjetaAnuncio";
 import { obtenerAnuncio, registrarVista, relacionados } from "@/lib/db";
@@ -181,6 +181,9 @@ export default async function DetalleAnuncio({ params }: { params: Params }) {
           </div>
         </section>
       )}
+
+      <div aria-hidden className="h-20 sm:hidden" />
+      <BarraCompraMovil anuncio={anuncio} />
     </div>
   );
 }

@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { BotonPublicarFlotante } from "@/components/BotonPublicarFlotante";
+import { AvisoInstalar } from "@/components/AvisoInstalar";
+import { BarraApp } from "@/components/BarraApp";
 import { Encabezado } from "@/components/Encabezado";
 import { PieDePagina } from "@/components/PieDePagina";
+import { RegistrarServiceWorker } from "@/components/RegistrarServiceWorker";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,6 +14,8 @@ export const metadata: Metadata = {
   description:
     "La moneda de la tienda es el dólar. Publicá gratis, comprá con el pago protegido y cobrá en dólares digitales.",
   applicationName: "DolarShop",
+  appleWebApp: { capable: true, title: "DolarShop", statusBarStyle: "default" },
+  formatDetection: { telephone: false },
   openGraph: {
     title: "DolarShop · Comprá y vendé en dólares, con pago protegido",
     description: "Publicá gratis y cobrá en dólares. Tu plata queda protegida hasta que recibís.",
@@ -21,6 +25,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  viewportFit: "cover",
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#fff8ec" },
     { media: "(prefers-color-scheme: dark)", color: "#121a16" },
@@ -40,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
         />
       </head>
-      <body className="min-h-dvh pb-20 sm:pb-0">
+      <body className="min-h-dvh pb-[calc(4rem+env(safe-area-inset-bottom))] sm:pb-0">
         <a
           href="#contenido"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-marca-600 focus:px-4 focus:py-2 focus:text-white"
@@ -51,7 +56,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="contenido">{children}</main>
         <PieDePagina />
 
-        <BotonPublicarFlotante />
+        <BarraApp />
+        <AvisoInstalar />
+        <RegistrarServiceWorker />
       </body>
     </html>
   );

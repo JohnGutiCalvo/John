@@ -17,6 +17,8 @@ export function Encabezado() {
           <Logo />
         </Link>
 
+        <div aria-hidden className="flex-1 md:hidden" />
+
         <div className="ml-2 hidden flex-1 md:block">
           <Suspense fallback={<div className="h-11" />}>
             <BuscadorGlobal />
@@ -110,6 +112,9 @@ export function Encabezado() {
             </Link>
             <Link href="/tiendas" onClick={() => setMenuAbierto(false)} className="boton-secundario">
               Para tiendas
+            </Link>
+            <Link href="/app" onClick={() => setMenuAbierto(false)} className="boton-secundario col-span-2">
+              📲 Descargá la app
             </Link>
           </div>
           <div className="mt-2 flex gap-2">

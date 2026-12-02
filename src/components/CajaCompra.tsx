@@ -55,3 +55,21 @@ export function CajaCompra({ anuncio }: { anuncio: AnuncioPublico }) {
     </div>
   );
 }
+
+/** Barra fija con el total y el botón de compra, encima de las pestañas en el celular. */
+export function BarraCompraMovil({ anuncio }: { anuncio: AnuncioPublico }) {
+  const d = desgloseCompra(anuncio.precioUsd, anuncio.contacto.tipo ?? "particular");
+  return (
+    <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-30 border-t border-borde bg-superficie/95 px-4 py-3 backdrop-blur sm:hidden">
+      <div className="flex items-center gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="text-xs text-texto-suave">Total con pago protegido</p>
+          <p className="font-display text-lg font-extrabold text-texto">{precioUsd(d.total)}</p>
+        </div>
+        <Link href={`/comprar/${anuncio.slug}`} className="boton-primario px-5">
+          Comprar
+        </Link>
+      </div>
+    </div>
+  );
+}

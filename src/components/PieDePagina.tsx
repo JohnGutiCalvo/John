@@ -8,6 +8,7 @@ const AYUDA = [
   { href: "/tiendas", texto: "Vender con tu tienda" },
   { href: "/seguridad", texto: "Cómo funciona el pago protegido" },
   { href: "/mis-anuncios", texto: "Administrar mis anuncios" },
+  { href: "/app", texto: "Descargá la app" },
 ];
 
 export function PieDePagina() {
