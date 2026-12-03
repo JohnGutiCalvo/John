@@ -7,8 +7,9 @@ import { Contenedor, TituloSeccion } from "@/components/ui";
 import { clinica } from "@/lib/clinica";
 
 export const metadata: Metadata = {
-  title: "Contacto",
-  description: "Pedí tu turno con la Dra. Manuela A. Caro. Teléfono, WhatsApp, dirección y horario.",
+  title: "Pedí tu turno",
+  description: "Pedí tu turno con la Dra. Manuela A. Caro, ortodoncista en CABA, por WhatsApp o teléfono.",
+  alternates: { canonical: "/contacto/" },
 };
 
 export default function Contacto() {

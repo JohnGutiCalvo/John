@@ -6,9 +6,10 @@ import { categorias, servicios } from "@/lib/servicios";
 import { enlaceWhatsApp, mensajeServicio } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
-  title: "Servicios",
+  title: "Tratamientos de ortodoncia y odontología",
   description:
-    "Ortodoncia con brackets e invisible, ortodoncia infantil y ortopedia de los maxilares, blanqueamiento, carillas, bruxismo y más.",
+    "Ortodoncia con brackets, ortodoncia invisible Invisalign®, ortodoncia infantil y ortopedia funcional, placas para bruxismo, limpieza, blanqueamiento y carillas en CABA.",
+  alternates: { canonical: "/servicios/" },
 };
 
 const ancla = (c: string) =>

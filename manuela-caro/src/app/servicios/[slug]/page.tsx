@@ -25,7 +25,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const s = servicioPorSlug(slug);
-  return s ? { title: s.nombre, description: s.resumen } : {};
+  if (!s) return {};
+  const nombre = s.nombre.replace(" · ", ": ");
+  return {
+    title: { absolute: `${nombre} en CABA | Dra. Manuela A. Caro` },
+    description: `${s.resumen} Dra. Manuela A. Caro, especialista en ortodoncia en CABA. Pedí tu turno.`,
+    alternates: { canonical: `/servicios/${s.slug}/` },
+  };
 }
 
 // Página de cada tratamiento. El contenido vive en src/lib/contenidoServicios.ts.

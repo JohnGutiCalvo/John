@@ -10,7 +10,8 @@ import { enlaceWhatsApp, mensajeServicio } from "@/lib/whatsapp";
 export const metadata: Metadata = {
   title: "Quiénes somos",
   description:
-    "Dra. Manuela A. Caro, especialista en Ortodoncia y Ortopedia de los Maxilares (UBA) y proveedora certificada de Invisalign®.",
+    "Conocé a la Dra. Manuela A. Caro, odontóloga y especialista en Ortodoncia y Ortopedia de los Maxilares (UBA), proveedora certificada de Invisalign® en CABA.",
+  alternates: { canonical: "/quienes-somos/" },
 };
 
 // Cambiar a true cuando tengamos fotos reales del consultorio.

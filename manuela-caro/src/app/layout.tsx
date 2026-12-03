@@ -11,17 +11,22 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://dramanuelacaro.com.ar"),
   title: {
-    default: "Dra. Manuela A. Caro · Odontología, Ortodoncia y Ortopedia Maxilar",
-    template: "%s · Manuela A. Caro Odontología",
+    default: "Ortodoncista en CABA · Invisalign® · Dra. Manuela A. Caro",
+    template: "%s | Dra. Manuela A. Caro · Ortodoncia en CABA",
   },
   description:
-    "Consultorio odontológico de la Dra. Manuela A. Caro, especialista en Ortodoncia y Ortopedia de los Maxilares (UBA). Ortodoncia invisible Invisalign®, brackets, ortopedia funcional, estética dental y odontología general.",
+    "Dra. Manuela A. Caro, odontóloga especialista en Ortodoncia y Ortopedia de los Maxilares (UBA) en CABA. Ortodoncia invisible Invisalign®, brackets, ortodoncia infantil, placas para bruxismo y odontología general. Pedí tu turno por WhatsApp.",
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Dra. Manuela A. Caro · Odontología, Ortodoncia y Ortopedia Maxilar",
-    description: "Cuidamos tu sonrisa con cercanía y precisión.",
+    title: "Dra. Manuela A. Caro · Ortodoncista en CABA",
+    description: "Odontología, ortodoncia y ortopedia maxilar. Proveedora certificada Invisalign®. Pedí tu turno.",
+    url: "https://dramanuelacaro.com.ar",
+    siteName: "Dra. Manuela A. Caro",
     type: "website",
     locale: "es_AR",
+    images: [{ url: "/dra-manuela-caro-bata.jpg", width: 940, height: 1254, alt: "Dra. Manuela A. Caro" }],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -49,7 +54,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               telephone: clinica.telefono,
               sameAs: clinica.instagram ? [`https://www.instagram.com/${clinica.instagram}/`] : [],
               image: "https://dramanuelacaro.com.ar/dra-manuela-caro-bata.jpg",
-              address: { "@type": "PostalAddress", addressLocality: "Ciudad Autónoma de Buenos Aires", addressCountry: "AR" },
+              address: { "@type": "PostalAddress", addressLocality: "Ciudad Autónoma de Buenos Aires", addressRegion: "CABA", addressCountry: "AR" },
+              areaServed: { "@type": "City", name: "Ciudad Autónoma de Buenos Aires" },
+              knowsAbout: ["Ortodoncia", "Invisalign", "Ortopedia funcional de los maxilares", "Ortodoncia infantil", "Bruxismo", "Blanqueamiento dental"],
             }),
           }}
         />
