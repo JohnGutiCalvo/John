@@ -51,13 +51,12 @@ const PESTANAS: Pestana[] = [
     ),
   },
   {
-    href: "/planes",
-    texto: "Precios",
-    activa: (r) => r.startsWith("/planes") || r.startsWith("/tiendas") || r.startsWith("/seguridad"),
+    href: "/billetera",
+    texto: "Billetera",
+    activa: (r) => r.startsWith("/billetera") || r.startsWith("/pagar"),
     icono: (
       <svg viewBox="0 0 24 24" className="h-6 w-6" {...trazo}>
-        <path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z" />
-        <circle cx="7.5" cy="7.5" r="1.5" />
+        <path d="M19 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-4a2 2 0 0 0 0 4h4v2a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6" />
       </svg>
     ),
   },

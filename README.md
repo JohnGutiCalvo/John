@@ -40,6 +40,11 @@ ese archivo para volver al catálogo inicial.
 | `/mis-anuncios` | Pausar, marcar vendido, reactivar o eliminar lo que publicaste |
 | `/planes` | Comparativa de planes y preguntas frecuentes |
 | `/seguridad` | Consejos para comprar y vender |
+| `/billetera` | Billetera en dólar digital: saldo, alias, QR fijo, carga de prueba y movimientos |
+| `/billetera/cobrar` | Genera un QR con monto fijo (vale 30 min) y avisa en vivo cuando lo pagan |
+| `/billetera/escanear` | Lee un QR con la cámara (o se pega el link o alias) |
+| `/pagar/[id]` | Confirmar el pago de un cobro; es el link que abre la cámara nativa del celular |
+| `/pagar/a/[alias]` | Pagar a un QR fijo eligiendo el monto |
 
 ### API
 
@@ -52,6 +57,16 @@ ese archivo para volver al catálogo inicial.
 | `DELETE /api/anuncios/[id]` | Elimina el anuncio; requiere `ownerToken` |
 | `POST /api/subir` | Sube fotos (JPG, PNG, WebP, AVIF, GIF; máx. 5 MB c/u) |
 | `GET /api/fotos/[nombre]` | Sirve una foto subida |
+| `POST /api/billetera` | Crea una billetera (`{ nombre }`); devuelve `id`, `alias` y el `token` una sola vez |
+| `GET /api/billetera` | Saldo y movimientos (\*) |
+| `POST /api/billetera/cargar` | Carga de saldo de prueba (`{ centavos }`) (\*) |
+| `POST /api/billetera/enviar` | Paga a un alias (`{ alias, centavos, concepto? }`) (\*) |
+| `GET /api/billetera/alias/[alias]` | Nombre público de una billetera |
+| `POST /api/cobros` | Crea un cobro QR (`{ centavos, concepto? }`) (\*) |
+| `GET /api/cobros/[id]` | Estado público del cobro (`pendiente`, `pagado`, `vencido`) |
+| `POST /api/cobros/[id]/pagar` | Paga el cobro con la billetera propia (\*) |
+
+(\*) Requiere los encabezados `X-Billetera-Id` y `Authorization: Bearer <token>`.
 
 ## Decisiones de diseño
 
@@ -81,6 +96,15 @@ de modo que el navegador nunca es la única línea de defensa.
 destacados primero, sin importar el criterio elegido, y el plan define cuántas
 fotos se publican y cuántos días dura el anuncio. No hay pasarela de pago: elegir
 un plan pago publica igual, el cobro sería el siguiente paso a integrar.
+
+**La billetera mueve centavos, nunca decimales.** Todos los montos son enteros
+en centavos de dólar. Como el almacén no tiene transacciones entre registros,
+cada cambio de saldo es una escritura condicional (etag) con reintentos, y una
+transferencia debita primero, acredita después y, si el crédito falla, devuelve
+el débito: un error a mitad de camino nunca crea dinero. Un cobro se marca como
+pagado *antes* de mover el saldo, así que si dos personas escanean el mismo QR
+solo una paga. El saldo es de demostración; en producción la custodia del dólar
+digital (USDC/USDT) la haría un PSAV registrado ante la CNV.
 
 **La tasa USD → Bs es una constante** (`TASA_BS` en `src/lib/format.ts`). En una
 app real vendría de un servicio externo; fijarla mantiene la UI determinista.

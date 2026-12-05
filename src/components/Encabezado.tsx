@@ -45,6 +45,9 @@ export function Encabezado() {
           <Link href="/mis-anuncios" className="boton-fantasma">
             Mis anuncios
           </Link>
+          <Link href="/billetera" className="boton-fantasma">
+            Billetera
+          </Link>
         </nav>
 
         <Link href="/publicar" className="boton-primario hidden sm:inline-flex">
@@ -112,6 +115,9 @@ export function Encabezado() {
             </Link>
             <Link href="/tiendas" onClick={() => setMenuAbierto(false)} className="boton-secundario">
               Para tiendas
+            </Link>
+            <Link href="/billetera" onClick={() => setMenuAbierto(false)} className="boton-secundario col-span-2">
+              💵 Billetera QR en dólares
             </Link>
             <Link href="/app" onClick={() => setMenuAbierto(false)} className="boton-secundario col-span-2">
               📲 Descargá la app

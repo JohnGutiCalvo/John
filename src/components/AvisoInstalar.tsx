@@ -30,7 +30,7 @@ export function AvisoInstalar() {
   }
 
   const movil = plataforma !== "escritorio";
-  if (!listo || instalada || cerrado || !movil || ruta.startsWith("/publicar") || ruta.startsWith("/anuncios/") || ruta.startsWith("/comprar") || ruta === "/app") return null;
+  if (!listo || instalada || cerrado || !movil || ruta.startsWith("/publicar") || ruta.startsWith("/anuncios/") || ruta.startsWith("/comprar") || ruta === "/app" || ruta.startsWith("/billetera/") || ruta.startsWith("/pagar")) return null;
   if (plataforma === "android" && !puedeInstalar) return null;
 
   return (
